@@ -305,8 +305,9 @@ function bump(r,c){const [px,py]=pos(r,c);grid.forEach((l,a)=>l.forEach((v,d)=>{
 if(dist>0&&dist<D*2.2){const k=7*(1-dist/(D*2.2));bumps[a+','+d]={x:(u-px)/dist*k,y:(w-py)/dist*k,t:0}}}))}
 function offset(r,c){const m=bumps[r+','+c];if(!m)return[0,0];const k=Math.sin(Math.PI*m.t/14);return[m.x*k,m.y*k]}
 function draw(){
-if(paused){lastT=0;x.fillStyle=cfg.mode===1?'#dbe8fa':'#10182b';x.fillRect(0,0,W,HEIGHT);x.fillStyle=INK();x.textAlign='center';x.font='bold 32px system-ui';x.fillText(tr.paused,MID,HEIGHT/2);requestAnimationFrame(draw);return}
-{const now=performance.now(),rem=slowUntil-now;dt=now<hitUntil?.03:rem<=0?1:rem>400?.3:.3+.7*(1-rem/400);fs=lastT?Math.min(3,Math.max(.25,(now-lastT)/16.667)):1;lastT=now;dt*=fs*AS();slowC=fs>1.8?Math.min(40,slowC+3):Math.max(0,slowC-.5);if(slowC>=12)LOW=true;else if(slowC<3)LOW=false;if(!over)POWERS.forEach(q=>{if(cd[q]>0)cd[q]=Math.max(0,cd[q]-fs*16.667)})}
+const frozen=paused&&sheetOn; // Customize open: draw the real board with time stopped, so changes show live
+if(paused&&!frozen){lastT=0;x.fillStyle=cfg.mode===1?'#dbe8fa':'#10182b';x.fillRect(0,0,W,HEIGHT);x.fillStyle=INK();x.textAlign='center';x.font='bold 32px system-ui';x.fillText(tr.paused,MID,HEIGHT/2);requestAnimationFrame(draw);return}
+if(frozen){dt=0;fs=0;lastT=0}else{const now=performance.now(),rem=slowUntil-now;dt=now<hitUntil?.03:rem<=0?1:rem>400?.3:.3+.7*(1-rem/400);fs=lastT?Math.min(3,Math.max(.25,(now-lastT)/16.667)):1;lastT=now;dt*=fs*AS();slowC=fs>1.8?Math.min(40,slowC+3):Math.max(0,slowC-.5);if(slowC>=12)LOW=true;else if(slowC<3)LOW=false;if(!over)POWERS.forEach(q=>{if(cd[q]>0)cd[q]=Math.max(0,cd[q]-fs*16.667)})}
 step();x.clearRect(0,0,W,HEIGHT);
 for(const k in bumps)if((bumps[k].t+=fs)>=14)delete bumps[k];
 if(cfg.reduce)slide=0;slide*=.85**fs;shake*=.88**fs;recoil*=.85**fs;punch*=.94**dt;load=Math.min(1,load+.08*fs);
@@ -320,7 +321,7 @@ if(fx.length>160)fx.splice(0,fx.length-160);effects();fx=fx.filter(f=>!f.link||l
 trail.forEach(([a,b],i)=>{x.globalAlpha=i/20;dot(a,b,ball.col,6+i);x.globalAlpha=1});
 x.restore();cannon();
 const NX=cfg.left?W-50:50;let lx=SX,lyy=SY,ls=(R-1)*load,nx=NX,ny=HEIGHT-25,ns=NR;
-if(swp){swp.t+=1/22;const k=Math.min(1,swp.t),e=k<.5?2*k*k:1-(-2*k+2)**2/2,j=Math.sin(Math.PI*k);
+if(swp){swp.t+=frozen?0:1/22;const k=Math.min(1,swp.t),e=k<.5?2*k*k:1-(-2*k+2)**2/2,j=Math.sin(Math.PI*k);
 lx=NX+(SX-NX)*e;lyy=HEIGHT-25+(SY-HEIGHT+25)*e-j*80;ls=NR+(R-1-NR)*e;
 nx=SX+(NX-SX)*e;ny=SY+(HEIGHT-25-SY)*e-j*40;ns=R-1+(NR-R+1)*e;if(k>=1)swp=null}
 if(ball)ball.power?pdot(ball.x,ball.y,ball.power):dot(ball.x,ball.y,ball.col);else if(curPower)pdot(SX,SY,curPower,load);else dot(lx,lyy,cur,ls);texts();
