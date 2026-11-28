@@ -9,7 +9,7 @@
 .bubble-game .g-card b{display:block;font-size:calc(clamp(1.15rem,5vw,1.9rem)*var(--ui,1));color:#ffe066;font-variant-numeric:tabular-nums}
 .bubble-game .play-area{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
 .bubble-game .stage{position:relative;padding:3px;border-radius:20px;background:linear-gradient(160deg,#3ee6ff,#3d5cff55 50%,#ff6bd6);box-shadow:0 10px 36px #000a,0 0 28px #3ee6ff33}
-.bubble-game canvas{display:block;border-radius:17px;background:linear-gradient(#173253,#0d1a33);touch-action:none;cursor:crosshair}
+.bubble-game canvas{display:block;border-radius:17px;background:var(--cv-bg,linear-gradient(#173253,#0d1a33));touch-action:none;cursor:crosshair}
 .bubble-game #menu{position:absolute;inset:3px;border-radius:17px;background:#0a1428;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px}
 .bubble-game #menu h2{margin:0;font-size:1.8rem}
 .bubble-game #menu p{margin:0 0 6px;opacity:.75}
@@ -170,4 +170,3 @@
 [data-bs-theme=light] .bubble-game #menu h2{color:#10223f}
 [data-bs-theme=light] .bubble-game #menu #menunew{background:#10223f1a;color:#10223f}
 [data-bs-theme=light] .bubble-game #shade{background:#10223f66}
-.bubble-game:not(.ready) canvas{visibility:hidden} /* hidden until applyCfg() has set the saved theme: no dark flash */

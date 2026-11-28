@@ -386,7 +386,7 @@ if(!navigator.vibrate)$('vibrow').hidden=true;
 // Customize panel
 const SELK=['theme','colors','bg','cannon','size','glow','pop','particles','shake','speed','mode','ui'],TOGK=['aim','nextv','traj','left','cb','reduce'];
 function applyCfg(){applyPalette();cv.style.background=(cfg.mode===1?BGL:BGS)[cfg.bg];
-root.classList.toggle('light',cfg.mode===1);root.classList.add('ready');document.documentElement.setAttribute('data-bs-theme',cfg.mode===1?'light':'dark');root.classList.toggle('lefty',!!cfg.left);root.classList.toggle('reduce',!!cfg.reduce);
+root.classList.toggle('light',cfg.mode===1);document.documentElement.setAttribute('data-bs-theme',cfg.mode===1?'light':'dark');root.classList.toggle('lefty',!!cfg.left);root.classList.toggle('reduce',!!cfg.reduce);
 root.style.setProperty('--ui',[.85,1,1.2][cfg.ui]);
 SELK.forEach(k=>$('z-'+k).value=cfg[k]);TOGK.forEach(k=>sw('z-'+k,!!cfg[k]));fit()}
 SELK.forEach(k=>$('z-'+k).onchange=e=>{cfg[k]=+e.target.value;saveCfg();applyCfg()});
