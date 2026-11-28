@@ -166,3 +166,7 @@
 .site-nav .nav-ic{vertical-align:-3px}
 .bubble-game #sheet .g-act button{padding:12px 6px;font-size:calc(.82rem*var(--ui,1));gap:6px;white-space:nowrap}
 .bubble-game .g-act button svg{width:18px;height:18px}
+.bubble-game.light #menu{background:radial-gradient(circle at 50% -10%,#fff,#d9ebff 50%,#b9d4f5);color:#10223f}
+.bubble-game.light #menu h2{color:#10223f}
+.bubble-game.light #menu #menunew{background:#10223f1a;color:#10223f}
+.bubble-game.light #shade{background:#10223f66}
