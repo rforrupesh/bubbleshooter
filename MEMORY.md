@@ -1,9 +1,9 @@
 # Project memory
-Last update: 2026-11-28 (zip 18)
+Last update: 2026-11-28 (zip 19)
 
 ## Owner
 - Talks in Hinglish, short requests, often with typos. Uses PC, phone and tablet matter.
-- Zip file names: `blasenspass (N).zip`, N goes up by 1 with each new zip (current: 18)
+- Zip file names: `blasenspass (N).zip`, N goes up by 1 with each new zip (current: 19)
 - Plan: micro niche "Bubble Shooter" web game; English first, then other languages on other domains/folders; beginner to advanced.
 - Free, no login, no download, hosted on GitHub Pages. Will supply own custom sounds later.
 
@@ -33,6 +33,8 @@ Last update: 2026-11-28 (zip 18)
 - Zip 17: schema.org JSON-LD added. `BaseLayout` prints one `@graph` per page: WebSite always, BreadcrumbList on inner pages, plus extra objects from its `schema` prop. Home (`HomePage`, prop `faq`): VideoGame+WebApplication and FAQPage. Blog post: BlogPosting. FAQ schema text is a plain copy of the visible FAQ in `src/pages/index.astro`, `de/`, `fr/` (const `faq`). Change the FAQ there = change both. No rating/review schema on purpose (no real ratings). No image in schema yet (add when a share image exists).
 
 - Zip 18: owner does not want people to see it is Astro or read the game code. `astro.config.mjs`: assets folder is `/static/` (not `/_astro/`), all file names are neutral hashes (no "astro" anywhere in `dist`), and the small integration `protectGame` obfuscates the game script after build (found by its storage key `spielstand`; bootstrap chunk is left alone) with `javascript-obfuscator` (devDependency, light settings so the game stays fast). Tested in headless Chrome: game loads and shoots, no console errors. If the storage key in `game.ts` is ever renamed, update the check in `protectGame`. Not 100% hiding: browser JS can never be fully secret, and source in a public GitHub repo is readable.
+
+- Zip 19: power bubbles. Every 1200 points (`STEP`) and on board clear (`powerAt`), the next shot is a big glowing power bubble (`curPower`, `pdot()`): bomb (radius 2.4 cells), color blast (all bubbles of the touched color), lightning (whole row). Resolved in `boom()`, tail of turn moved to `turnEnd()`. 30 pts per bubble, loose bubbles fall. Swap disabled while loaded. Saved in `curPower`, `powerAt`. Texts: `powerReady`, `powerHint`, `powerNames`, plus a sentence in `helpText` (EN/DE/FR). Tested headless, phone and PC, all 3 types, no errors.
 
 ## Features
 ### Gameplay
@@ -75,5 +77,5 @@ Last update: 2026-11-28 (zip 18)
 - Final name and domain (check TMview, USPTO, IP India)
 - SEO (FAQ, share image, sitemap), privacy page, German Impressum
 - Deploy on GitHub Pages
-- Later: bomb and rainbow bubble, level map with stars, color-blind mode, themes, daily challenge, share, PWA
+- Later: level map with stars, color-blind mode, themes, daily challenge, share, PWA
 - Custom sounds in `sounds/` (under `public/sounds/`, path must include the base path on project sites)
