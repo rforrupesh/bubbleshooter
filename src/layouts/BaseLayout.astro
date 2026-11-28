@@ -34,6 +34,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
 <html lang={lang} data-bs-theme="dark">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>try{if(JSON.parse(localStorage.getItem("custom")||"{}").mode===1)document.documentElement.setAttribute("data-bs-theme","light")}catch(e){}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />

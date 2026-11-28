@@ -1,8 +1,10 @@
 :root { --nav-h: 56px; }
-body { background: #070d1c; }
-.site-nav { height: var(--nav-h); background: #0a1428; position: relative; z-index: 20; }
+[data-bs-theme=dark] { --site-bg:#070d1c; --nav-bg:#0a1428; --nav-line:#ffffff22; }
+[data-bs-theme=light] { --site-bg:#eef4fc; --nav-bg:#ffffff; --nav-line:#10223f22; --bs-body-color:#10223f; --bs-body-bg:#eef4fc; }
+body { background: var(--site-bg); color: var(--bs-body-color); }
+.site-nav { height: var(--nav-h); background: var(--nav-bg); position: relative; z-index: 20; }
 @media (max-width: 767.98px) {
-  .site-nav .navbar-collapse { position: absolute; top: 100%; left: 0; right: 0; background: #0a1428; padding: .5rem 1rem 1rem; border-bottom: 1px solid #ffffff22; }
+  .site-nav .navbar-collapse { position: absolute; top: 100%; left: 0; right: 0; background: var(--nav-bg); padding: .5rem 1rem 1rem; border-bottom: 1px solid var(--nav-line); }
 }
 .post { line-height: 1.7; }
 .post h2 { font-size: 1.35rem; margin-top: 1.8rem; }
