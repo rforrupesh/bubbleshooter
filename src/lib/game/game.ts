@@ -334,7 +334,7 @@ angle=Math.atan2(Math.min(my-SY,-1),mx-SX);angle=Math.max(-Math.PI+.15,Math.min(
 let tickAngle=angle,tickTime=0;
 function aimSound(e){aim(e);if(!paused&&!over&&(toastTimer||toasts.length))clearToasts();const now=performance.now();
 if(!ball&&!over&&Math.abs(angle-tickAngle)>=.06&&now-tickTime>=50){tickAngle=angle;tickTime=now;play('aim')}}
-cv.onpointermove=e=>{aimSound(e);swapHot=inSwap(e);cv.style.cursor=(swapHot&&!over&&!curPower)||(!over&&pwHit(e)>=0)?'pointer':''};cv.onpointerleave=()=>{swapHot=false;cv.style.cursor=''};cv.onpointerdown=e=>{unlock();aimSound(e)};
+cv.onpointermove=e=>{aimSound(e);swapHot=inSwap(e)&&pwHit(e)<0;cv.style.cursor=(swapHot&&!over&&!curPower)||(!over&&pwHit(e)>=0)?'pointer':''};cv.onpointerleave=()=>{swapHot=false;cv.style.cursor=''};cv.onpointerdown=e=>{unlock();aimSound(e)};
 cv.onpointerup=e=>{unlock();
 if(paused){setPause(false);return}
 if(over){if(performance.now()-overAt>800)start();return}
@@ -353,7 +353,7 @@ const SWAPICON=new Path2D('M4 8h13M14 4l4 4-4 4M20 16H7M10 12l-4 4 4 4');
 // power icons (bottom HUD): tap/swipe onto a ready icon loads it into the cannon; tap the loaded one to put it back
 function pwHit(e){const q=cv.getBoundingClientRect(),mx=(e.clientX-q.left)*W/q.width,my=(e.clientY-q.top)*HEIGHT/q.height,bx=cfg.left?100:W-100,i=Math.round((mx-bx)/36)+1;return my>HEIGHT-58&&i>=0&&i<3&&Math.abs(mx-(bx+(i-1)*36))<19?i:-1}
 function pickPower(i){const p=POWERS[i];if(ball||over||paused)return;if(curPower===p)curPower=null;else if(cd[p]<=0){curPower=p;load=0;clearToasts();toast(PCOL[p][3]+' '+tr.powerNames[i],tr.powerHint)}else return;play('stick');save()}
-function inSwap(e){if(!cfg.nextv)return false;const q=cv.getBoundingClientRect(),mx=(e.clientX-q.left)*W/q.width;return (cfg.left?mx>W-100:mx<100)&&(e.clientY-q.top)*HEIGHT/q.height>HEIGHT-70}
+function inSwap(e){if(!cfg.nextv)return false;const q=cv.getBoundingClientRect(),mx=(e.clientX-q.left)*W/q.width;return (mx<100||mx>W-100)&&(e.clientY-q.top)*HEIGHT/q.height>HEIGHT-70}
 function pauseLabel(){menu.hidden=!paused;go.innerHTML=ICON.play+(started?tr.resume:score>0?tr.cont:tr.play)}
 function setPause(v){paused=v&&!over;pauseLabel()}
 function save(){try{localStorage.setItem(SAVEKEY,JSON.stringify({grid,shift,cur,next,shots,score,level,over,record,beaten,mile,badges,maxStreak,maxDrop,curPower,cd}))}catch(e){}}
