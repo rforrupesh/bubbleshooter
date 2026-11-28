@@ -21,7 +21,7 @@ let pops=[],bumps={},slide=0,shake=0,recoil=0,load=1;
 // Custom sounds: put files in public/sounds/ and enter the path, e.g. shoot:'sounds/shoot.mp3'. Empty = test tone.
 const SOUNDS={aim:'',shoot:'',bounce:'',pop:'',drop:'',stick:'',over:'',win:'',boom:''};
 // [start frequency, end frequency, duration in s, waveform]
-const TONES={aim:[900,750,.03,'square',.04],shoot:[300,700,.12,'triangle'],bounce:[500,400,.05,'sine'],pop:[600,1100,.09,'sine'],drop:[500,120,.35,'triangle'],stick:[220,160,.06,'sine'],over:[300,70,.7,'sawtooth'],win:[500,1200,.6,'triangle'],boom:[220,35,.55,'sawtooth',.3]};
+const TONES={aim:[900,750,.03,'square',.04],shoot:[300,700,.12,'triangle'],bounce:[500,400,.05,'sine'],pop:[600,1100,.09,'sine'],drop:[500,120,.35,'triangle'],stick:[220,160,.06,'sine'],over:[300,70,.7,'sawtooth'],win:[500,1200,.6,'triangle'],boom:[220,35,.9,'sawtooth',.3]};
 let ac,bus,mute=false;
 try{mute=localStorage.getItem('stumm')==='1'}catch(e){}
 // Volume: master gain (boost x2.5 for phone speakers) + compressor so loud sounds don't distort
@@ -49,7 +49,8 @@ o.type=w;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTim
 g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(bus);o.start(t);o.stop(t+d)}
 function unlock(){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!ac){ac=new C();const m=ac.createGain(),k=ac.createDynamicsCompressor();m.gain.value=volume*2.5;m.connect(k).connect(ac.destination);bus=m;mg=ac.createGain();mg.connect(bus);musicUpdate()}if(ac.state==='suspended')ac.resume();if(MUSIC)musicUpdate()}
 // Power bubble: every STEP points (and on board clear) the next shot is a big power bubble: bomb, color blast or row blast
-let punch=0,pcx=0,pcy=0;const BOMBR=D*3.1,STEP=1200,POWERS=['bomb','color','row'];let curPower=null,powerAt=STEP;
+let punch=0,pcx=0,pcy=0,dt=1,slowUntil=0,hitUntil=0; // dt: effect speed (1 = normal, <1 = slow motion after a bomb)
+const BOMBR=D*3.1,STEP=1200,POWERS=['bomb','color','row'];let curPower=null,powerAt=STEP;
 const MSG=tr.msg;let miss=0,grace=2,streak=0,shown=0,grid,shift,ball,cur,next,shots,score,over,won,angle=-Math.PI/2,best=0;
 try{best=+localStorage.getItem('rekord')||0}catch(e){}
 const odd=r=>(r+shift)%2;
@@ -173,7 +174,7 @@ maxDrop=Math.max(maxDrop,lost.length);if(got.length+lost.length>=10)award('big')
 lost.forEach(([a,d,v])=>{const [u,w]=pos(a,d);pops.push({x:u,y:w,s:'+30',size:15,t:0});drop(a,d,v);grid[a][d]=null;score+=30});
 if(lost.length)pops.push({x:MID,y:HEIGHT-360,s:tr.dropBonus+lost.length*30,size:28,t:0});
 pops.push({x:MID,y:HEIGHT-300,s:tr.powerNames[POWERS.indexOf(type)]+'  +'+(score-start0),size:34,t:0});
-shake=type==='bomb'?30:16;punch=type==='bomb'?1:.5;pcx=ox;pcy=oy;shock();play('boom');play('drop',.2);turnEnd()}
+shake=type==='bomb'?30:16;punch=type==='bomb'?1:.5;if(type==='bomb'){hitUntil=performance.now()+110;slowUntil=performance.now()+2100}pcx=ox;pcy=oy;shock();play('boom');play('drop',.2);turnEnd()}
 function trim(){while(grid.length&&grid[grid.length-1].every(v=>v==null))grid.pop()}
 function hit(px,py){return py<=R||grid.some((l,r)=>l.some((v,c)=>{if(v==null)return false;const [a,b]=pos(r,c);return Math.hypot(a-px,b-py)<D-5}))}
 function move(o){o.x+=o.dx*2;o.y+=o.dy*2;if(o.x<R){o.x=R;o.dx=Math.abs(o.dx)}if(o.x>W-R){o.x=W-R;o.dx=-Math.abs(o.dx)}}
@@ -199,9 +200,9 @@ x.restore();return f.t<40}
 function halo(f){x.save();x.shadowColor='#fff';x.shadowBlur=35;x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(f.x,f.y,R,0,7);x.stroke();x.restore()}
 function pop(r,c,col,wait,glow){const [a,b]=pos(r,c);fx.push({x:a,y:b,col,glow,t:-wait})}
 function drop(r,c,col){const [a,b]=pos(r,c);fx.push({x:a,y:b,col,fall:true,vx:Math.random()*2-1,vy:-2,t:0})}
-function effects(){fx=fx.filter(f=>{f.t++;
+function effects(){fx=fx.filter(f=>{f.t+=dt;
 if(f.link)return true;
-if(f.blast){const life=f.blast==='bomb'?52:26,k=f.t/life;x.save();x.globalAlpha=Math.max(0,1-k);x.shadowBlur=30;x.lineCap='round';
+if(f.blast){const life=f.blast==='bomb'?62:26,k=f.t/life;x.save();x.globalAlpha=Math.max(0,1-k);x.shadowBlur=30;x.lineCap='round';
 if(f.blast==='bomb'){const cr=Math.max(1,BOMBR*.95*Math.min(1,f.t/5)*(1-k*.5)),g=x.createRadialGradient(f.x,f.y,0,f.x,f.y,cr);
 g.addColorStop(0,'#fff');g.addColorStop(.3,'#fff3a0');g.addColorStop(.65,'rgba(255,110,50,.65)');g.addColorStop(1,'rgba(255,60,120,0)');
 x.globalAlpha=Math.max(0,1-k*1.7);x.fillStyle=g;x.beginPath();x.arc(f.x,f.y,cr,0,7);x.fill();
@@ -215,12 +216,12 @@ x.shadowBlur=0;if(f.t<7){x.globalAlpha=(1-f.t/7)*.8;x.fillStyle='#fff';x.fillRec
 x.shadowColor=x.strokeStyle='#fff';x.shadowBlur=28;x.lineCap=x.lineJoin='round';
 const fade=Math.max(0,1-Math.max(0,f.t-6)/36),pr=Math.min(1,f.t/8);
 if(fade>0)f.rays.forEach(q=>{x.globalAlpha=fade;x.lineWidth=q.w*fade+.8;const L2=q.l*(1-(1-pr)**3);x.beginPath();x.moveTo(f.x,f.y);
-for(let j=1;j<=6;j++){const d=L2*j/6,jt=j<6?(Math.random()-.5)*q.j:0;x.lineTo(f.x+Math.cos(q.a)*d-Math.sin(q.a)*jt,f.y+Math.sin(q.a)*d+Math.cos(q.a)*jt)}x.stroke()});
+for(let j=1;j<=6;j++){const d=L2*j/6,jt=j<6?Math.sin(j*7.1+q.a*13+Math.floor(f.t*1.2)*5.3)*q.j*.5:0;x.lineTo(f.x+Math.cos(q.a)*d-Math.sin(q.a)*jt,f.y+Math.sin(q.a)*d+Math.cos(q.a)*jt)}x.stroke()});
 const wr=Math.min(1,f.t/18);if(wr<1){x.globalAlpha=1-wr;x.lineWidth=9*(1-wr)+1;x.beginPath();x.arc(f.x,f.y,BOMBR*1.4*(1-(1-wr)**3),0,7);x.stroke()}}
 else if(f.blast==='row'){const h=10*(1-k)+2;x.shadowColor='#35d0ff';x.fillStyle='#fff';x.fillRect(0,f.y-h,W,h*2)}
 else{x.shadowColor=x.strokeStyle='#e9b8ff';x.lineWidth=3;if(f.t<14)f.pts.forEach(([u,v])=>{x.beginPath();x.moveTo(f.x,f.y);x.lineTo((f.x+u)/2+(Math.random()-.5)*20,(f.y+v)/2+(Math.random()-.5)*20);x.lineTo(u,v);x.stroke()})}
 x.restore();return f.t<life}
-if(f.fall){f.vy+=.4;f.x+=f.vx;f.y+=f.vy;dot(f.x,f.y,f.col);return f.y<HEIGHT+40}
+if(f.fall){f.vy+=.4*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;dot(f.x,f.y,f.col);return f.y<HEIGHT+40}
 if(f.t<0){dot(f.x,f.y,f.col);if(f.glow&&f.t>-10)halo(f);return true}
 const [px,py,c]=[f.x,f.y,COLORS[f.col]];
 if(f.t<=9){const k=f.t/9,w=Math.sin(k*Math.PI*3)*.14*(1-k),r=(R-1)*(1+k*.3);
@@ -250,7 +251,7 @@ for(let i=0;i<6;i++){const q=t/500+i*Math.PI/3;x.fillStyle=type==='color'?COLORS
 x.font=Math.round(s*1.05)+'px system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';x.fillText(ic,a,b+1);x.restore()}
 function cannon(){x.save();x.translate(SX,SY);x.rotate(angle);x.fillStyle='#46598f';x.fillRect(14-recoil,-9,34,18);x.fillStyle='#ffd23f';x.fillRect(42-recoil,-11,7,22);x.restore();
 x.fillStyle='#2e3f70';x.beginPath();x.arc(SX,SY,26,0,7);x.fill()}
-function texts(){pops=pops.filter(p=>{p.t++;x.globalAlpha=Math.max(0,1-p.t/55);x.fillStyle='#fff';x.textAlign='center';
+function texts(){pops=pops.filter(p=>{p.t+=dt;x.globalAlpha=Math.max(0,1-p.t/55);x.fillStyle='#fff';x.textAlign='center';
 x.font='bold '+(p.size*Math.min(1,.4+p.t/10))+'px system-ui';x.fillText(p.s,p.x,p.y-p.t*.8);x.globalAlpha=1;return p.t<55})}
 // Impact: neighbouring bubbles move briefly
 function bump(r,c){const [px,py]=pos(r,c);grid.forEach((l,a)=>l.forEach((v,d)=>{if(v==null)return;const [u,w]=pos(a,d),dist=Math.hypot(u-px,w-py);
@@ -258,9 +259,10 @@ if(dist>0&&dist<D*2.2){const k=7*(1-dist/(D*2.2));bumps[a+','+d]={x:(u-px)/dist*
 function offset(r,c){const m=bumps[r+','+c];if(!m)return[0,0];const k=Math.sin(Math.PI*m.t/14);return[m.x*k,m.y*k]}
 function draw(){
 if(paused){x.fillStyle='#10182b';x.fillRect(0,0,W,HEIGHT);x.fillStyle='#fff';x.textAlign='center';x.font='bold 32px system-ui';x.fillText(tr.paused,MID,HEIGHT/2);requestAnimationFrame(draw);return}
+{const now=performance.now(),rem=slowUntil-now;dt=now<hitUntil?.03:rem<=0?1:rem>550?.3:.3+.7*(1-rem/550)}
 step();x.clearRect(0,0,W,HEIGHT);
 for(const k in bumps)if(++bumps[k].t>=14)delete bumps[k];
-slide*=.85;shake*=.88;recoil*=.85;punch*=.87;load=Math.min(1,load+.08);
+slide*=.85;shake*=.88;recoil*=.85;punch*=.94**dt;load=Math.min(1,load+.08);
 x.save();x.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
 if(punch>.01){const sc=1+punch*.07;x.translate(pcx,pcy);x.scale(sc,sc);x.translate(-pcx,-pcy)}
 grid.forEach((l,r)=>l.forEach((v,c)=>{if(v==null)return;const [a,b]=pos(r,c),[u,w]=offset(r,c);const q=snap&&snap.r==r&&snap.c==c?snap:null;dot(a+u+(q?q.x:0),b+w-slide+(q?q.y:0),v)}));
