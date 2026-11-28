@@ -13,6 +13,7 @@ const R=20,D=40,H=35,COLS=BIG?12:10,LIMIT=BIG?17:13,W=COLS*D,HEIGHT=BIG?700:560,
 const LEVELS={easy:{colors:4,rows:5,every:8,aim:800},medium:{colors:5,rows:6,every:6,aim:800},hard:{colors:6,rows:7,every:5,aim:130}};
 let level='medium',paused=false,overAt=0;
 const L=()=>LEVELS[level];
+const SHOT_STEPS=12; // shot speed: substeps per frame, 2px each (6 = old speed, 12 = 2x faster)
 const SAVEKEY=BIG?'spielstand-pc':'spielstand';
 const SX=MID,SY=HEIGHT-35;
 cv.width=W;cv.height=HEIGHT;
@@ -234,7 +235,7 @@ x.lineWidth=5*(1-k)+.5;for(let i=0;i<6;i++){const g=i*Math.PI/3+f.x;x.beginPath(
 for(let i=0;i<10;i++){const g=i*Math.PI/5+f.y,d=R*.5+e*(i%2?42:28),u=px+Math.cos(g)*d,v=py+Math.sin(g)*d+k*k*22;
 x.fillStyle=i%3?c:'#fff';x.beginPath();x.arc(u,v,(i%2?4:2.5)*(1-k)+.5,0,7);x.fill()}
 x.restore();return f.t<31})}
-function step(){if(!ball)return;for(let i=0;i<6&&ball;i++){const dx=ball.dx;move(ball);if(dx!==ball.dx)play('bounce');if(hit(ball.x,ball.y))land()}
+function step(){if(!ball)return;for(let i=0;i<SHOT_STEPS&&ball;i++){const dx=ball.dx;move(ball);if(dx!==ball.dx)play('bounce');if(hit(ball.x,ball.y))land()}
 if(ball){trail.push([ball.x,ball.y]);if(trail.length>8)trail.shift()}else trail=[]}
 const SHADE=['#b81f35','#0f64c4','#1f9e3d','#c98a00','#7b2cbf','#c85f00'];
 function dot(a,b,col,s=R-1){if(s<=0)return;const g=x.createRadialGradient(a-s*.25,b-s*.3,0,a,b,s);
