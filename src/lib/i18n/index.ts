@@ -14,11 +14,3 @@ export function href(lang: Lang, page = ''): string {
   const parts = [lang === defaultLang ? '' : lang, page].filter(Boolean).join('/');
   return `${base}/${parts}${parts ? '/' : ''}`;
 }
-
-/** One route per language for pages inside src/pages/[...lang]/ */
-export function langPaths() {
-  return langs.map((lang) => ({
-    params: { lang: lang === defaultLang ? undefined : lang },
-    props: { lang },
-  }));
-}

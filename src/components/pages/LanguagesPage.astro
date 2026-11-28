@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { type Lang, languages, langPaths, langs, langNames, href } from '../../lib/i18n';
-export const getStaticPaths = langPaths;
-const { lang } = Astro.props as { lang: Lang };
+import { type Lang, languages, langs, langNames, href } from "../../lib/i18n";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
 const t = languages[lang];
 ---
 <BaseLayout lang={lang} title={`${t.editionsTitle} – ${t.name}`} description={t.editionsIntro} page="languages">

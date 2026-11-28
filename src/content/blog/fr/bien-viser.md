@@ -1,4 +1,5 @@
 ---
+translationKey: "how-to-aim"
 title: "Bien viser au Bubble Shooter"
 description: "Tirs par rebond, ligne pointillée et pourquoi regarder une rangée plus loin."
 date: 2026-11-28

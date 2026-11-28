@@ -1,4 +1,5 @@
 ---
+translationKey: "how-to-aim"
 title: "So zielst du beim Bubble Shooter richtig"
 description: "Bandenschüsse, die Punktelinie und warum du eine Reihe vorausdenken solltest."
 date: 2026-11-28

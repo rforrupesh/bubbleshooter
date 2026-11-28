@@ -1,4 +1,5 @@
 ---
+translationKey: "how-to-aim"
 title: "How to aim in Bubble Shooter (and stop missing)"
 description: "Bank shots, the dotted guide and why you should look one row ahead."
 date: 2026-11-28

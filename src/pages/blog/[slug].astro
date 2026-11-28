@@ -1,0 +1,7 @@
+---
+import BlogPost from '../../components/pages/BlogPost.astro';
+import { postPaths } from '../../lib/blog';
+export const getStaticPaths = () => postPaths('en');
+const { post, alt } = Astro.props;
+---
+<BlogPost lang="en" post={post} alt={alt} />

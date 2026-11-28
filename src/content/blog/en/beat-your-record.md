@@ -1,4 +1,5 @@
 ---
+translationKey: "beat-your-record"
 title: "5 habits that raise your high score"
 description: "Small changes that help you build combos and last longer."
 date: 2026-11-27

@@ -1,4 +1,5 @@
 ---
+translationKey: "beat-your-record"
 title: "5 habitudes pour battre ton record"
 description: "Des petits changements pour enchaîner les combos et tenir plus longtemps."
 date: 2026-11-27

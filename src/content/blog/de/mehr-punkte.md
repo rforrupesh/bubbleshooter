@@ -1,4 +1,5 @@
 ---
+translationKey: "beat-your-record"
 title: "5 Gewohnheiten für mehr Punkte"
 description: "Kleine Änderungen, mit denen du Kombos aufbaust und länger durchhältst."
 date: 2026-11-27

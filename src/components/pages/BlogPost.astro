@@ -1,24 +1,11 @@
 ---
 import { render } from 'astro:content';
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { type Lang, languages, defaultLang, href } from '../../../lib/i18n';
-import { allPosts } from '../../../lib/blog';
-
-export async function getStaticPaths() {
-  const posts = await allPosts();
-  return posts.map((post) => {
-    // which languages have this post
-    const alt: Partial<Record<Lang, string>> = {};
-    for (const p of posts) if (p.slug === post.slug) alt[p.lang] = `blog/${p.slug}`;
-    return {
-      params: { lang: post.lang === defaultLang ? undefined : post.lang, slug: post.slug },
-      props: { post, lang: post.lang, alt },
-    };
-  });
-}
-
-const { post, lang, alt } = Astro.props;
-const t = languages[lang as Lang];
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { type Lang, languages, href } from '../../lib/i18n';
+import type { Post } from '../../lib/blog';
+interface Props { lang: Lang; post: Post; alt: Partial<Record<Lang, string>> }
+const { lang, post, alt } = Astro.props;
+const t = languages[lang];
 const { Content } = await render(post);
 const fmt = new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' });
 ---

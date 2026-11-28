@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { type Lang, languages, langPaths, href } from '../../lib/i18n';
-export const getStaticPaths = langPaths;
-const { lang } = Astro.props as { lang: Lang };
+import { type Lang, languages, href } from '../../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
 const t = languages[lang];
 // one card per sentence of the help text
 const steps = t.helpText.split(/(?<=\.)\s+(?=\p{Lu})/u);

@@ -7,13 +7,14 @@ Read `MEMORY.md` first (owner wishes, features, bugs, next tasks). Update it aft
 `npm install` · `npm run dev` · `npm run check` · `npm run build` · `npm run preview`
 
 ## Structure
-- `src/pages/[...lang]/` : `index.astro` (game), `how-to-play.astro`, `languages.astro`, `blog/index.astro`, `blog/[slug].astro`
+- `src/pages/` : English (`index`, `how-to-play`, `languages`, `blog/`). `src/pages/de/` and `src/pages/fr/` same files with `lang="de"` / `"fr"`. These are thin wrappers only.
+- `src/components/pages/` : real page code (`HomePage`, `HowToPlay`, `LanguagesPage`, `BlogList`, `BlogPost`), each takes `lang`
+- `src/content/blog/<lang>/<slug>.md` : posts; frontmatter `translationKey` links the same post across languages; config in `src/content.config.ts`
 - `src/layouts/BaseLayout.astro` : head, canonical, hreflang, navbar, footer
 - `src/components/` : `Navbar.astro`, `Footer.astro`, `Game.astro` (game markup, embeds canvas)
 - `src/lib/game/` : `game.ts` (`initGame(strings)`), `game.css` (scoped to `.bubble-game`)
-- `src/lib/i18n/` : `en.ts` (master keys), `de.ts`, `fr.ts`, `index.ts` (`href()`, `langPaths()`)
+- `src/lib/i18n/` : `en.ts` (master keys), `de.ts`, `fr.ts`, `index.ts` (`href()`)
 - `src/lib/site.css` : site-wide styles, `--nav-h`
-- `src/content/blog/<lang>/<slug>.md` : blog posts (same file name in each language = same post); config in `src/content.config.ts`
 - `public/` : favicon, `sounds/`
 - `.github/workflows/deploy.yml` : deploy on push to `main`
 
@@ -26,8 +27,9 @@ Language object is `tr` (`t` is used as a local name).
 ## Rules
 - All visible text goes in the language files; every language has the same keys.
 - One game only: embed with `<Game t={t} />` (one per page, it uses ids).
-- New blog post: add `.md` in `en/`, `de/`, `fr/` with the same file name. Missing translation is fine, the switcher then links to the blog list.
-- Add a language: new file in `i18n/`, add to `languages` and `langNames` in `index.ts`.
+- New blog post: add `.md` in `en/`, `de/`, `fr/` with the same `translationKey`; slug (file name) can differ per language. Missing translation is fine, the switcher then links to the blog list.
+- New page: add the component in `src/components/pages/`, then a wrapper in `src/pages/`, `de/`, `fr/`.
+- Add a language: new file in `i18n/`, add to `languages` and `langNames` in `index.ts`, copy the `src/pages/de/` folder with the new `lang`.
 - Internal links via `href()` so the GitHub Pages base path works.
 - Never hard-code board size; use `W`, `HEIGHT`. Own code, graphics, sound and text only.
 - Before saying done: check, build, test in a browser at phone and PC size, look at a screenshot.
