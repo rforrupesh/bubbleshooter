@@ -113,17 +113,17 @@
 .bubble-game.lefty #sheet{right:auto;left:max(8px,env(safe-area-inset-left))}
 .bubble-game.reduce .stage.shock,.bubble-game.reduce .prize,.bubble-game.reduce #sheet,.bubble-game.reduce #toast{animation:none}
 /* light mode: the board keeps its own background, the frame around it gets light */
-.bubble-game.light{background:radial-gradient(circle at 50% -10%,#fff,#d9ebff 50%,#b9d4f5);color:#10223f}
-.bubble-game.light h1{color:#10223f;text-shadow:none}
-.bubble-game.light .g-card{background:#ffffffb3;border-color:#10223f33}
-.bubble-game.light .g-card b{color:#b45f00}
-.bubble-game.light .g-card.hi b{color:#10223f}
-.bubble-game.light .fab{background:#ffffffd9;color:#10223f;border-color:#10223f33}
-.bubble-game.light #sheet{background:#fff;color:#10223f;border-color:#10223f33}
-.bubble-game.light #sheet .g-row,.bubble-game.light #sheet details.sec{border-color:#10223f1f}
-.bubble-game.light #sheet details.sec>summary{color:#0a6a8c}
-.bubble-game.light #sheet .sw:not([aria-pressed=true]),.bubble-game.light #zreset{background:#10223f1a}
-.bubble-game.light #sheet select{background:#eef3fb;border:1px solid #10223f33}
+[data-bs-theme=light] .bubble-game{background:radial-gradient(circle at 50% -10%,#fff,#d9ebff 50%,#b9d4f5);color:#10223f}
+[data-bs-theme=light] .bubble-game h1{color:#10223f;text-shadow:none}
+[data-bs-theme=light] .bubble-game .g-card{background:#ffffffb3;border-color:#10223f33}
+[data-bs-theme=light] .bubble-game .g-card b{color:#b45f00}
+[data-bs-theme=light] .bubble-game .g-card.hi b{color:#10223f}
+[data-bs-theme=light] .bubble-game .fab{background:#ffffffd9;color:#10223f;border-color:#10223f33}
+[data-bs-theme=light] .bubble-game #sheet{background:#fff;color:#10223f;border-color:#10223f33}
+[data-bs-theme=light] .bubble-game #sheet .g-row,[data-bs-theme=light] .bubble-game #sheet details.sec{border-color:#10223f1f}
+[data-bs-theme=light] .bubble-game #sheet details.sec>summary{color:#0a6a8c}
+[data-bs-theme=light] .bubble-game #sheet .sw:not([aria-pressed=true]),[data-bs-theme=light] .bubble-game #zreset{background:#10223f1a}
+[data-bs-theme=light] .bubble-game #sheet select{background:#eef3fb;border:1px solid #10223f33}
 
 /* PC: Customize in a Bootstrap modal */
 .bubble-game .modal{text-align:left;color:#f2f7ff}
@@ -135,10 +135,10 @@
 .bubble-game .g-x svg{width:20px;height:20px}
 .bubble-game #sheet.in-modal{position:static;width:auto;max-height:none;overflow:visible;padding:0;border:0;background:none;box-shadow:none;animation:none;color:inherit}
 .bubble-game #sheet.in-modal>h2{display:none}
-.bubble-game.light .modal-content{background:#fff;color:#10223f;border-color:#10223f33}
-.bubble-game.light .modal{color:#10223f}
-.bubble-game.light .modal-header{border-color:#10223f1f}
-.bubble-game.light .g-x{background:#10223f1a}
+[data-bs-theme=light] .bubble-game .modal-content{background:#fff;color:#10223f;border-color:#10223f33}
+[data-bs-theme=light] .bubble-game .modal{color:#10223f}
+[data-bs-theme=light] .bubble-game .modal-header{border-color:#10223f1f}
+[data-bs-theme=light] .bubble-game .g-x{background:#10223f1a}
 
 /* wide settings dialog with tabs (PC) */
 .bubble-game .modal-dialog{--bs-modal-width:min(1000px,94vw);max-width:var(--bs-modal-width)}
@@ -154,19 +154,20 @@
 .bubble-game .modal-footer .g-act button{flex:none;padding:10px 18px}
 .bubble-game #czCancel{padding:10px 18px;background:none}
 .bubble-game #czOk{padding:10px 30px;background:linear-gradient(#52ecff,#149cd8);color:#04202e}
-.bubble-game.light .cz-tabs,.bubble-game.light .modal-footer{border-color:#10223f1f}
-.bubble-game.light .cz-tabs button[aria-selected=true]{color:#0a6a8c}
+[data-bs-theme=light] .bubble-game .cz-tabs,[data-bs-theme=light] .bubble-game .modal-footer{border-color:#10223f1f}
+[data-bs-theme=light] .bubble-game .cz-tabs button[aria-selected=true]{color:#0a6a8c}
 
 /* svg icons in Customize */
 .bubble-game .g-row>label>svg,.bubble-game .g-row>span>svg{opacity:.85}
 .bubble-game #sheet details.sec>summary .sl,.bubble-game .cz-tabs button,.bubble-game .modal-title,.bubble-game #sheet>h2,.bubble-game .g-act button,.bubble-game #czOk{display:inline-flex;align-items:center;gap:8px}
 .bubble-game .cz-tabs button svg{width:20px;height:20px}
 .bubble-game .modal-title svg,.bubble-game #sheet>h2 svg{width:24px;height:24px;color:#7fe6ff}
-.bubble-game.light .modal-title svg{color:#0a6a8c}
+[data-bs-theme=light] .bubble-game .modal-title svg{color:#0a6a8c}
 .site-nav .nav-ic{vertical-align:-3px}
 .bubble-game #sheet .g-act button{padding:12px 6px;font-size:calc(.82rem*var(--ui,1));gap:6px;white-space:nowrap}
 .bubble-game .g-act button svg{width:18px;height:18px}
-.bubble-game.light #menu{background:radial-gradient(circle at 50% -10%,#fff,#d9ebff 50%,#b9d4f5);color:#10223f}
-.bubble-game.light #menu h2{color:#10223f}
-.bubble-game.light #menu #menunew{background:#10223f1a;color:#10223f}
-.bubble-game.light #shade{background:#10223f66}
+[data-bs-theme=light] .bubble-game #menu{background:radial-gradient(circle at 50% -10%,#fff,#d9ebff 50%,#b9d4f5);color:#10223f}
+[data-bs-theme=light] .bubble-game #menu h2{color:#10223f}
+[data-bs-theme=light] .bubble-game #menu #menunew{background:#10223f1a;color:#10223f}
+[data-bs-theme=light] .bubble-game #shade{background:#10223f66}
+.bubble-game:not(.ready) canvas{visibility:hidden} /* hidden until applyCfg() has set the saved theme: no dark flash */
