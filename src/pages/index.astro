@@ -1,4 +1,49 @@
 ---
 import HomePage from '../components/pages/HomePage.astro';
+import { href } from '../lib/i18n';
+const lang = 'en';
 ---
-<HomePage lang="en" />
+<HomePage lang="en">
+  <!-- SEO text under the game: edit freely -->
+  <article class="container py-5 post" style="max-width: 760px">
+    <h2 class="mb-3">Play Bubble Shooter Online for Free</h2>
+    <p>Bubble Pop Fun is a free bubble shooter game that runs right in your browser. There is nothing to install and no account to make. Open the page, aim, shoot and pop. It works on phones, tablets and computers, and the game saves your progress on its own, so you can close the tab and come back to the same board later.</p>
+
+    <h3 class="mt-4">What is a bubble shooter game?</h3>
+    <p>Bubble shooter is one of the oldest and simplest puzzle ideas around. A wall of colored bubbles hangs from the top of the screen. At the bottom sits a cannon that fires one bubble at a time. When you land a bubble next to others of the same color and make a group of three or more, the group pops. Bubbles that lose their connection to the ceiling fall and take points with them. The goal is to clear as much as you can before the wall creeps down to the red line. The rules fit in two minutes, but good play takes much longer to learn, which is why people keep coming back to it.</p>
+
+    <h3 class="mt-4">How to play Bubble Pop Fun</h3>
+    <p>Move your mouse or finger to aim. A dotted guide shows the path of the bubble, including bounces off the side walls, and a ring marks the exact spot where it will land. Click or lift your finger to shoot. Match three or more bubbles of the same color to pop them. After every few shots a new row is added at the top, and how often that happens depends on the level you picked. If the bubbles reach the red line, the game is over. The line blinks when you are getting close, so you get a warning before it is too late.</p>
+    <p>You can also swap the bubble in the cannon with the next one using the button in the bottom left corner. On a keyboard, P pauses the game and S swaps. For a step-by-step version of the rules, see <a href={href(lang, 'how-to-play')}>how to play</a>.</p>
+
+    <h3 class="mt-4">Scoring: combos and drop bonuses</h3>
+    <p>Every pop scores points, and bigger groups are worth more per bubble. The real points come from combos. Each shot in a row that pops something raises your streak multiplier, up to x5, and a miss resets it. Four or more bubbles popped at once also light up the board with a glow, so you can see a good shot happening.</p>
+    <p>Falling bubbles are worth even more. Each bubble that drops after you cut its support gives 20 points, or 30 each when five or more fall together, and the whole bonus is multiplied by your combo. One well-placed shot that brings down a big hanging cluster can be worth more than ten ordinary pops.</p>
+
+    <h3 class="mt-4">Milestones, badges and your high score</h3>
+    <p>The game keeps your best score on your device and shows how many points you still need to beat it. When you set a new record there is a small celebration. Along the way you pass milestones at 1,000, 2,500, 5,000 and 10,000 points, and then every 5,000 after that.</p>
+    <p>Three badges are waiting as well: Big Shot for popping 10 or more bubbles with a single shot, Combo Master for a x5 streak, and Board Cleaner for wiping the board completely. Each badge can be earned once per game, so a clean run can collect all three.</p>
+
+    <h3 class="mt-4">Three levels, from relaxed to tough</h3>
+    <p>Easy uses four colors and adds a new row only every eight shots, which leaves plenty of time to think. Medium uses five colors and a new row every six shots. Hard uses six colors, a new row every five shots, and a much shorter aim guide, so you have to judge the bounces yourself. You can switch the level in the menu whenever you like. Your best score is shared by all levels, so easy mode is a gentle way to warm up before you chase a record on hard.</p>
+
+    <h3 class="mt-4">A few tips that actually help</h3>
+    <p>Aim for the bubbles that hold a large group in place, because cutting them loose gives you the drop bonus. Keep an eye on how many colors are left on the board, and save the swap for a moment when the bubble in your cannon has nowhere good to go. And remember that a quiet shot that keeps your combo alive is often worth more than a bold one that misses. We go deeper on this in the <a href={href(lang, 'blog')}>blog</a>.</p>
+
+    <h3 class="mt-4">Play on any device</h3>
+    <p>Bubble Pop Fun is made for touch as well as mouse. On a phone the board fits the screen without scrolling, and on a wide screen you get a larger board with more columns. Sound, music, vibration and volume can be changed in the three-line menu at the bottom right, and there is a full-screen option if you want to focus. The game pauses by itself when you switch to another tab or app, so a phone call will not cost you a run.</p>
+
+    <h3 class="mt-4">A game for short breaks and long evenings</h3>
+    <p>A round can last two minutes on the bus or an hour at home, and nothing is lost either way. Beginners can learn the basics on easy while experienced players test their aim on hard. There are no timers pushing you and no levels to unlock, just you, the board and your own record. If you enjoy relaxed puzzle games that still reward clever play, this one is built for you.</p>
+
+    <h3 class="mt-4">Frequently asked questions</h3>
+    <h4 class="h6 mt-3">Is Bubble Pop Fun really free?</h4>
+    <p>Yes. You can play as long as you like without paying and without creating an account.</p>
+    <h4 class="h6 mt-3">Do I need to download anything?</h4>
+    <p>No. The game runs in your browser on any recent phone, tablet or computer.</p>
+    <h4 class="h6 mt-3">Is my progress saved?</h4>
+    <p>Yes, in the browser on your device, including your best score and the game in progress. If you clear your browser data or open the game on another device, you start fresh.</p>
+    <h4 class="h6 mt-3">Which languages can I play in?</h4>
+    <p>English, German and French. The game is the same in each one, and you can pick a language on the <a href={href(lang, 'languages')}>languages page</a>.</p>
+  </article>
+</HomePage>

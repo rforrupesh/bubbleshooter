@@ -1,9 +1,9 @@
 # Project memory
-Last update: 2026-11-28 (zip 15)
+Last update: 2026-11-28 (zip 16)
 
 ## Owner
 - Talks in Hinglish, short requests, often with typos. Uses PC, phone and tablet matter.
-- Zip file names: `blasenspass (N).zip`, N goes up by 1 with each new zip (current: 15)
+- Zip file names: `blasenspass (N).zip`, N goes up by 1 with each new zip (current: 16)
 - Plan: micro niche "Bubble Shooter" web game; English first, then other languages on other domains/folders; beginner to advanced.
 - Free, no login, no download, hosted on GitHub Pages. Will supply own custom sounds later.
 
@@ -27,6 +27,8 @@ Last update: 2026-11-28 (zip 15)
 - Zip 14: folders fixed to real Astro structure (src/, public/, .github/workflows/deploy.yml). Added blog (`src/content/blog/<lang>/<slug>.md`, 2 posts x EN/DE/FR) and language page `/languages/`. Old sample `astro.yml` removed (Node 20 caused build error). Live URL: rforrupesh.github.io/bubbleshooter/
 
 - Zip 15: explicit page folders `src/pages/` (EN, `/`), `src/pages/de/`, `src/pages/fr/` with thin wrappers; real page code in `src/components/pages/`. Blog posts linked by `translationKey` in frontmatter, each language has its own slug (e.g. `/de/blog/so-zielst-du-richtig/`).
+
+- Zip 16: ~1000-word SEO text under the game on `/`, `/de/`, `/fr/`. It sits in the wrapper files (`src/pages/index.astro`, `de/index.astro`, `fr/index.astro`) inside `<HomePage>` (HomePage has a `<slot />` under the game) so the owner can edit it by hand. Text is not in the i18n files on purpose. Keep it true to the game (levels: easy 4 colors/row every 8, medium 5/6, hard 6/5 + short aim guide).
 
 ## Features
 ### Gameplay

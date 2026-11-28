@@ -1,4 +1,49 @@
 ---
 import HomePage from '../../components/pages/HomePage.astro';
+import { href } from '../../lib/i18n';
+const lang = 'de';
 ---
-<HomePage lang="de" />
+<HomePage lang="de">
+  <!-- SEO text under the game: edit freely -->
+  <article class="container py-5 post" style="max-width: 760px">
+    <h2 class="mb-3">Bubble Shooter kostenlos online spielen</h2>
+    <p>Bubble Pop Fun ist ein kostenloses Bubble-Shooter-Spiel, das direkt im Browser läuft. Du musst nichts installieren und kein Konto anlegen. Seite öffnen, zielen, schießen, platzen lassen. Das Spiel funktioniert auf Smartphone, Tablet und Computer und speichert deinen Fortschritt von selbst. Du kannst den Tab also schließen und später mit demselben Spielfeld weitermachen.</p>
+
+    <h3 class="mt-4">Was ist ein Bubble Shooter?</h3>
+    <p>Bubble Shooter gehört zu den ältesten und einfachsten Puzzle-Ideen überhaupt. Eine Wand aus bunten Blasen hängt am oberen Bildrand. Unten steht eine Kanone, die jeweils eine Blase abfeuert. Setzt du eine Blase neben Blasen derselben Farbe und entsteht eine Gruppe aus mindestens drei, platzt sie. Blasen, die keine Verbindung mehr zur Decke haben, fallen herunter und bringen Punkte. Ziel ist es, so viel wie möglich abzuräumen, bevor die Wand bis zur roten Linie sinkt. Die Regeln lernst du in zwei Minuten, gutes Spielen dauert deutlich länger, und genau deshalb kommen viele immer wieder zurück.</p>
+
+    <h3 class="mt-4">So spielst du Bubble Pop Fun</h3>
+    <p>Zielen kannst du mit der Maus oder dem Finger. Eine gepunktete Linie zeigt den Weg der Blase samt Abprallern an den Seitenwänden, und ein Ring markiert die Stelle, an der sie landet. Mit einem Klick oder beim Loslassen des Fingers schießt du. Drei oder mehr Blasen derselben Farbe platzen. Nach einigen Schüssen kommt oben eine neue Reihe dazu, wie oft, hängt vom gewählten Level ab. Erreichen die Blasen die rote Linie, ist das Spiel vorbei. Die Linie blinkt, wenn es eng wird, du wirst also rechtzeitig gewarnt.</p>
+    <p>Mit dem Knopf unten links tauschst du die Blase in der Kanone gegen die nächste. Auf der Tastatur pausiert P das Spiel und S tauscht. Die Regeln Schritt für Schritt findest du unter <a href={href(lang, 'how-to-play')}>So wird gespielt</a>.</p>
+
+    <h3 class="mt-4">Punkte: Kombos und Fallbonus</h3>
+    <p>Jedes Platzen bringt Punkte, und größere Gruppen sind pro Blase mehr wert. Die großen Punkte kommen aber aus Kombos. Jeder Schuss in Folge, der etwas trifft, erhöht deinen Multiplikator bis x5, ein Fehlschuss setzt ihn zurück. Platzen vier oder mehr Blasen auf einmal, leuchtet das Feld auf, du siehst also, dass dir gerade ein guter Schuss gelingt.</p>
+    <p>Fallende Blasen zählen noch mehr. Jede Blase, die herunterfällt, nachdem du ihren Halt gelöst hast, gibt 20 Punkte, bei fünf oder mehr gleichzeitig sogar 30 pro Blase, und der ganze Bonus wird mit deiner Kombo multipliziert. Ein gut platzierter Schuss, der eine große hängende Gruppe löst, kann mehr wert sein als zehn normale Treffer.</p>
+
+    <h3 class="mt-4">Meilensteine, Abzeichen und Rekord</h3>
+    <p>Dein Bestwert wird auf deinem Gerät gespeichert, und das Spiel zeigt dir, wie viele Punkte noch bis zum Rekord fehlen. Knackst du ihn, gibt es eine kleine Feier. Unterwegs erreichst du Meilensteine bei 1.000, 2.500, 5.000 und 10.000 Punkten und danach alle 5.000.</p>
+    <p>Dazu gibt es drei Abzeichen: Großer Wurf für 10 oder mehr Blasen mit einem Schuss, Kombo-Meister für eine x5-Serie und Feldräumer für ein komplett leeres Feld. Jedes Abzeichen gibt es einmal pro Spiel, eine saubere Partie kann also alle drei einsammeln.</p>
+
+    <h3 class="mt-4">Drei Level, von entspannt bis schwer</h3>
+    <p>Leicht nutzt vier Farben und fügt nur alle acht Schüsse eine neue Reihe hinzu, du hast also viel Zeit zum Nachdenken. Mittel hat fünf Farben und alle sechs Schüsse eine neue Reihe. Schwer hat sechs Farben, alle fünf Schüsse eine neue Reihe und eine viel kürzere Zielhilfe, die Abpraller musst du also selbst einschätzen. Das Level kannst du jederzeit im Menü wechseln. Dein Bestwert gilt für alle Level, leicht ist deshalb ein guter Einstieg, bevor du auf schwer Rekorde jagst.</p>
+
+    <h3 class="mt-4">Ein paar Tipps, die wirklich helfen</h3>
+    <p>Ziele auf die Blasen, die eine große Gruppe festhalten, denn wenn du sie löst, gibt es den Fallbonus. Behalte im Blick, wie viele Farben noch im Feld sind, und spare den Tausch für Momente, in denen die Blase in der Kanone keinen guten Platz hat. Und denk daran: Ein ruhiger Schuss, der die Kombo hält, ist oft mehr wert als ein mutiger Fehlschuss. Mehr dazu liest du im <a href={href(lang, 'blog')}>Blog</a>.</p>
+
+    <h3 class="mt-4">Auf jedem Gerät spielen</h3>
+    <p>Bubble Pop Fun ist für Touch und Maus gemacht. Auf dem Smartphone passt das Spielfeld ohne Scrollen auf den Bildschirm, auf einem breiten Bildschirm bekommst du ein größeres Feld mit mehr Spalten. Ton, Musik, Vibration und Lautstärke änderst du im Drei-Striche-Menü unten rechts, und für mehr Konzentration gibt es einen Vollbildmodus. Das Spiel pausiert von selbst, wenn du den Tab oder die App wechselst, ein Anruf kostet dich also keine Partie.</p>
+
+    <h3 class="mt-4">Ein Spiel für kurze Pausen und lange Abende</h3>
+    <p>Eine Runde kann zwei Minuten im Bus oder eine Stunde zu Hause dauern, und in beiden Fällen geht nichts verloren. Anfänger lernen die Grundlagen auf leicht, erfahrene Spieler testen ihre Treffsicherheit auf schwer. Es gibt keinen Zeitdruck und keine Level, die erst freigeschaltet werden müssen, nur dich, das Spielfeld und deinen eigenen Rekord. Wenn du entspannte Knobelspiele magst, die kluges Spielen trotzdem belohnen, ist dieses Spiel genau das Richtige. Du kannst es allein spielen, mit der Familie am Tablet oder zwischendurch am Arbeitsplatz, und es braucht dafür weder Vorwissen noch eine Anleitung, die länger als diese Seite ist.</p>
+
+    <h3 class="mt-4">Häufige Fragen</h3>
+    <h4 class="h6 mt-3">Ist Bubble Pop Fun wirklich kostenlos?</h4>
+    <p>Ja. Du kannst so lange spielen, wie du willst, ohne zu bezahlen und ohne Konto.</p>
+    <h4 class="h6 mt-3">Muss ich etwas herunterladen?</h4>
+    <p>Nein. Das Spiel läuft im Browser auf jedem aktuellen Smartphone, Tablet oder Computer.</p>
+    <h4 class="h6 mt-3">Wird mein Fortschritt gespeichert?</h4>
+    <p>Ja, im Browser auf deinem Gerät, samt Bestwert und laufendem Spiel. Löschst du die Browserdaten oder öffnest das Spiel auf einem anderen Gerät, fängst du neu an.</p>
+    <h4 class="h6 mt-3">In welchen Sprachen kann ich spielen?</h4>
+    <p>Auf Englisch, Deutsch und Französisch. Das Spiel ist in allen gleich, die Sprache wählst du auf der <a href={href(lang, 'languages')}>Sprachenseite</a>.</p>
+  </article>
+</HomePage>

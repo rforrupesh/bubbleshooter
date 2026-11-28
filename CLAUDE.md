@@ -7,7 +7,7 @@ Read `MEMORY.md` first (owner wishes, features, bugs, next tasks). Update it aft
 `npm install` · `npm run dev` · `npm run check` · `npm run build` · `npm run preview`
 
 ## Structure
-- `src/pages/` : English (`index`, `how-to-play`, `languages`, `blog/`). `src/pages/de/` and `src/pages/fr/` same files with `lang="de"` / `"fr"`. These are thin wrappers only.
+- `src/pages/` : English (`index`, `how-to-play`, `languages`, `blog/`). `src/pages/de/` and `src/pages/fr/` same files with `lang="de"` / `"fr"`. Wrappers; the home wrapper also holds the SEO article under the game (hand-edited HTML, per language).
 - `src/components/pages/` : real page code (`HomePage`, `HowToPlay`, `LanguagesPage`, `BlogList`, `BlogPost`), each takes `lang`
 - `src/content/blog/<lang>/<slug>.md` : posts; frontmatter `translationKey` links the same post across languages; config in `src/content.config.ts`
 - `src/layouts/BaseLayout.astro` : head, canonical, hreflang, navbar, footer

@@ -1,4 +1,49 @@
 ---
 import HomePage from '../../components/pages/HomePage.astro';
+import { href } from '../../lib/i18n';
+const lang = 'fr';
 ---
-<HomePage lang="fr" />
+<HomePage lang="fr">
+  <!-- SEO text under the game: edit freely -->
+  <article class="container py-5 post" style="max-width: 760px">
+    <h2 class="mb-3">Jouer au Bubble Shooter gratuitement en ligne</h2>
+    <p>Bulles Fun est un jeu de bubble shooter gratuit qui tourne directement dans ton navigateur. Rien à installer, aucun compte à créer. Ouvre la page, vise, tire et fais éclater. Le jeu fonctionne sur téléphone, tablette et ordinateur, et il sauvegarde ta progression tout seul : tu peux fermer l'onglet et retrouver la même partie plus tard.</p>
+
+    <h3 class="mt-4">Qu'est-ce qu'un bubble shooter ?</h3>
+    <p>Le bubble shooter est l'une des idées de puzzle les plus anciennes et les plus simples. Un mur de bulles colorées est accroché en haut de l'écran. En bas, un canon tire une bulle à la fois. Quand tu poses une bulle à côté de bulles de la même couleur et que tu formes un groupe d'au moins trois, le groupe éclate. Les bulles qui ne tiennent plus au plafond tombent et rapportent des points. Le but est d'en éliminer le plus possible avant que le mur n'atteigne la ligne rouge. Les règles s'apprennent en deux minutes, bien jouer prend beaucoup plus de temps, et c'est pour ça qu'on y revient.</p>
+
+    <h3 class="mt-4">Comment jouer à Bulles Fun</h3>
+    <p>Vise avec la souris ou le doigt. Une ligne pointillée montre le chemin de la bulle, rebonds sur les murs compris, et un anneau marque l'endroit exact où elle va se poser. Clique ou lève le doigt pour tirer. Trois bulles ou plus de la même couleur éclatent. Après quelques tirs, une nouvelle rangée apparaît en haut, plus ou moins souvent selon le niveau choisi. Si les bulles touchent la ligne rouge, la partie est perdue. La ligne clignote quand le danger approche, tu es donc prévenu à temps.</p>
+    <p>Le bouton en bas à gauche échange la bulle du canon avec la suivante. Au clavier, P met en pause et S échange. Pour les règles pas à pas, va sur la page <a href={href(lang, 'how-to-play')}>comment jouer</a>.</p>
+
+    <h3 class="mt-4">Score : combos et bonus de chute</h3>
+    <p>Chaque éclatement rapporte des points, et les gros groupes valent plus par bulle. Les vrais points viennent des combos. Chaque tir d'affilée qui fait éclater quelque chose augmente ton multiplicateur, jusqu'à x5, et un tir raté le remet à zéro. Quand quatre bulles ou plus éclatent d'un coup, le plateau s'illumine : tu vois qu'un beau tir est en train de se produire.</p>
+    <p>Les bulles qui tombent valent encore plus. Chaque bulle qui chute après que tu as coupé son support donne 20 points, ou 30 chacune si cinq bulles ou plus tombent ensemble, et tout le bonus est multiplié par ton combo. Un seul tir bien placé qui fait tomber un gros amas suspendu peut valoir plus que dix éclatements ordinaires.</p>
+
+    <h3 class="mt-4">Paliers, badges et meilleur score</h3>
+    <p>Ton meilleur score est gardé sur ton appareil, et le jeu t'indique combien de points il te manque pour le battre. Quand tu établis un nouveau record, une petite célébration s'affiche. En chemin, tu franchis des paliers à 1 000, 2 500, 5 000 et 10 000 points, puis tous les 5 000.</p>
+    <p>Trois badges t'attendent aussi : Gros coup pour 10 bulles ou plus en un seul tir, Maître du combo pour une série x5, et Nettoyeur pour un plateau entièrement vidé. Chaque badge se gagne une fois par partie, une partie parfaite peut donc les récolter tous les trois.</p>
+
+    <h3 class="mt-4">Trois niveaux, de détendu à difficile</h3>
+    <p>Facile utilise quatre couleurs et n'ajoute une rangée que tous les huit tirs, ce qui laisse le temps de réfléchir. Moyen utilise cinq couleurs et une rangée tous les six tirs. Difficile utilise six couleurs, une rangée tous les cinq tirs et un guide de visée bien plus court : à toi de juger les rebonds. Tu peux changer de niveau dans le menu quand tu veux. Ton meilleur score est commun à tous les niveaux, le mode facile est donc un bon échauffement avant de chasser un record en difficile.</p>
+
+    <h3 class="mt-4">Quelques conseils qui servent vraiment</h3>
+    <p>Vise les bulles qui retiennent un gros groupe, car les libérer déclenche le bonus de chute. Surveille combien de couleurs il reste sur le plateau, et garde l'échange pour les moments où la bulle du canon n'a nulle part où aller. Et rappelle-toi qu'un tir tranquille qui garde le combo vaut souvent mieux qu'un tir audacieux qui rate. On en parle plus en détail sur le <a href={href(lang, 'blog')}>blog</a>.</p>
+
+    <h3 class="mt-4">Joue sur n'importe quel appareil</h3>
+    <p>Bulles Fun est pensé pour le tactile comme pour la souris. Sur téléphone, le plateau tient dans l'écran sans défiler, et sur un grand écran tu as un plateau plus large avec plus de colonnes. Le son, la musique, la vibration et le volume se règlent dans le menu à trois traits en bas à droite, et un mode plein écran t'aide à te concentrer. Le jeu se met en pause tout seul quand tu changes d'onglet ou d'application : un appel ne te fera pas perdre une partie.</p>
+
+    <h3 class="mt-4">Un jeu pour les pauses courtes et les longues soirées</h3>
+    <p>Une partie peut durer deux minutes dans le bus ou une heure à la maison, et rien n'est perdu dans les deux cas. Les débutants apprennent les bases en facile pendant que les joueurs expérimentés testent leur précision en difficile. Pas de chronomètre qui te presse, pas de niveaux à débloquer : juste toi, le plateau et ton propre record. Si tu aimes les puzzles détendus qui récompensent quand même le bon jeu, celui-ci est fait pour toi.</p>
+
+    <h3 class="mt-4">Questions fréquentes</h3>
+    <h4 class="h6 mt-3">Bulles Fun est-il vraiment gratuit ?</h4>
+    <p>Oui. Tu peux jouer aussi longtemps que tu veux, sans payer et sans créer de compte.</p>
+    <h4 class="h6 mt-3">Faut-il télécharger quelque chose ?</h4>
+    <p>Non. Le jeu fonctionne dans le navigateur de n'importe quel téléphone, tablette ou ordinateur récent.</p>
+    <h4 class="h6 mt-3">Ma progression est-elle sauvegardée ?</h4>
+    <p>Oui, dans le navigateur de ton appareil, avec ton meilleur score et la partie en cours. Si tu effaces les données du navigateur ou ouvres le jeu sur un autre appareil, tu repars de zéro.</p>
+    <h4 class="h6 mt-3">Dans quelles langues peut-on jouer ?</h4>
+    <p>En anglais, en allemand et en français. Le jeu est le même partout, et tu choisis la langue sur la <a href={href(lang, 'languages')}>page des langues</a>.</p>
+  </article>
+</HomePage>
