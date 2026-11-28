@@ -295,7 +295,7 @@ function aim(e){const b=cv.getBoundingClientRect(),mx=(e.clientX-b.left)*W/b.wid
 angle=Math.atan2(Math.min(my-SY,-1),mx-SX);angle=Math.max(-Math.PI+.15,Math.min(-.15,angle))}
 // Tick sound while aiming: every 0.06 rad, at most every 50 ms
 let tickAngle=angle,tickTime=0;
-function aimSound(e){aim(e);const now=performance.now();
+function aimSound(e){aim(e);if(!paused&&!over&&(toastTimer||toasts.length))clearToasts();const now=performance.now();
 if(!ball&&!over&&Math.abs(angle-tickAngle)>=.06&&now-tickTime>=50){tickAngle=angle;tickTime=now;play('aim')}}
 cv.onpointermove=e=>{aimSound(e);swapHot=inSwap(e);cv.style.cursor=swapHot&&!over&&!curPower?'pointer':''};cv.onpointerleave=()=>{swapHot=false;cv.style.cursor=''};cv.onpointerdown=e=>{unlock();aimSound(e)};
 cv.onpointerup=e=>{unlock();
