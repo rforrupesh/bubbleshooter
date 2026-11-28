@@ -274,8 +274,14 @@ if(!ball&&!over)path();
 effects();fx=fx.filter(f=>!f.link||link(f));
 trail.forEach(([a,b],i)=>{x.globalAlpha=i/20;dot(a,b,ball.col,6+i);x.globalAlpha=1});
 x.restore();cannon();
-if(ball)ball.power?pdot(ball.x,ball.y,ball.power):dot(ball.x,ball.y,ball.col);else if(curPower)pdot(SX,SY,curPower,load);else dot(SX,SY,cur,(R-1)*load);texts();
-dot(50,HEIGHT-25,next,13);x.fillStyle='#eef';x.font='13px system-ui';x.textAlign='center';x.fillText(tr.next,50,HEIGHT-50);x.fillText(tr.newRowIn+(L().every-shots%L().every),W-80,HEIGHT-20);
+let lx=SX,lyy=SY,ls=(R-1)*load,nx=50,ny=HEIGHT-25,ns=13;
+if(swp){swp.t+=1/22;const k=Math.min(1,swp.t),e=k<.5?2*k*k:1-(-2*k+2)**2/2,j=Math.sin(Math.PI*k);
+lx=50+(SX-50)*e;lyy=HEIGHT-25+(SY-HEIGHT+25)*e-j*80;ls=13+(R-1-13)*e;
+nx=SX+(50-SX)*e;ny=SY+(HEIGHT-25-SY)*e-j*40;ns=R-1+(13-R+1)*e;if(k>=1)swp=null}
+if(ball)ball.power?pdot(ball.x,ball.y,ball.power):dot(ball.x,ball.y,ball.col);else if(curPower)pdot(SX,SY,curPower,load);else dot(lx,lyy,cur,ls);texts();
+if(swapHot&&!over&&!curPower){x.save();x.strokeStyle='#fff';x.shadowColor='#fff';x.shadowBlur=14;x.lineWidth=2;x.beginPath();x.arc(50,HEIGHT-25,19+Math.sin(performance.now()/130)*1.5,0,7);x.stroke();x.restore()}
+if(!curPower){x.save();x.translate(70,HEIGHT-40);x.scale(.65,.65);x.globalAlpha=swapHot?1:.55;x.strokeStyle='#fff';x.lineWidth=2.4;x.lineCap=x.lineJoin='round';x.stroke(SWAPICON);x.restore()}
+dot(nx,ny,next,ns);x.fillStyle='#eef';x.font='13px system-ui';x.textAlign='center';x.fillText(tr.next,50,HEIGHT-50);x.fillText(tr.newRowIn+(L().every-shots%L().every),W-80,HEIGHT-20);
 if(over&&!fx.length){x.fillStyle='#000c';x.fillRect(0,0,W,HEIGHT);x.textAlign='center';x.fillStyle='#fff';x.font='bold 34px system-ui';x.fillText(tr.gameOver,MID,210);
 x.font='22px system-ui';x.fillText(tr.scoreLabel+score,MID,260);x.fillText(tr.bestLabel+best,MID,295);
 if(beaten){x.fillStyle='#7dffb4';x.font='bold 24px system-ui';x.fillText(tr.newRecord,MID,165)}x.fillStyle='#ffd23f';x.fillRect(MID-125,340,250,52);x.fillStyle='#111';x.font='bold 18px system-ui';x.fillText(tr.tapAgain,MID,372);summary()}
@@ -290,7 +296,7 @@ angle=Math.atan2(Math.min(my-SY,-1),mx-SX);angle=Math.max(-Math.PI+.15,Math.min(
 let tickAngle=angle,tickTime=0;
 function aimSound(e){aim(e);const now=performance.now();
 if(!ball&&!over&&Math.abs(angle-tickAngle)>=.06&&now-tickTime>=50){tickAngle=angle;tickTime=now;play('aim')}}
-cv.onpointermove=aimSound;cv.onpointerdown=e=>{unlock();aimSound(e)};
+cv.onpointermove=e=>{aimSound(e);swapHot=inSwap(e);cv.style.cursor=swapHot&&!over&&!curPower?'pointer':''};cv.onpointerleave=()=>{swapHot=false;cv.style.cursor=''};cv.onpointerdown=e=>{unlock();aimSound(e)};
 cv.onpointerup=e=>{unlock();
 if(paused){setPause(false);return}
 if(over){if(performance.now()-overAt>800)start();return}
@@ -301,7 +307,11 @@ const ICON={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7
 const $=id=>document.getElementById(id);
 const menu=$('menu'),go=$('go'),sel=$('level'),sheet=$('sheet'),shade=$('shade'),openBtn=$('open'),restartBtn=$('restart');
 let started=false,wasPaused=false,armed=null;
-function swap(){if(ball||over||paused||curPower)return;[cur,next]=[next,cur];load=.3;play('stick');save()}
+// swap: the two bubbles jump past each other (cannon <-> Next spot). On PC the round button is hidden; the Next bubble on the board is the swap button.
+let swp=null,swapHot=false;
+function swap(){if(ball||over||paused||curPower)return;[cur,next]=[next,cur];load=1;swp={t:0};play('stick');save()}
+const SWAPICON=new Path2D('M4 8h13M14 4l4 4-4 4M20 16H7M10 12l-4 4 4 4');
+function inSwap(e){const q=cv.getBoundingClientRect();return (e.clientX-q.left)*W/q.width<100&&(e.clientY-q.top)*HEIGHT/q.height>HEIGHT-70}
 function pauseLabel(){menu.hidden=!paused;go.innerHTML=ICON.play+(started?tr.resume:score>0?tr.cont:tr.play)}
 function setPause(v){paused=v&&!over;pauseLabel()}
 function save(){try{localStorage.setItem(SAVEKEY,JSON.stringify({grid,shift,cur,next,shots,score,level,over,record,beaten,mile,badges,maxStreak,maxDrop,curPower,powerAt}))}catch(e){}}
@@ -323,6 +333,7 @@ const vs=$('vol');vs.value=Math.round(volume*100);
 vs.oninput=()=>{volume=vs.value/100;if(bus)bus.gain.value=volume*2.5;store('laut',volume);musicUpdate()};
 vs.onchange=()=>{unlock();play('pop')};
 if(!navigator.vibrate)$('vibrow').hidden=true;
+if(BIG)$('swap').style.display='none';
 // restart needs a second tap while a game is running (no browser popup, so full screen stays)
 const running=()=>score>0&&!over;
 function disarm(){armed=null;restartBtn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></svg>'+tr.restart;$('menunew').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></svg>'+tr.newGame;sel.value=level}
