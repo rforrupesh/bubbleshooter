@@ -258,7 +258,8 @@ const BGS=['linear-gradient(#173253,#0d1a33)','linear-gradient(#0e7c9b,#04243a)'
 const CANNONS=[['#46598f','#ffd23f','#2e3f70'],['#d4a017','#fff3b0','#8a6508'],['#0b1226','#3ee6ff','#0b1226'],['#ff6bd6','#ffffff','#b8399a'],['#9aa7b8','#e8eef7','#5b6778']];
 const SZ=[.85,1,1.08],GLOW=[0,6,14],PKS=[0,.5,1,2],SKS=[0,.5,1,1.6],ASP=[.7,1,1.4];
 const PK=()=>PKS[cfg.particles],SK=()=>cfg.reduce?0:SKS[cfg.shake],AS=()=>ASP[cfg.speed],popStyle=()=>cfg.reduce?3:cfg.pop;
-function applyPalette(){const p=cfg.cb?CBPAL:PALS[cfg.colors]||COLOR0;p.c.forEach((v,i)=>COLORS[i]=v);p.s.forEach((v,i)=>SHADE[i]=v)}
+const PALL={1:{c:['#e8566d','#3f8ee0','#2fb04a','#e0aa1a','#9a5de0','#f0862e'],s:['#a8324a','#1f60b0','#177a30','#a87a08','#6a35b0','#b05a14']},4:{c:['#0096b8','#2aa5cc','#1fa396','#3aa0c8','#2a6ee0','#3fb04c'],s:['#006a86','#16789a','#116e66','#2a7898','#1a48a8','#2a7a34']}};
+function applyPalette(){const p=cfg.cb?CBPAL:(cfg.mode===1&&PALL[cfg.colors])||PALS[cfg.colors]||COLOR0;p.c.forEach((v,i)=>COLORS[i]=v);p.s.forEach((v,i)=>SHADE[i]=v)}
 // color-blind mode: every color also gets its own white symbol
 function mark(a,b,col,s){const r=s*.42;x.save();x.fillStyle='#fff';x.strokeStyle='#000a';x.lineWidth=1.6;x.beginPath();
 if(col===0)x.arc(a,b,r,0,7);
