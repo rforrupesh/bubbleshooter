@@ -79,6 +79,7 @@ const en = {
   "powerReady": "Power bubble!",
   "powerHint": "A big power bubble is loaded. Shoot it!",
   "powerNames": ["BOMB!", "COLOR BLAST!", "LIGHTNING!"],
+  "patternNames": ["Heart", "Diamond", "Square", "Star", "3D Cube"],
   "paused": "Paused",
   "next": "Next",
   "newRowIn": "New row in ",

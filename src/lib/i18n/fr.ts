@@ -79,6 +79,7 @@ const fr: Strings = {
   "powerReady": "Bulle Power !",
   "powerHint": "Une grosse bulle Power est chargée. Tirez !",
   "powerNames": ["BOMBE !", "COULEUR !", "ÉCLAIR !"],
+  "patternNames": ["Cœur", "Losange", "Carré", "Étoile", "Cube 3D"],
   "paused": "Pause",
   "next": "Suivante",
   "newRowIn": "Nouvelle ligne dans ",

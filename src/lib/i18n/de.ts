@@ -79,6 +79,7 @@ const de: Strings = {
   "powerReady": "Power-Blase!",
   "powerHint": "Eine große Power-Blase ist geladen. Schieß sie ab!",
   "powerNames": ["BOMBE!", "FARBBLITZ!", "BLITZ!"],
+  "patternNames": ["Herz", "Raute", "Quadrat", "Stern", "3D-Würfel"],
   "paused": "Pausiert",
   "next": "Nächste",
   "newRowIn": "Neue Reihe in ",

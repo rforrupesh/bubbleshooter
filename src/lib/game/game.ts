@@ -57,7 +57,20 @@ const pos=(r,c)=>[R+c*D+(odd(r)?R:0),R+r*H];
 const width=r=>odd(r)?COLS-1:COLS;
 function pick(){const w={};grid.forEach((l,a)=>l.forEach((v,d)=>{if(v!=null&&(a==grid.length-1||neigh(a,d).some(([x,y])=>grid[x][y]==null)))w[v]=(w[v]||0)+1}));const k=Object.keys(w);if(!k.length)return Math.random()*L().colors|0;if(miss>=2)return +k.sort((a,b)=>w[b]-w[a])[0];let t=Math.random()*k.reduce((s,c)=>s+w[c],0);return +k.find(c=>(t-=w[c])<0)}
 const row=r=>Array.from({length:width(r)},()=>Math.random()*L().colors|0);
-function start(){curPower=null;powerAt=STEP;mile=maxStreak=maxDrop=0;badges=[];clearToasts();record=best;beaten=false;hideParty();started=true;shift=0;grid=[];for(let r=0;r<L().rows;r++)grid.push(row(r));cur=pick();next=pick();ball=null;fx=[];trail=[];pops=[];bumps={};slide=shake=recoil=0;load=0;snap=null;shots=score=streak=miss=0;grace=2;over=false;paused=false;hud();pauseLabel();save()}
+// Pattern boards (after a cleared board, and sometimes at the start): heart, diamond, square, star, 3D cube.
+// Rows alternate 10 and 9 characters (BIG board pads 1 empty cell on each side). Letters = colors (random per board), '.' = empty. Every shape touches the top row.
+const PATTERNS=[
+['.aaa..aaa.','abbbabbba','abbccccbba','.abbcbba.','..abccba..','..abcba..','...abba...','....a....'],
+['....aa....','...bbb...','..abccba..','.abcccba.','abccddccba','.abcdcba.','..abccba..','...aba...'],
+['aaaaaaaaaa','abbbbbbba','abccccccba','abcdddcba','abcddddcba','abcdddcba','abccccccba','abbbbbbba'],
+['....aa....','...aba...','aaaabbaaaa','.abbcbba.','..abccba..','..abcba..','.abc..cba.','.ab...ba.'],
+['....aa....','..aaaaa..','.aaaaaaaa.','.bbbaccc.','.bbbbcccc.','..bbbcc..','...bbcc...','....b....']];
+let lastPat=-1;
+function newBoard(pattern){shift=0;grid=[];if(!pattern){for(let r=0;r<L().rows;r++)grid.push(row(r));return -1}
+let k;do{k=Math.random()*PATTERNS.length|0}while(k===lastPat);lastPat=k;
+const cols=[...Array(L().colors).keys()].sort(()=>Math.random()-.5),pad=(COLS-10)/2;
+PATTERNS[k].forEach(str=>{const a=[...str].map(ch=>ch==='.'?null:cols[ch.charCodeAt(0)-97]);grid.push([...Array(pad).fill(null),...a,...Array(pad).fill(null)])});return k}
+function start(){curPower=null;powerAt=STEP;mile=maxStreak=maxDrop=0;badges=[];clearToasts();record=best;beaten=false;hideParty();started=true;shift=0;newBoard(Math.random()<.5);cur=pick();next=pick();ball=null;fx=[];trail=[];pops=[];bumps={};slide=shake=recoil=0;load=0;snap=null;shots=score=streak=miss=0;grace=2;over=false;paused=false;hud();pauseLabel();save()}
 function hud(){if(score>best){best=score;try{localStorage.setItem('rekord',best)}catch(e){}}
 const e=document.getElementById('p'),up=score>shown,t=()=>{shown=score<shown?score:shown+Math.ceil((score-shown)/8);e.textContent=shown;if(shown!=score)requestAnimationFrame(t)};if(up)e.animate([{transform:'scale(1.35)'},{transform:'scale(1)'}],220);t();document.getElementById('r').textContent=best;
 if(!beaten&&record>0&&score>record){beaten=true;queueParty()}
@@ -136,7 +149,7 @@ if(n>=60){shake=Math.min(14,n/10);pops.push({x:MID,y:HEIGHT-230,s:n>=120?tr.fant
 if(streak>1)pops.push({x:MID,y:HEIGHT-290,s:MSG[Math.min(streak-2,4)]+(streak>2?' x'+Math.min(streak,5):''),size:30,t:0});
 turnEnd()}
 function turnEnd(){trim();
-if(!grid.length){award('clear');score+=500;powerAt=0;shots=0;for(let i=0;i<L().rows;i++)grid.push(row(i));slide=H*L().rows;bumps={};play('win');pops.push({x:MID,y:HEIGHT-270,s:tr.boardCleared,size:32,t:0})}
+if(!grid.length){award('clear');score+=500;powerAt=0;shots=0;const pk=newBoard(true);slide=H*grid.length;bumps={};play('win');pops.push({x:MID,y:HEIGHT-270,s:tr.boardCleared,size:32,t:0},{x:MID,y:HEIGHT-232,s:tr.patternNames[pk],size:28,t:0})}
 else{if(grid.length<LIMIT-4)grace=2;if(++shots%L().every==0){if(grid.length>=LIMIT-2&&grace>0){grace--;shots--;pops.push({x:MID,y:HEIGHT-330,s:tr.takeTime,size:24,t:0})}else{const g=grid[0],calm=grid.length>=LIMIT-3;shift^=1;grid.unshift(calm?Array.from({length:width(0)},(_,i)=>g[Math.min(i,g.length-1)]??(Math.random()*L().colors|0)):row(0));slide=H;bumps={};snap=null}}
 if(grid.length>=LIMIT){over=true;overAt=performance.now()}}
 const left=new Set(grid.flat());if(!over&&!left.has(next))next=pick();
