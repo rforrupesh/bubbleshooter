@@ -400,9 +400,9 @@ restartBtn.onclick=()=>{if(running()&&armed!==restartBtn){armed=restartBtn;resta
 $('menunew').onclick=e=>{const b=e.currentTarget;if(running()&&armed!==b){armed=b;b.textContent=tr.tapRestart;return}restart()};
 sel.onchange=()=>{if(running()){armed=restartBtn;restartBtn.textContent=tr.tapRestart}else{restart();wasPaused=false}};
 // menu button bottom right: opens and closes
-// PC (BIG): the panel lives in a Bootstrap modal. Phone/tablet: the sheet above the buttons.
+// Customize lives in a Bootstrap modal with tabs on every device (phone too); the plain sheet is only a fallback if Bootstrap's Modal is missing.
 let sheetOn=false,modal=null,snap0=null;
-if(BIG&&Modal){const mEl=$('czModal');$('czBody').appendChild(sheet);sheet.hidden=false;sheet.classList.add('in-modal');// sections become tabs (like a settings dialog); Preview/Reset go to the footer next to Cancel / OK
+if(Modal){const mEl=$('czModal');$('czBody').appendChild(sheet);sheet.hidden=false;sheet.classList.add('in-modal');// sections become tabs (like a settings dialog); Preview/Reset go to the footer next to Cancel / OK
 {const secs=[...sheet.querySelectorAll('details.sec')],bar=document.createElement('div'),foot=$('czFoot'),panes=[];bar.className='cz-tabs';bar.setAttribute('role','tablist');
 secs.forEach((d,i)=>{const sum=d.querySelector('summary'),pane=document.createElement('div');pane.className='cz-pane';
 [...d.children].forEach(ch=>{if(ch===sum)return;if(ch.classList.contains('g-act'))foot.prepend(ch);else pane.appendChild(ch)});

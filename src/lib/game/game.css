@@ -170,3 +170,21 @@
 [data-bs-theme=light] .bubble-game #menu h2{color:#10223f}
 [data-bs-theme=light] .bubble-game #menu #menunew{background:#10223f1a;color:#10223f}
 [data-bs-theme=light] .bubble-game #shade{background:#10223f66}
+
+/* Customize modal on phones: near full-screen dialog, scrollable tab strip, single column, thumb-sized controls */
+@media (max-width:799px){
+.bubble-game .modal-dialog{--bs-modal-width:100%;--bs-modal-margin:8px;max-width:none;margin:8px}
+.bubble-game .modal-dialog-scrollable{height:calc(100dvh - 16px)}
+.bubble-game .modal-content{border-radius:20px;max-height:100%}
+.bubble-game .modal-header{padding:10px 14px}
+.bubble-game .modal-title{font-size:1.1rem}
+.bubble-game .modal-body{padding:0 12px 10px;min-height:0}
+.bubble-game .cz-tabs{position:sticky;top:0;z-index:2;background:inherit;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px 10px;padding:0 8px;-webkit-overflow-scrolling:touch}
+.bubble-game .cz-tabs::-webkit-scrollbar{display:none}
+.bubble-game .cz-tabs button{flex:none;padding:12px 12px;font-size:.9rem;white-space:nowrap}
+.bubble-game .cz-pane.on{grid-template-columns:1fr;column-gap:0}
+.bubble-game .modal-footer{flex-wrap:wrap;padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:8px}
+.bubble-game .modal-footer .g-act{flex:1 1 100%;margin-right:0;order:-1;display:flex;gap:8px}
+.bubble-game .modal-footer .g-act button{flex:1;padding:12px 8px}
+.bubble-game #czCancel,.bubble-game #czOk{flex:1;padding:12px 10px;justify-content:center}
+}
