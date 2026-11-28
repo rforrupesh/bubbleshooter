@@ -4,6 +4,37 @@ import '../lib/game/game.css';
 interface Props { t: Strings }
 const { t } = Astro.props;
 const c = t.cz;
+const ICONS: Record<string, string> = {
+  theme: '<circle cx="12" cy="12" r="8"/><path d="M8.5 9.5a4 4 0 0 1 3-2.2"/>',
+  colors: '<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2.1-.4-1.2.3-2.4 1.6-2.4H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/>',
+  bg: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/>',
+  cannon: '<rect x="9" y="3" width="6" height="9" rx="1"/><path d="M6 21a6 6 0 0 1 12 0z"/>',
+  size: '<path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/>',
+  glow: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+  pop: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/>',
+  particles: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
+  shake: '<path d="M2 9l2 3-2 3M22 9l-2 3 2 3M7 6v12M12 4v16M17 6v12"/>',
+  speed: '<path d="M4 17a9 9 0 1 1 16 0"/><path d="M12 14l4-5"/>',
+  aim: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+  nextv: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  traj: '<path d="M4 20c2-9 7-13 16-14" stroke-dasharray="2 4"/><circle cx="4" cy="20" r="1.3"/><circle cx="20" cy="6" r="1.3"/>',
+  left: '<path d="M20 12H4M10 6l-6 6 6 6"/>',
+  cb: '<path d="M3 3l18 18M10.6 6.2A9.8 9.8 0 0 1 12 6c6 0 10 6 10 6a17 17 0 0 1-3.2 3.7M6.4 7.6A17 17 0 0 0 2 12s4 6 10 6c1.6 0 3-.4 4.2-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+  diff: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  reduce: '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>',
+  mode: '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
+  ui: '<path d="M3 19l5-13 5 13M5 14h6M15 19l3-7 3 7M16 17h4"/>',
+  play: '<path d="M8 5l11 7-11 7z"/>',
+  reset: '<path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/>',
+  ok: '<path d="M5 12l5 5 9-10"/>',
+  palette: '<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2.1-.4-1.2.3-2.4 1.6-2.4H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/>',
+  secLook: '<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2.1-.4-1.2.3-2.4 1.6-2.4H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/>',
+  secFx: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
+  secGame: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+  secSet: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+  secScreen: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+};
+const secIcons = ['secLook', 'secFx', 'secGame', 'secSet', 'secScreen', 'play'];
 type Sel = [string, string, string[]];
 const look: Sel[] = [['theme', c.theme, c.o.theme], ['colors', c.colors, c.o.colors], ['bg', c.bg, c.o.bg], ['cannon', c.cannon, c.o.cannon], ['size', c.size, c.o.size], ['glow', c.glow, c.o.glow]];
 const fx: Sel[] = [['pop', c.pop, c.o.pop], ['particles', c.particles, c.o.level], ['shake', c.shake, c.o.level], ['speed', c.speed, c.o.speed]];
@@ -16,33 +47,33 @@ const toggles: [string, string][] = [['aim', c.aim], ['nextv', c.nextv], ['traj'
 <nav class="bar" aria-label={t.menu}><div class="right"><button class="fab" id="share" aria-label={t.share} title={t.share}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg></button><button class="fab" id="open" aria-label={t.menu} aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></nav>
 <div id="party" hidden aria-live="assertive"><div class="prize" role="dialog" aria-modal="true" aria-labelledby="ptitle"><button id="px" aria-label={t.close}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/></svg><h2 id="ptitle"></h2><b id="pscore"></b><p id="pold"></p><button id="pgo">{t.continuePlaying}</button></div></div>
 <div id="toast" hidden aria-live="polite"><b></b><small></small></div>
-<div class="modal fade" id="czModal" tabindex="-1" aria-labelledby="czTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h2 class="modal-title" id="czTitle">{c.title}</h2><button type="button" class="g-x" data-bs-dismiss="modal" aria-label={t.close}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="modal-body" id="czBody"></div><div class="modal-footer" id="czFoot"><button type="button" id="czCancel">{c.cancel}</button><button type="button" id="czOk" data-bs-dismiss="modal">{c.ok}</button></div></div></div></div>
+<div class="modal fade" id="czModal" tabindex="-1" aria-labelledby="czTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h2 class="modal-title" id="czTitle"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS.palette} />{c.title}</h2><button type="button" class="g-x" data-bs-dismiss="modal" aria-label={t.close}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="modal-body" id="czBody"></div><div class="modal-footer" id="czFoot"><button type="button" id="czCancel">{c.cancel}</button><button type="button" id="czOk" data-bs-dismiss="modal"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS.ok} />{c.ok}</button></div></div></div></div>
 <div id="shade" hidden></div>
-<div id="sheet" role="dialog" aria-label={c.title} hidden><h2>{c.title}</h2>
-<details class="sec" open><summary>{c.secs[0]}</summary>
-{look.map(([k,l,o])=><div class="g-row"><label for={'z-'+k}>{l}</label><select id={'z-'+k}>{o.map((n,i)=><option value={i}>{n}</option>)}</select></div>)}
+<div id="sheet" role="dialog" aria-label={c.title} hidden><h2><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS.palette} />{c.title}</h2>
+<details class="sec" open><summary><span class="sl"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[secIcons[0]]} />{c.secs[0]}</span></summary>
+{look.map(([k,l,o])=><div class="g-row"><label for={'z-'+k}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[k]} />{l}</label><select id={'z-'+k}>{o.map((n,i)=><option value={i}>{n}</option>)}</select></div>)}
 </details>
-<details class="sec"><summary>{c.secs[1]}</summary>
-{fx.map(([k,l,o])=><div class="g-row"><label for={'z-'+k}>{l}</label><select id={'z-'+k}>{o.map((n,i)=><option value={i}>{n}</option>)}</select></div>)}
+<details class="sec"><summary><span class="sl"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[secIcons[1]]} />{c.secs[1]}</span></summary>
+{fx.map(([k,l,o])=><div class="g-row"><label for={'z-'+k}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[k]} />{l}</label><select id={'z-'+k}>{o.map((n,i)=><option value={i}>{n}</option>)}</select></div>)}
 </details>
-<details class="sec"><summary>{c.secs[2]}</summary>
-{toggles.map(([k,l])=><div class="g-row" id={'row-'+k}><span>{l}</span><button class="sw" id={'z-'+k} aria-label={l}></button></div>)}
+<details class="sec"><summary><span class="sl"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[secIcons[2]]} />{c.secs[2]}</span></summary>
+{toggles.map(([k,l])=><div class="g-row" id={'row-'+k}><span><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[k]} />{l}</span><button class="sw" id={'z-'+k} aria-label={l}></button></div>)}
 </details>
-<details class="sec"><summary>{c.secs[3]}</summary>
+<details class="sec"><summary><span class="sl"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[secIcons[3]]} />{c.secs[3]}</span></summary>
 <div class="g-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>{t.sound}</span><button class="sw" id="snd" aria-label={t.sound}></button></div>
 <div class="g-row"><label for="vol">{t.volume}</label><input type="range" id="vol" min="0" max="100" step="5"></div>
 <div class="g-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>{t.music}</span><button class="sw" id="mus" aria-label={t.music}></button></div>
 <div class="g-row" id="vibrow"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="18" rx="2"/><path d="M4 9v6M20 9v6"/></svg>{t.vibration}</span><button class="sw" id="vib" aria-label={t.vibration}></button></div>
-<div class="g-row"><label for="level">{c.diff}</label><select id="level"><option value="easy">{t.easy}</option><option value="medium" selected>{t.medium}</option><option value="hard">{t.hard}</option></select></div>
-<div class="g-row"><span>{c.reduce}</span><button class="sw" id="z-reduce" aria-label={c.reduce}></button></div>
+<div class="g-row"><label for="level"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS.diff} />{c.diff}</label><select id="level"><option value="easy">{t.easy}</option><option value="medium" selected>{t.medium}</option><option value="hard">{t.hard}</option></select></div>
+<div class="g-row"><span><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS.reduce} />{c.reduce}</span><button class="sw" id="z-reduce" aria-label={c.reduce}></button></div>
 </details>
-<details class="sec"><summary>{c.secs[4]}</summary>
-<div class="g-row"><label for="z-mode">{c.mode}</label><select id="z-mode">{c.o.mode.map((n,i)=><option value={i}>{n}</option>)}</select></div>
+<details class="sec"><summary><span class="sl"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[secIcons[4]]} />{c.secs[4]}</span></summary>
+<div class="g-row"><label for="z-mode"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS.mode} />{c.mode}</label><select id="z-mode">{c.o.mode.map((n,i)=><option value={i}>{n}</option>)}</select></div>
 <div class="g-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>{t.fullscreen}</span><button class="sw" id="full" aria-label={t.fullscreen}></button></div>
-<div class="g-row"><label for="z-ui">{c.ui}</label><select id="z-ui">{c.o.ui.map((n,i)=><option value={i}>{n}</option>)}</select></div>
+<div class="g-row"><label for="z-ui"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS.ui} />{c.ui}</label><select id="z-ui">{c.o.ui.map((n,i)=><option value={i}>{n}</option>)}</select></div>
 </details>
-<details class="sec" open><summary>{c.secs[5]}</summary>
-<div class="g-act"><button id="preview">{c.preview}</button><button id="zreset">{c.reset}</button></div>
+<details class="sec" open><summary><span class="sl">{c.secs[5]}</span></summary>
+<div class="g-act"><button id="preview"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS.play} />{c.preview}</button><button id="zreset"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS.reset} />{c.reset}</button></div>
 </details>
 <button id="restart"></button>
 <details><summary>{t.help}</summary><p>{t.helpText}</p></details></div>

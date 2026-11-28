@@ -106,7 +106,7 @@ const fr: Strings = {
   "editionsTitle": "Choisis ta langue",
   "editionsIntro": "Le jeu est le même dans toutes les langues. Choisis celle que tu préfères.",
   "cz": {
-    "title": "🎨 Personnaliser",
+    "title": "Personnaliser",
     "secs": [
       "Apparence",
       "Effets",

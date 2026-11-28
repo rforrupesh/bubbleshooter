@@ -157,3 +157,13 @@
 .bubble-game #czOk{padding:10px 30px;background:linear-gradient(#52ecff,#149cd8);color:#04202e}
 .bubble-game.light .cz-tabs,.bubble-game.light .modal-footer{border-color:#10223f1f}
 .bubble-game.light .cz-tabs button[aria-selected=true]{color:#0a6a8c}
+
+/* svg icons in Customize */
+.bubble-game .g-row>label>svg,.bubble-game .g-row>span>svg{opacity:.85}
+.bubble-game #sheet details.sec>summary .sl,.bubble-game .cz-tabs button,.bubble-game .modal-title,.bubble-game #sheet>h2,.bubble-game .g-act button,.bubble-game #czOk{display:inline-flex;align-items:center;gap:8px}
+.bubble-game .cz-tabs button svg{width:20px;height:20px}
+.bubble-game .modal-title svg,.bubble-game #sheet>h2 svg{width:24px;height:24px;color:#7fe6ff}
+.bubble-game.light .modal-title svg{color:#0a6a8c}
+.site-nav .nav-ic{vertical-align:-3px}
+.bubble-game #sheet .g-act button{padding:12px 6px;font-size:calc(.82rem*var(--ui,1));gap:6px;white-space:nowrap}
+.bubble-game .g-act button svg{width:18px;height:18px}

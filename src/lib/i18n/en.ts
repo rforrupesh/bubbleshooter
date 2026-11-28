@@ -106,7 +106,7 @@ const en = {
   "editionsTitle": "Choose your language",
   "editionsIntro": "The game is the same in every language. Pick the one you like.",
   "cz": {
-    "title": "🎨 Customize",
+    "title": "Customize",
     "secs": [
       "Appearance",
       "Effects",

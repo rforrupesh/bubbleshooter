@@ -399,7 +399,7 @@ if(BIG&&Modal){const mEl=$('czModal');$('czBody').appendChild(sheet);sheet.hidde
 {const secs=[...sheet.querySelectorAll('details.sec')],bar=document.createElement('div'),foot=$('czFoot'),panes=[];bar.className='cz-tabs';bar.setAttribute('role','tablist');
 secs.forEach((d,i)=>{const sum=d.querySelector('summary'),pane=document.createElement('div');pane.className='cz-pane';
 [...d.children].forEach(ch=>{if(ch===sum)return;if(ch.classList.contains('g-act'))foot.prepend(ch);else pane.appendChild(ch)});
-if(i<secs.length-1){const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=sum.textContent;b.onclick=()=>{panes.forEach((q,j)=>{q[0].classList.toggle('on',j===i);q[1].classList.toggle('on',j===i);q[1].setAttribute('aria-selected',j===i)})};bar.appendChild(b);panes.push([pane,b])}
+if(i<secs.length-1){const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.innerHTML=sum.querySelector('.sl').innerHTML;b.onclick=()=>{panes.forEach((q,j)=>{q[0].classList.toggle('on',j===i);q[1].classList.toggle('on',j===i);q[1].setAttribute('aria-selected',j===i)})};bar.appendChild(b);panes.push([pane,b])}
 d.replaceWith(pane);if(i===secs.length-1)pane.remove()});
 const rs=$('restart'),hp=sheet.querySelector(':scope>details');panes[3][0].append(rs,hp);
 sheet.prepend(bar);panes[0][1].click()}
