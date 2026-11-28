@@ -2,7 +2,7 @@
 // Bubble shooter canvas game. Markup: src/components/Game.astro, text: src/lib/i18n/
 import type { Strings } from '../i18n/en';
 
-export function initGame(tr: Strings) {
+export function initGame(tr: Strings, Modal?: any) {
 // New version: change VERSION to clear old saved game and menu setting (best score and sound stay)
 const VERSION='2';
 try{if(localStorage.getItem('version')!==VERSION){['spielstand','spielstand-pc','fokus'].forEach(k=>localStorage.removeItem(k));localStorage.setItem('version',VERSION)}}catch(e){}
@@ -383,7 +383,7 @@ function preview(){if(previewing)return;previewing=true;const was=wasPaused;show
 const y0=HEIGHT-115;[-90,-45,0,45,90].forEach((d,i)=>fx.push({x:MID+d,y:y0,col:i%6,glow:i===2,t:-6-i*5}));
 fx.push({x:MID,y:y0-45,col:1,fall:true,vx:0,vy:-3,t:0});fx.push({x:MID-45,y:y0-45,col:3,fall:true,vx:-.6,vy:-3,t:0});
 shake=10;pops.push({x:MID,y:y0-70,s:tr.cz.prev,size:32,t:0});play('pop');
-setTimeout(()=>{previewing=false;if(!sheet.hidden)return;setPause(was);showSheet(true)},3200)}
+setTimeout(()=>{previewing=false;if(sheetOn)return;setPause(was);showSheet(true)},3200)}
 $('preview').onclick=preview;
 // restart needs a second tap while a game is running (no browser popup, so full screen stays)
 const running=()=>score>0&&!over;
@@ -393,18 +393,30 @@ restartBtn.onclick=()=>{if(running()&&armed!==restartBtn){armed=restartBtn;resta
 $('menunew').onclick=e=>{const b=e.currentTarget;if(running()&&armed!==b){armed=b;b.textContent=tr.tapRestart;return}restart()};
 sel.onchange=()=>{if(running()){armed=restartBtn;restartBtn.textContent=tr.tapRestart}else{restart();wasPaused=false}};
 // menu button bottom right: opens and closes
-function showSheet(v){if(v===!sheet.hidden)return;
+// PC (BIG): the panel lives in a Bootstrap modal. Phone/tablet: the sheet above the buttons.
+let sheetOn=false,modal=null,snap0=null;
+if(BIG&&Modal){const mEl=$('czModal');$('czBody').appendChild(sheet);sheet.hidden=false;sheet.classList.add('in-modal');// sections become tabs (like a settings dialog); Preview/Reset go to the footer next to Cancel / OK
+{const secs=[...sheet.querySelectorAll('details.sec')],bar=document.createElement('div'),foot=$('czFoot'),panes=[];bar.className='cz-tabs';bar.setAttribute('role','tablist');
+secs.forEach((d,i)=>{const sum=d.querySelector('summary'),pane=document.createElement('div');pane.className='cz-pane';
+[...d.children].forEach(ch=>{if(ch===sum)return;if(ch.classList.contains('g-act'))foot.prepend(ch);else pane.appendChild(ch)});
+if(i<secs.length-1){const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=sum.textContent;b.onclick=()=>{panes.forEach((q,j)=>{q[0].classList.toggle('on',j===i);q[1].classList.toggle('on',j===i);q[1].setAttribute('aria-selected',j===i)})};bar.appendChild(b);panes.push([pane,b])}
+d.replaceWith(pane);if(i===secs.length-1)pane.remove()});
+const rs=$('restart'),hp=sheet.querySelector(':scope>details');panes[3][0].append(rs,hp);
+sheet.prepend(bar);panes[0][1].click()}
+$('czCancel').onclick=()=>{if(snap0){Object.assign(cfg,snap0);saveCfg();applyCfg()}showSheet(false)};
+modal=Modal.getOrCreateInstance(mEl);mEl.addEventListener('hidden.bs.modal',()=>showSheet(false))}
+function showSheet(v){if(v===sheetOn)return;sheetOn=v;if(v)snap0={...cfg};
 if(v){wasPaused=paused;setPause(true);labels();$('game').scrollIntoView({block:'nearest'})}
-sheet.hidden=shade.hidden=!v;openBtn.innerHTML=v?ICON.x:ICON.menu;openBtn.setAttribute('aria-expanded',v);openBtn.setAttribute('aria-label',v?tr.closeMenu:tr.menu);
+if(modal){v?modal.show():modal.hide()}else sheet.hidden=shade.hidden=!v;openBtn.innerHTML=v?ICON.x:ICON.menu;openBtn.setAttribute('aria-expanded',v);openBtn.setAttribute('aria-label',v?tr.closeMenu:tr.menu);
 if(!v){disarm();if(!wasPaused)setPause(false)}}
-openBtn.onclick=()=>{unlock();showSheet(sheet.hidden)};shade.onclick=()=>showSheet(false);
+openBtn.onclick=()=>{unlock();showSheet(!sheetOn)};shade.onclick=()=>showSheet(false);
 // share button next to the menu button: native share sheet, else copy link
 $('share').onclick=async()=>{const url=location.href.split('#')[0],text=tr.shareText.replace('{score}',String(Math.max(score,0)));
 try{if(navigator.share){await navigator.share({title:tr.name,text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
 try{await navigator.clipboard.writeText(url);toast(tr.linkCopied,'')}catch(e){prompt(tr.share,url)}};
 go.onclick=()=>{unlock();started=true;disarm();setPause(false)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)setPause(true);musicUpdate()});
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='escape')showSheet(false);if(k==='m')showSheet(sheet.hidden);if(!sheet.hidden)return;if(k==='p')setPause(!paused);if(k==='s')swap()});
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='escape')showSheet(false);if(k==='m')showSheet(!sheetOn);if(sheetOn)return;if(k==='p')setPause(!paused);if(k==='s')swap()});
 // fit the board into the free space on phone, tablet and PC
 function fit(){const m=document.querySelector('.play-area'),s=getComputedStyle(m),w=m.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight)-6,h=m.clientHeight-6,k=Math.max(.2,Math.min(w/W,h/HEIGHT));
 cv.style.width=W*k+'px';cv.style.height=HEIGHT*k+'px';sharp()}

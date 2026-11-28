@@ -125,3 +125,35 @@
 .bubble-game.light #sheet details.sec>summary{color:#0a6a8c}
 .bubble-game.light #sheet .sw:not([aria-pressed=true]),.bubble-game.light #zreset{background:#10223f1a}
 .bubble-game.light #sheet select{background:#eef3fb;border:1px solid #10223f33}
+
+/* PC: Customize in a Bootstrap modal */
+.bubble-game .modal{text-align:left;color:#f2f7ff}
+.bubble-game .modal-content{background:#112347;border:1px solid #ffffff30;border-radius:22px;box-shadow:0 18px 50px #000c}
+.bubble-game .modal-header{border-bottom:1px solid #ffffff1f;padding:14px 18px}
+.bubble-game .modal-title{margin:0;font-size:1.25rem}
+.bubble-game .modal-body{padding:6px 18px 16px}
+.bubble-game .g-x{width:40px;height:40px;padding:0;border-radius:50%;margin-left:auto}
+.bubble-game .g-x svg{width:20px;height:20px}
+.bubble-game #sheet.in-modal{position:static;width:auto;max-height:none;overflow:visible;padding:0;border:0;background:none;box-shadow:none;animation:none;color:inherit}
+.bubble-game #sheet.in-modal>h2{display:none}
+.bubble-game.light .modal-content{background:#fff;color:#10223f;border-color:#10223f33}
+.bubble-game.light .modal{color:#10223f}
+.bubble-game.light .modal-header{border-color:#10223f1f}
+.bubble-game.light .g-x{background:#10223f1a}
+
+/* wide settings dialog with tabs (PC) */
+.bubble-game .modal-dialog{--bs-modal-width:min(1000px,94vw);max-width:var(--bs-modal-width)}
+.bubble-game .modal-body{min-height:min(430px,58vh)}
+.bubble-game .cz-tabs{display:flex;justify-content:center;gap:6px;margin:6px 0 14px;border-bottom:1px solid #ffffff1f;flex-wrap:wrap}
+.bubble-game .cz-tabs button{background:none;border-radius:0;padding:12px 18px;font-size:1rem;opacity:.7;border-bottom:3px solid transparent}
+.bubble-game .cz-tabs button[aria-selected=true]{opacity:1;border-bottom-color:#52ecff;color:#7fe6ff}
+.bubble-game .cz-pane{display:none}
+.bubble-game .cz-pane.on{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;align-content:start}
+.bubble-game .cz-pane #restart,.bubble-game .cz-pane details{grid-column:1/-1}
+.bubble-game .modal-footer{border-top:1px solid #ffffff1f;gap:10px;justify-content:flex-end;padding:12px 18px}
+.bubble-game .modal-footer .g-act{margin-right:auto;padding:0}
+.bubble-game .modal-footer .g-act button{flex:none;padding:10px 18px}
+.bubble-game #czCancel{padding:10px 18px;background:none}
+.bubble-game #czOk{padding:10px 30px;background:linear-gradient(#52ecff,#149cd8);color:#04202e}
+.bubble-game.light .cz-tabs,.bubble-game.light .modal-footer{border-color:#10223f1f}
+.bubble-game.light .cz-tabs button[aria-selected=true]{color:#0a6a8c}

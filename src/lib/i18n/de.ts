@@ -203,7 +203,9 @@ const de: Strings = {
     "mode": "Dunkelmodus",
     "ui": "Oberflächengröße",
     "preview": "Änderungen ansehen",
-    "reset": "Auf Standard zurücksetzen"
+    "reset": "Auf Standard zurücksetzen",
+    "cancel": "Abbrechen",
+    "ok": "OK"
   }
 };
 export default de;

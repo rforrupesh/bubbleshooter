@@ -203,7 +203,9 @@ const en = {
     "mode": "Dark Mode",
     "ui": "UI Scale",
     "preview": "Preview Changes",
-    "reset": "Reset to Default"
+    "reset": "Reset to Default",
+    "cancel": "Cancel",
+    "ok": "OK"
   }
 };
 export type Strings = typeof en;

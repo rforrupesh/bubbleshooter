@@ -1,5 +1,5 @@
 import { defineConfig } from 'astro/config';
-import { readdirSync, readFileSync, writeFileSync, renameSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
@@ -14,11 +14,11 @@ const protectGame = {
     'astro:build:done': ({ dir }) => {
       const folder = join(fileURLToPath(dir), 'static');
       const renamed = [];
+      const codes = {};
       for (const f of readdirSync(folder).filter((n) => n.endsWith('.js'))) {
-        let file = join(folder, f);
-        let code = readFileSync(file, 'utf8');
+        let code = readFileSync(join(folder, f), 'utf8');
         if (code.includes('spielstand')) {
-          const out = JavaScriptObfuscator.obfuscate(code, {
+          code = JavaScriptObfuscator.obfuscate(code, {
             compact: true,
             stringArray: true,
             stringArrayThreshold: 0.75,
@@ -31,12 +31,16 @@ const protectGame = {
             selfDefending: false,
             debugProtection: false,
           }).getObfuscatedCode();
-          writeFileSync(file, out);
-          code = out;
         }
-        const neutral = createHash('sha1').update(code).digest('hex').slice(0, 8) + '.js';
-        renameSync(file, join(folder, neutral));
-        renamed.push([f, neutral]);
+        codes[f] = code;
+        renamed.push([f, createHash('sha1').update(code).digest('hex').slice(0, 8) + '.js']);
+      }
+      // scripts that import each other (shared chunks) must point to the new names too
+      for (const [f, neutral] of renamed) {
+        let code = codes[f];
+        for (const [a, b] of renamed) code = code.replaceAll(a, b);
+        writeFileSync(join(folder, neutral), code);
+        if (neutral !== f) rmSync(join(folder, f));
       }
       const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
       for (const h of walk(fileURLToPath(dir)).filter((n) => n.endsWith('.html'))) {

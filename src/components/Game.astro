@@ -16,6 +16,7 @@ const toggles: [string, string][] = [['aim', c.aim], ['nextv', c.nextv], ['traj'
 <nav class="bar" aria-label={t.menu}><div class="right"><button class="fab" id="share" aria-label={t.share} title={t.share}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg></button><button class="fab" id="open" aria-label={t.menu} aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></nav>
 <div id="party" hidden aria-live="assertive"><div class="prize" role="dialog" aria-modal="true" aria-labelledby="ptitle"><button id="px" aria-label={t.close}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/></svg><h2 id="ptitle"></h2><b id="pscore"></b><p id="pold"></p><button id="pgo">{t.continuePlaying}</button></div></div>
 <div id="toast" hidden aria-live="polite"><b></b><small></small></div>
+<div class="modal fade" id="czModal" tabindex="-1" aria-labelledby="czTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h2 class="modal-title" id="czTitle">{c.title}</h2><button type="button" class="g-x" data-bs-dismiss="modal" aria-label={t.close}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="modal-body" id="czBody"></div><div class="modal-footer" id="czFoot"><button type="button" id="czCancel">{c.cancel}</button><button type="button" id="czOk" data-bs-dismiss="modal">{c.ok}</button></div></div></div></div>
 <div id="shade" hidden></div>
 <div id="sheet" role="dialog" aria-label={c.title} hidden><h2>{c.title}</h2>
 <details class="sec" open><summary>{c.secs[0]}</summary>
@@ -48,7 +49,9 @@ const toggles: [string, string][] = [['aim', c.aim], ['nextv', c.nextv], ['traj'
 </section>
 
 <script>
+  // @ts-ignore (bootstrap ships no types for its js files)
+  import Modal from 'bootstrap/js/dist/modal';
   import { initGame } from '../lib/game/game';
   const el = document.getElementById('game');
-  if (el) initGame(JSON.parse(el.dataset.i18n!));
+  if (el) initGame(JSON.parse(el.dataset.i18n!), Modal);
 </script>

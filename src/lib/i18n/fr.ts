@@ -203,7 +203,9 @@ const fr: Strings = {
     "mode": "Mode sombre",
     "ui": "Taille de l'interface",
     "preview": "Aperçu des changements",
-    "reset": "Réinitialiser"
+    "reset": "Réinitialiser",
+    "cancel": "Annuler",
+    "ok": "OK"
   }
 };
 export default fr;
