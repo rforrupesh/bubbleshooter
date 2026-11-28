@@ -333,7 +333,6 @@ const vs=$('vol');vs.value=Math.round(volume*100);
 vs.oninput=()=>{volume=vs.value/100;if(bus)bus.gain.value=volume*2.5;store('laut',volume);musicUpdate()};
 vs.onchange=()=>{unlock();play('pop')};
 if(!navigator.vibrate)$('vibrow').hidden=true;
-if(BIG)$('swap').style.display='none';
 // restart needs a second tap while a game is running (no browser popup, so full screen stays)
 const running=()=>score>0&&!over;
 function disarm(){armed=null;restartBtn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></svg>'+tr.restart;$('menunew').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></svg>'+tr.newGame;sel.value=level}
@@ -351,7 +350,7 @@ openBtn.onclick=()=>{unlock();showSheet(sheet.hidden)};shade.onclick=()=>showShe
 $('share').onclick=async()=>{const url=location.href.split('#')[0],text=tr.shareText.replace('{score}',String(Math.max(score,0)));
 try{if(navigator.share){await navigator.share({title:tr.name,text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
 try{await navigator.clipboard.writeText(url);toast(tr.linkCopied,'')}catch(e){prompt(tr.share,url)}};
-$('swap').onclick=swap;go.onclick=()=>{unlock();started=true;disarm();setPause(false)};
+go.onclick=()=>{unlock();started=true;disarm();setPause(false)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)setPause(true);musicUpdate()});
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='escape')showSheet(false);if(k==='m')showSheet(sheet.hidden);if(!sheet.hidden)return;if(k==='p')setPause(!paused);if(k==='s')swap()});
 // fit the board into the free space on phone, tablet and PC
