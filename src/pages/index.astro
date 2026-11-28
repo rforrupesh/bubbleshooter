@@ -2,8 +2,15 @@
 import HomePage from '../components/pages/HomePage.astro';
 import { href } from '../lib/i18n';
 const lang = 'en';
+// Plain-text copy of the FAQ below, used for FAQ schema (keep in sync)
+const faq = [
+  { q: "Is Bubble Pop Fun really free?", a: "Yes. You can play as long as you like without paying and without creating an account." },
+  { q: "Do I need to download anything?", a: "No. The game runs in your browser on any recent phone, tablet or computer." },
+  { q: "Is my progress saved?", a: "Yes, in the browser on your device, including your best score and the game in progress. If you clear your browser data or open the game on another device, you start fresh." },
+  { q: "Which languages can I play in?", a: "English, German and French. The game is the same in each one, and you can pick a language on the languages page." },
+];
 ---
-<HomePage lang="en">
+<HomePage lang="en" faq={faq}>
   <!-- SEO text under the game: edit freely -->
   <article class="container py-5 post" style="max-width: 760px">
     <h2 class="mb-3">Play Bubble Shooter Online for Free</h2>

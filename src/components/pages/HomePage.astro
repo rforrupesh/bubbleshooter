@@ -1,12 +1,34 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Game from '../Game.astro';
-import { type Lang, languages } from '../../lib/i18n';
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+import { type Lang, languages, href } from '../../lib/i18n';
+interface Props { lang: Lang; faq?: { q: string; a: string }[] }
+const { lang, faq = [] } = Astro.props;
 const t = languages[lang];
+const home = new URL(href(lang), Astro.site).href;
+const schema = [
+  {
+    '@type': ['VideoGame', 'WebApplication'],
+    '@id': `${home}#game`,
+    name: t.name,
+    description: t.description,
+    url: home,
+    inLanguage: lang,
+    genre: ['Puzzle', 'Casual'],
+    gamePlatform: 'Web browser',
+    applicationCategory: 'GameApplication',
+    operatingSystem: 'Any',
+    playMode: 'SinglePlayer',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
+  },
+  ...(faq.length ? [{
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  }] : []),
+];
 ---
-<BaseLayout lang={lang} title={t.title} description={t.description}>
+<BaseLayout lang={lang} title={t.title} description={t.description} schema={schema}>
   <Game t={t} />
   <slot />
 </BaseLayout>

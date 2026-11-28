@@ -6,11 +6,29 @@ import Footer from '../components/Footer.astro';
 import { type Lang, langs, defaultLang, href, languages } from '../lib/i18n';
 
 // alt: page path per language, for pages that do not exist in every language (blog posts)
-interface Props { lang: Lang; title: string; description: string; page?: string; alt?: Partial<Record<Lang, string>> }
-const { lang, title, description, page = '', alt } = Astro.props;
+// schema: extra JSON-LD objects for this page (WebSite and BreadcrumbList are added automatically)
+interface Props { lang: Lang; title: string; description: string; page?: string; alt?: Partial<Record<Lang, string>>; schema?: object[] }
+const { lang, title, description, page = '', alt, schema = [] } = Astro.props;
 const t = languages[lang];
 const pageOf = (l: Lang) => (alt ? alt[l] : page);
 const full = (l: Lang) => new URL(href(l, pageOf(l) ?? ''), Astro.site).href;
+
+const url = full(lang);
+const home = new URL(href(lang), Astro.site).href;
+const crumbs = [{ name: t.name, url: home }];
+if (page) {
+  if (page.startsWith('blog/')) crumbs.push({ name: t.blogTitle, url: new URL(href(lang, 'blog'), Astro.site).href });
+  crumbs.push({ name: title.split(' – ')[0], url });
+}
+const graph = [
+  { '@type': 'WebSite', '@id': `${home}#website`, url: home, name: t.name, inLanguage: lang },
+  ...(page ? [{
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url })),
+  }] : []),
+  ...schema,
+];
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang={lang} data-bs-theme="dark">
@@ -23,6 +41,7 @@ const full = (l: Lang) => new URL(href(l, pageOf(l) ?? ''), Astro.site).href;
     <link rel="canonical" href={full(lang)} />
     {langs.filter((l) => pageOf(l) !== undefined).map((l) => <link rel="alternate" hreflang={l} href={full(l)} />)}
     {pageOf(defaultLang) !== undefined && <link rel="alternate" hreflang="x-default" href={full(defaultLang)} />}
+    <script type="application/ld+json" set:html={jsonLd} />
   </head>
   <body>
     <Navbar lang={lang} t={t} page={page} alt={alt} />

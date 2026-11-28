@@ -1,9 +1,9 @@
 # Project memory
-Last update: 2026-11-28 (zip 16)
+Last update: 2026-11-28 (zip 17)
 
 ## Owner
 - Talks in Hinglish, short requests, often with typos. Uses PC, phone and tablet matter.
-- Zip file names: `blasenspass (N).zip`, N goes up by 1 with each new zip (current: 16)
+- Zip file names: `blasenspass (N).zip`, N goes up by 1 with each new zip (current: 17)
 - Plan: micro niche "Bubble Shooter" web game; English first, then other languages on other domains/folders; beginner to advanced.
 - Free, no login, no download, hosted on GitHub Pages. Will supply own custom sounds later.
 
@@ -29,6 +29,8 @@ Last update: 2026-11-28 (zip 16)
 - Zip 15: explicit page folders `src/pages/` (EN, `/`), `src/pages/de/`, `src/pages/fr/` with thin wrappers; real page code in `src/components/pages/`. Blog posts linked by `translationKey` in frontmatter, each language has its own slug (e.g. `/de/blog/so-zielst-du-richtig/`).
 
 - Zip 16: ~1000-word SEO text under the game on `/`, `/de/`, `/fr/`. It sits in the wrapper files (`src/pages/index.astro`, `de/index.astro`, `fr/index.astro`) inside `<HomePage>` (HomePage has a `<slot />` under the game) so the owner can edit it by hand. Text is not in the i18n files on purpose. Keep it true to the game (levels: easy 4 colors/row every 8, medium 5/6, hard 6/5 + short aim guide).
+
+- Zip 17: schema.org JSON-LD added. `BaseLayout` prints one `@graph` per page: WebSite always, BreadcrumbList on inner pages, plus extra objects from its `schema` prop. Home (`HomePage`, prop `faq`): VideoGame+WebApplication and FAQPage. Blog post: BlogPosting. FAQ schema text is a plain copy of the visible FAQ in `src/pages/index.astro`, `de/`, `fr/` (const `faq`). Change the FAQ there = change both. No rating/review schema on purpose (no real ratings). No image in schema yet (add when a share image exists).
 
 ## Features
 ### Gameplay

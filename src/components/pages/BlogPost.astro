@@ -7,9 +7,21 @@ interface Props { lang: Lang; post: Post; alt: Partial<Record<Lang, string>> }
 const { lang, post, alt } = Astro.props;
 const t = languages[lang];
 const { Content } = await render(post);
+const url = new URL(href(lang, `blog/${post.slug}`), Astro.site).href;
+const schema = [{
+  '@type': 'BlogPosting',
+  '@id': `${url}#post`,
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.date.toISOString(),
+  inLanguage: lang,
+  mainEntityOfPage: url,
+  author: { '@type': 'Organization', name: t.name },
+  publisher: { '@type': 'Organization', name: t.name },
+}];
 const fmt = new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' });
 ---
-<BaseLayout lang={lang} title={`${post.data.title} – ${t.name}`} description={post.data.description} page={`blog/${post.slug}`} alt={alt}>
+<BaseLayout lang={lang} title={`${post.data.title} – ${t.name}`} description={post.data.description} page={`blog/${post.slug}`} alt={alt} schema={schema}>
   <div class="container py-5" style="max-width: 760px">
     <p><a href={href(lang, 'blog')}>← {t.backToBlog}</a></p>
     <h1 class="mb-2">{post.data.title}</h1>
