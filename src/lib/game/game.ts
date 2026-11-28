@@ -49,7 +49,7 @@ o.type=w;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTim
 g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(bus);o.start(t);o.stop(t+d)}
 function unlock(){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!ac){ac=new C();const m=ac.createGain(),k=ac.createDynamicsCompressor();m.gain.value=volume*2.5;m.connect(k).connect(ac.destination);bus=m;mg=ac.createGain();mg.connect(bus);musicUpdate()}if(ac.state==='suspended')ac.resume();if(MUSIC)musicUpdate()}
 // Power bubble: every STEP points (and on board clear) the next shot is a big power bubble: bomb, color blast or row blast
-const STEP=1200,POWERS=['bomb','color','row'];let curPower=null,powerAt=STEP;
+const BOMBR=D*3.1,STEP=1200,POWERS=['bomb','color','row'];let curPower=null,powerAt=STEP;
 const MSG=tr.msg;let miss=0,grace=2,streak=0,shown=0,grid,shift,ball,cur,next,shots,score,over,won,angle=-Math.PI/2,best=0;
 try{best=+localStorage.getItem('rekord')||0}catch(e){}
 const odd=r=>(r+shift)%2;
@@ -148,9 +148,9 @@ hud();save()}
 function boom(){const p=ball,type=p.power,ox=p.x,oy=p.y;ball=null;miss=0;const start0=score;
 let hc=null,bd=1e9;grid.forEach((l,a)=>l.forEach((v,d)=>{if(v==null)return;const [u,w]=pos(a,d),k=Math.hypot(u-ox,w-oy);if(k<bd){bd=k;hc=[a,d]}}));
 const got=[];grid.forEach((l,a)=>l.forEach((v,d)=>{if(v==null)return;const [u,w]=pos(a,d);
-if(type==='bomb'?Math.hypot(u-ox,w-oy)<D*2.4:hc&&(type==='row'?a===hc[0]:v===grid[hc[0]][hc[1]]))got.push([a,d,v,Math.hypot(u-ox,w-oy)])}));
+if(type==='bomb'?Math.hypot(u-ox,w-oy)<BOMBR:hc&&(type==='row'?a===hc[0]:v===grid[hc[0]][hc[1]]))got.push([a,d,v,Math.hypot(u-ox,w-oy)])}));
 got.sort((a,b)=>a[3]-b[3]);
-fx.push({blast:type,x:ox,y:type==='row'&&hc?pos(hc[0],0)[1]:oy,t:0,pts:got.map(([a,d])=>pos(a,d))});
+fx.push({blast:type,parts:Array.from({length:44},(_,i)=>({a:i/44*Math.PI*2+Math.random()*.3,v:BOMBR*(.6+Math.random()*.9),c:i%6,s:3+Math.random()*4})),x:ox,y:type==='row'&&hc?pos(hc[0],0)[1]:oy,t:0,pts:got.map(([a,d])=>pos(a,d))});
 got.forEach(([a,d,v],i)=>{pop(a,d,v,Math.min(i,20)*2,true);play('pop',Math.min(i,20)*.03);grid[a][d]=null;score+=30});
 const held=new Set(flood(grid[0].map((_,i)=>[0,i]),()=>true).map(String)),lost=[];
 grid.forEach((l,a)=>l.forEach((v,d)=>{if(v!=null&&!held.has(a+','+d))lost.push([a,d,v])}));
@@ -158,7 +158,7 @@ maxDrop=Math.max(maxDrop,lost.length);if(got.length+lost.length>=10)award('big')
 lost.forEach(([a,d,v])=>{const [u,w]=pos(a,d);pops.push({x:u,y:w,s:'+30',size:15,t:0});drop(a,d,v);grid[a][d]=null;score+=30});
 if(lost.length)pops.push({x:MID,y:HEIGHT-360,s:tr.dropBonus+lost.length*30,size:28,t:0});
 pops.push({x:MID,y:HEIGHT-300,s:tr.powerNames[POWERS.indexOf(type)]+'  +'+(score-start0),size:34,t:0});
-shake=14;play('boom');play('drop',.2);turnEnd()}
+shake=type==='bomb'?24:14;play('boom');play('drop',.2);turnEnd()}
 function trim(){while(grid.length&&grid[grid.length-1].every(v=>v==null))grid.pop()}
 function hit(px,py){return py<=R||grid.some((l,r)=>l.some((v,c)=>{if(v==null)return false;const [a,b]=pos(r,c);return Math.hypot(a-px,b-py)<D-5}))}
 function move(o){o.x+=o.dx*2;o.y+=o.dy*2;if(o.x<R){o.x=R;o.dx=Math.abs(o.dx)}if(o.x>W-R){o.x=W-R;o.dx=-Math.abs(o.dx)}}
@@ -186,11 +186,17 @@ function pop(r,c,col,wait,glow){const [a,b]=pos(r,c);fx.push({x:a,y:b,col,glow,t
 function drop(r,c,col){const [a,b]=pos(r,c);fx.push({x:a,y:b,col,fall:true,vx:Math.random()*2-1,vy:-2,t:0})}
 function effects(){fx=fx.filter(f=>{f.t++;
 if(f.link)return true;
-if(f.blast){const k=f.t/26;x.save();x.globalAlpha=Math.max(0,1-k);x.shadowBlur=30;x.lineCap='round';
-if(f.blast==='bomb'){x.shadowColor=x.strokeStyle='#ffb347';x.lineWidth=14*(1-k)+2;x.beginPath();x.arc(f.x,f.y,D*2.6*(1-(1-k)**3),0,7);x.stroke();x.fillStyle='#fff';x.globalAlpha=Math.max(0,.8-k*2.5);x.beginPath();x.arc(f.x,f.y,D*2.4,0,7);x.fill()}
+if(f.blast){const life=f.blast==='bomb'?44:26,k=f.t/life;x.save();x.globalAlpha=Math.max(0,1-k);x.shadowBlur=30;x.lineCap='round';
+if(f.blast==='bomb'){const cr=Math.max(1,BOMBR*.95*Math.min(1,f.t/5)*(1-k*.5)),g=x.createRadialGradient(f.x,f.y,0,f.x,f.y,cr);
+g.addColorStop(0,'#fff');g.addColorStop(.3,'#fff3a0');g.addColorStop(.65,'rgba(255,110,50,.65)');g.addColorStop(1,'rgba(255,60,120,0)');
+x.globalAlpha=Math.max(0,1-k*1.7);x.fillStyle=g;x.beginPath();x.arc(f.x,f.y,cr,0,7);x.fill();
+for(let i=0;i<5;i++){const q=Math.min(1,Math.max(0,(f.t-i*3)/30));if(q<=0||q>=1)continue;x.globalAlpha=1-q;x.shadowColor=x.strokeStyle=COLORS[i%6];x.lineWidth=13*(1-q)+2;x.beginPath();x.arc(f.x,f.y,BOMBR*1.2*(1-(1-q)**3),0,7);x.stroke()}
+x.shadowBlur=14;
+for(let i=0;i<12;i++){const g2=i*Math.PI/6+f.t*.06,len=BOMBR*(.5+.7*Math.min(1,k*2.5)),w2=Math.max(0,1-k*1.4);if(w2<=0)break;x.globalAlpha=w2*.8;x.strokeStyle=COLORS[i%6];x.lineWidth=5*w2;x.beginPath();x.moveTo(f.x+Math.cos(g2)*cr*.3,f.y+Math.sin(g2)*cr*.3);x.lineTo(f.x+Math.cos(g2)*len,f.y+Math.sin(g2)*len);x.stroke()}
+const e=1-(1-k)**2;f.parts.forEach(q=>{x.globalAlpha=Math.max(0,1-k*1.1);x.shadowColor=x.fillStyle=COLORS[q.c];x.beginPath();x.arc(f.x+Math.cos(q.a)*q.v*e,f.y+Math.sin(q.a)*q.v*e+k*k*50,Math.max(.3,q.s*(1-k*.7)),0,7);x.fill()})}
 else if(f.blast==='row'){const h=10*(1-k)+2;x.shadowColor='#35d0ff';x.fillStyle='#fff';x.fillRect(0,f.y-h,W,h*2)}
 else{x.shadowColor=x.strokeStyle='#e9b8ff';x.lineWidth=3;if(f.t<14)f.pts.forEach(([u,v])=>{x.beginPath();x.moveTo(f.x,f.y);x.lineTo((f.x+u)/2+(Math.random()-.5)*20,(f.y+v)/2+(Math.random()-.5)*20);x.lineTo(u,v);x.stroke()})}
-x.restore();return f.t<26}
+x.restore();return f.t<life}
 if(f.fall){f.vy+=.4;f.x+=f.vx;f.y+=f.vy;dot(f.x,f.y,f.col);return f.y<HEIGHT+40}
 if(f.t<0){dot(f.x,f.y,f.col);if(f.glow&&f.t>-10)halo(f);return true}
 const [px,py,c]=[f.x,f.y,COLORS[f.col]];

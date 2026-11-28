@@ -1,9 +1,9 @@
 # Project memory
-Last update: 2026-11-28 (zip 19)
+Last update: 2026-11-28 (zip 20)
 
 ## Owner
 - Talks in Hinglish, short requests, often with typos. Uses PC, phone and tablet matter.
-- Zip file names: `blasenspass (N).zip`, N goes up by 1 with each new zip (current: 19)
+- Zip file names: `blasenspass (N).zip`, N goes up by 1 with each new zip (current: 20)
 - Plan: micro niche "Bubble Shooter" web game; English first, then other languages on other domains/folders; beginner to advanced.
 - Free, no login, no download, hosted on GitHub Pages. Will supply own custom sounds later.
 
@@ -34,6 +34,7 @@ Last update: 2026-11-28 (zip 19)
 
 - Zip 18: owner does not want people to see it is Astro or read the game code. `astro.config.mjs`: assets folder is `/static/` (not `/_astro/`), all file names are neutral hashes (no "astro" anywhere in `dist`), and the small integration `protectGame` obfuscates the game script after build (found by its storage key `spielstand`; bootstrap chunk is left alone) with `javascript-obfuscator` (devDependency, light settings so the game stays fast). Tested in headless Chrome: game loads and shoots, no console errors. If the storage key in `game.ts` is ever renamed, update the check in `protectGame`. Not 100% hiding: browser JS can never be fully secret, and source in a public GitHub repo is readable.
 
+- Zip 20: bomb blast bigger (BOMBR = 3.1 cells) with colorful rainbow rings, rays, fireball core, 44 color particles, stronger shake.
 - Zip 19: power bubbles. Every 1200 points (`STEP`) and on board clear (`powerAt`), the next shot is a big glowing power bubble (`curPower`, `pdot()`): bomb (radius 2.4 cells), color blast (all bubbles of the touched color), lightning (whole row). Resolved in `boom()`, tail of turn moved to `turnEnd()`. 30 pts per bubble, loose bubbles fall. Swap disabled while loaded. Saved in `curPower`, `powerAt`. Texts: `powerReady`, `powerHint`, `powerNames`, plus a sentence in `helpText` (EN/DE/FR). Tested headless, phone and PC, all 3 types, no errors.
 
 ## Features
