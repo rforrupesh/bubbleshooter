@@ -202,7 +202,6 @@ const en = {
     "reduce": "Reduced Motion",
     "mode": "Dark Mode",
     "ui": "UI Scale",
-    "preview": "Preview Changes",
     "reset": "Reset to Default",
     "cancel": "Cancel",
     "ok": "OK"

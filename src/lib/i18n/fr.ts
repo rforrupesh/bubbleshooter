@@ -202,7 +202,6 @@ const fr: Strings = {
     "reduce": "Mouvement réduit",
     "mode": "Mode sombre",
     "ui": "Taille de l'interface",
-    "preview": "Aperçu des changements",
     "reset": "Réinitialiser",
     "cancel": "Annuler",
     "ok": "OK"

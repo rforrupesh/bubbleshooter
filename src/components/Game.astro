@@ -73,7 +73,7 @@ const toggles: [string, string][] = [['aim', c.aim], ['nextv', c.nextv], ['traj'
 <div class="g-row"><label for="z-ui"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS.ui} />{c.ui}</label><select id="z-ui">{c.o.ui.map((n,i)=><option value={i}>{n}</option>)}</select></div>
 </details>
 <details class="sec" open><summary><span class="sl">{c.secs[5]}</span></summary>
-<div class="g-act"><button id="preview"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS.play} />{c.preview}</button><button id="zreset"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS.reset} />{c.reset}</button></div>
+<div class="g-act"><button id="zreset"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS.reset} />{c.reset}</button></div>
 </details>
 <button id="restart"></button>
 <details><summary>{t.help}</summary><p>{t.helpText}</p></details></div>

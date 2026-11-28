@@ -202,7 +202,6 @@ const de: Strings = {
     "reduce": "Weniger Bewegung",
     "mode": "Dunkelmodus",
     "ui": "Oberflächengröße",
-    "preview": "Änderungen ansehen",
     "reset": "Auf Standard zurücksetzen",
     "cancel": "Abbrechen",
     "ok": "OK"

@@ -377,14 +377,6 @@ SELK.forEach(k=>$('z-'+k).value=cfg[k]);TOGK.forEach(k=>sw('z-'+k,!!cfg[k]));fit
 SELK.forEach(k=>$('z-'+k).onchange=e=>{cfg[k]=+e.target.value;saveCfg();applyCfg()});
 TOGK.forEach(k=>$('z-'+k).onclick=()=>{cfg[k]^=1;saveCfg();applyCfg()});
 $('zreset').onclick=()=>{Object.assign(cfg,CZ_DEF);saveCfg();mute=false;music=true;vib=true;volume=1;store('stumm','0');store('musik','1');store('vibra','1');store('laut',1);vs.value=100;if(bus)bus.gain.value=2.5;musicUpdate();labels();applyCfg()};
-// Preview: closes the panel for a moment and shows a small demo with the current look
-let previewing=false;
-function preview(){if(previewing)return;previewing=true;const was=wasPaused;showSheet(false);setPause(false);
-const y0=HEIGHT-115;[-90,-45,0,45,90].forEach((d,i)=>fx.push({x:MID+d,y:y0,col:i%6,glow:i===2,t:-6-i*5}));
-fx.push({x:MID,y:y0-45,col:1,fall:true,vx:0,vy:-3,t:0});fx.push({x:MID-45,y:y0-45,col:3,fall:true,vx:-.6,vy:-3,t:0});
-shake=10;pops.push({x:MID,y:y0-70,s:tr.cz.prev,size:32,t:0});play('pop');
-setTimeout(()=>{previewing=false;if(sheetOn)return;setPause(was);showSheet(true)},3200)}
-$('preview').onclick=preview;
 // restart needs a second tap while a game is running (no browser popup, so full screen stays)
 const running=()=>score>0&&!over;
 function disarm(){armed=null;restartBtn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></svg>'+tr.restart;$('menunew').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></svg>'+tr.newGame;sel.value=level}

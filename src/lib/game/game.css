@@ -107,7 +107,6 @@
 .bubble-game #sheet select{max-width:48%}
 .bubble-game .g-act{display:flex;gap:8px;padding:4px 0 8px}
 .bubble-game .g-act button{flex:1;padding:12px 8px}
-.bubble-game #preview{background:linear-gradient(#52ecff,#149cd8);color:#04202e}
 .bubble-game #zreset{background:#ffffff1f}
 .bubble-game.lefty .right{margin-left:0;margin-right:auto}
 .bubble-game.lefty .right{flex-direction:row-reverse}
