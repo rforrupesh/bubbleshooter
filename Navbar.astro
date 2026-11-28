@@ -1,0 +1,39 @@
+---
+import { type Lang, href, langs, langNames } from '../lib/i18n';
+import type { Strings } from '../lib/i18n/en';
+interface Props { lang: Lang; t: Strings; page: string }
+const { lang, t, page } = Astro.props;
+const links = [
+  { path: '', label: t.navPlay },
+  { path: 'how-to-play', label: t.navHelp },
+];
+---
+<nav class="navbar navbar-expand-md site-nav border-bottom">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href={href(lang)}>{t.name}</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteMenu"
+      aria-controls="siteMenu" aria-expanded="false" aria-label={t.menu}>
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="siteMenu">
+      <ul class="navbar-nav me-auto">
+        {links.map((l) => (
+          <li class="nav-item">
+            <a class:list={['nav-link', { active: l.path === page }]} href={href(lang, l.path)}
+              aria-current={l.path === page ? 'page' : undefined}>{l.label}</a>
+          </li>
+        ))}
+      </ul>
+      <div class="btn-group btn-group-sm" role="group" aria-label={t.language}>
+        {langs.map((l) => (
+          <a class:list={['btn', l === lang ? 'btn-info' : 'btn-outline-info']} href={href(l, page)}
+            hreflang={l} lang={l} title={langNames[l]}>{l.toUpperCase()}</a>
+        ))}
+      </div>
+    </div>
+  </div>
+</nav>
+
+<script>
+  import 'bootstrap/js/dist/collapse';
+</script>

@@ -1,0 +1,27 @@
+---
+import { type Lang, href, langs, langNames } from '../lib/i18n';
+import type { Strings } from '../lib/i18n/en';
+interface Props { lang: Lang; t: Strings; page: string }
+const { lang, t, page } = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer class="border-top py-4">
+  <div class="container">
+    <div class="row gy-3 align-items-center">
+      <div class="col-md-6">
+        <p class="fw-bold mb-1">{t.name}</p>
+        <p class="text-body-secondary small mb-0">{t.footer}</p>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <ul class="list-inline mb-1">
+          <li class="list-inline-item"><a class="link-light" href={href(lang)}>{t.navPlay}</a></li>
+          <li class="list-inline-item"><a class="link-light" href={href(lang, 'how-to-play')}>{t.navHelp}</a></li>
+        </ul>
+        <ul class="list-inline small mb-1">
+          {langs.map((l) => <li class="list-inline-item"><a class="link-secondary" href={href(l, page)} lang={l}>{langNames[l]}</a></li>)}
+        </ul>
+        <p class="text-body-secondary small mb-0">© {year} {t.name}</p>
+      </div>
+    </div>
+  </div>
+</footer>

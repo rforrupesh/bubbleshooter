@@ -1,0 +1,92 @@
+import type { Strings } from './en';
+const fr: Strings = {
+  "name": "Bulles Fun",
+  "title": "Bulles Fun – Jeu de bubble shooter gratuit",
+  "description": "Bubble shooter gratuit dans votre navigateur. Sans inscription ni téléchargement, aussi sur mobile.",
+  "tagline": "Visez, alignez, éclatez !",
+  "score": "Votre score",
+  "highScore": "Record",
+  "board": "Plateau de jeu",
+  "swap": "Échanger",
+  "menu": "Menu",
+  "closeMenu": "Fermer le menu",
+  "close": "Fermer",
+  "sound": "Son",
+  "music": "Musique",
+  "fullscreen": "Plein écran",
+  "vibration": "Vibration",
+  "volume": "Volume",
+  "level": "Niveau",
+  "easy": "Facile",
+  "medium": "Moyen",
+  "hard": "Difficile",
+  "restart": "Recommencer",
+  "tapRestart": "Touchez encore pour recommencer",
+  "newGame": "Nouvelle partie",
+  "play": "Jouer",
+  "resume": "Reprendre",
+  "cont": "Continuer",
+  "on": "Oui",
+  "off": "Non",
+  "na": "Indisponible",
+  "help": "Comment jouer",
+  "helpText": "Visez avec la souris ou le doigt, puis cliquez ou relâchez pour tirer. Réunissez au moins trois bulles de même couleur pour les éclater. Les bulles qui ne sont plus reliées au haut tombent. Une nouvelle ligne apparaît après quelques tirs (selon le niveau). La partie se termine si les bulles atteignent la ligne rouge. Les bulles qui tombent donnent un bonus de chute : 20 points chacune, 30 chacune si 5 ou plus tombent d’un coup, multipliés par votre combo. Atteignez 1000, 2500, 5000, 10000 points et plus pour franchir des paliers, et gagnez des badges pour les gros tirs, les longs combos et un plateau vidé.",
+  "continuePlaying": "Continuer à jouer",
+  "counting": "Calcul du score…",
+  "newRecord": "Nouveau record !",
+  "toBeat": "Encore {n}",
+  "setRecord": "Premier record",
+  "before": "Avant : ",
+  "oldRecord": "Ancien record : ",
+  "msg": [
+    "Joli combo !",
+    "Fluide !",
+    "En feu !",
+    "Imbattable !",
+    "Légendaire !"
+  ],
+  "badges": {
+    "big": [
+      "Gros coup",
+      "10 bulles ou plus en un tir"
+    ],
+    "combo": [
+      "Maître du combo",
+      "5 combos d’affilée"
+    ],
+    "clear": [
+      "Grand nettoyage",
+      "Plateau vidé"
+    ]
+  },
+  "praise": [
+    "Bravo !",
+    "Génial !",
+    "Incroyable !",
+    "Légendaire !"
+  ],
+  "points": " points !",
+  "badgeEarned": "Badge obtenu : ",
+  "overRecord": "Au-dessus de l’ancien record : +",
+  "bestCombo": "Meilleur combo : x",
+  "biggestDrop": "Plus grosse chute : ",
+  "badgesLabel": "Badges : ",
+  "great": "Bravo !",
+  "fantastic": "Fantastique !",
+  "dropBonus": "Bonus de chute +",
+  "boardCleared": "Plateau vidé !",
+  "takeTime": "Prenez votre temps",
+  "paused": "Pause",
+  "next": "Suivante",
+  "newRowIn": "Nouvelle ligne dans ",
+  "gameOver": "Partie terminée",
+  "scoreLabel": "Score : ",
+  "bestLabel": "Record : ",
+  "tapAgain": "Touchez pour rejouer",
+  "navPlay": "Jouer",
+  "navHelp": "Comment jouer",
+  "language": "Langue",
+  "footer": "Jeu gratuit dans le navigateur. Sans inscription ni téléchargement.",
+  "howIntro": "Tout ce qu’il faut savoir pour jouer."
+};
+export default fr;

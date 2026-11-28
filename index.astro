@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Game from '../../components/Game.astro';
+import { type Lang, languages, langPaths } from '../../lib/i18n';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = languages[lang];
+---
+<BaseLayout lang={lang} title={t.title} description={t.description}>
+  <Game t={t} />
+</BaseLayout>

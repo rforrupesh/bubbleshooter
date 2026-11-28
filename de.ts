@@ -1,0 +1,92 @@
+import type { Strings } from './en';
+const de: Strings = {
+  "name": "Blasenspaß",
+  "title": "Blasenspaß – Bubble Shooter kostenlos spielen",
+  "description": "Kostenloser Bubble Shooter direkt im Browser. Ohne Anmeldung, auch auf dem Handy.",
+  "tagline": "Zielen, treffen, platzen!",
+  "score": "Deine Punkte",
+  "highScore": "Rekord",
+  "board": "Spielfeld",
+  "swap": "Tauschen",
+  "menu": "Menü",
+  "closeMenu": "Menü schließen",
+  "close": "Schließen",
+  "sound": "Ton",
+  "music": "Musik",
+  "fullscreen": "Vollbild",
+  "vibration": "Vibration",
+  "volume": "Lautstärke",
+  "level": "Stufe",
+  "easy": "Leicht",
+  "medium": "Mittel",
+  "hard": "Schwer",
+  "restart": "Neu starten",
+  "tapRestart": "Nochmal tippen zum Neustart",
+  "newGame": "Neues Spiel",
+  "play": "Spielen",
+  "resume": "Weiter",
+  "cont": "Fortsetzen",
+  "on": "An",
+  "off": "Aus",
+  "na": "Nicht verfügbar",
+  "help": "Anleitung",
+  "helpText": "Ziele mit der Maus oder dem Finger und lass los bzw. klicke, um zu schießen. Drei oder mehr Blasen gleicher Farbe platzen. Blasen ohne Verbindung nach oben fallen herunter. Nach einigen Schüssen (je nach Stufe) kommt eine neue Reihe. Erreichen die Blasen die rote Linie, ist das Spiel vorbei. Fallende Blasen bringen einen Fallbonus: je 20 Punkte, ab 5 gleichzeitig je 30, mal deine Kombo. Bei 1000, 2500, 5000, 10000 Punkten und mehr gibt es Meilensteine, dazu Abzeichen für große Schüsse, lange Kombos und ein geräumtes Feld.",
+  "continuePlaying": "Weiterspielen",
+  "counting": "Punkte werden gezählt…",
+  "newRecord": "Neuer Rekord!",
+  "toBeat": "Noch {n}",
+  "setRecord": "Erster Rekord",
+  "before": "Vorher: ",
+  "oldRecord": "Alter Rekord: ",
+  "msg": [
+    "Schöne Kombi!",
+    "Stark!",
+    "Läuft bei dir!",
+    "Unaufhaltsam!",
+    "Legendär!"
+  ],
+  "badges": {
+    "big": [
+      "Volltreffer",
+      "10+ Blasen mit einem Schuss"
+    ],
+    "combo": [
+      "Kombo-Meister",
+      "5er-Kombo"
+    ],
+    "clear": [
+      "Feldräumer",
+      "Feld geräumt"
+    ]
+  },
+  "praise": [
+    "Stark!",
+    "Großartig!",
+    "Unglaublich!",
+    "Legendär!"
+  ],
+  "points": " Punkte!",
+  "badgeEarned": "Abzeichen erhalten: ",
+  "overRecord": "Über dem alten Rekord: +",
+  "bestCombo": "Beste Kombo: x",
+  "biggestDrop": "Größter Fall: ",
+  "badgesLabel": "Abzeichen: ",
+  "great": "Super!",
+  "fantastic": "Fantastisch!",
+  "dropBonus": "Fallbonus +",
+  "boardCleared": "Feld geräumt!",
+  "takeTime": "Nimm dir Zeit",
+  "paused": "Pausiert",
+  "next": "Nächste",
+  "newRowIn": "Neue Reihe in ",
+  "gameOver": "Spiel vorbei",
+  "scoreLabel": "Punkte: ",
+  "bestLabel": "Rekord: ",
+  "tapAgain": "Tippen für neues Spiel",
+  "navPlay": "Spielen",
+  "navHelp": "Anleitung",
+  "language": "Sprache",
+  "footer": "Kostenloses Browserspiel. Ohne Anmeldung, ohne Download.",
+  "howIntro": "Alles, was du zum Spielen wissen musst."
+};
+export default de;

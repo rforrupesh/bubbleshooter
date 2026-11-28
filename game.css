@@ -1,0 +1,86 @@
+/* Game styles, scoped to .bubble-game so Bootstrap and the site do not clash */
+.bubble-game *{box-sizing:border-box}
+.bubble-game [hidden]{display:none!important}
+.bubble-game{position:relative;overflow:hidden;height:calc(100vh - var(--nav-h));height:calc(100dvh - var(--nav-h));min-height:300px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:radial-gradient(circle at 50% -10%,#1d6f8f,#10294a 45%,#070d1c);color:#f2f7ff;font-family:system-ui,sans-serif;text-align:center;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.bubble-game .hud{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;width:100%;max-width:520px}
+.bubble-game h1{margin:0;font-size:clamp(.95rem,4.2vw,1.35rem);line-height:1.15;max-width:42vw;color:#fff;text-shadow:0 0 14px #3ee6ff99}
+.bubble-game .g-card{padding:4px 10px;border-radius:14px;background:#ffffff14;border:1px solid #ffffff26;min-width:0}
+.bubble-game .g-card small{display:block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.bubble-game .g-card b{display:block;font-size:clamp(1.15rem,5vw,1.9rem);color:#ffe066;font-variant-numeric:tabular-nums}
+.bubble-game .play-area{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.bubble-game .stage{position:relative;padding:3px;border-radius:20px;background:linear-gradient(160deg,#3ee6ff,#3d5cff55 50%,#ff6bd6);box-shadow:0 10px 36px #000a,0 0 28px #3ee6ff33}
+.bubble-game canvas{display:block;border-radius:17px;background:linear-gradient(#173253,#0d1a33);touch-action:none;cursor:crosshair}
+.bubble-game #menu{position:absolute;inset:3px;border-radius:17px;background:#0a1428;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px}
+.bubble-game #menu h2{margin:0;font-size:1.8rem}
+.bubble-game #menu p{margin:0 0 6px;opacity:.75}
+.bubble-game button{font:700 .9rem system-ui,sans-serif;border:0;cursor:pointer;color:inherit;background:#ffffff1a;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .1s,filter .15s}
+.bubble-game button:hover{filter:brightness(1.2)}
+.bubble-game button:active{transform:scale(.94)}
+.bubble-game button:disabled{opacity:.45;cursor:default}
+.bubble-game button:focus-visible,.bubble-game select:focus-visible,.bubble-game input:focus-visible,.bubble-game summary:focus-visible{outline:2px solid #ffe066;outline-offset:2px}
+.bubble-game svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bubble-game .g-big{width:min(220px,100%);padding:13px;font-size:1.05rem}
+.bubble-game .g-main{background:linear-gradient(#ffe680,#ffbe0b);color:#2a1c00;box-shadow:0 4px 0 #a87400}
+.bubble-game .bar{display:flex;justify-content:space-between;width:100%;max-width:520px;position:relative;z-index:5}
+.bubble-game .fab{width:56px;height:56px;border:1px solid #ffffff33;background:#12284acc}
+.bubble-game .fab svg{width:28px;height:28px}
+.bubble-game #open{background:linear-gradient(#52ecff,#149cd8);color:#04202e;box-shadow:0 4px 0 #0a5f86}
+.bubble-game #shade{position:fixed;inset:0;background:#0009;z-index:3}
+.bubble-game #sheet{position:fixed;z-index:4;right:max(8px,env(safe-area-inset-right));bottom:calc(max(8px,env(safe-area-inset-bottom)) + 70px);width:min(330px,calc(100vw - 16px));max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px);overflow:auto;padding:14px;border-radius:22px;background:#112347;border:1px solid #ffffff30;box-shadow:0 18px 50px #000c;text-align:left;animation:up .18s ease-out}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.bubble-game #sheet h2{margin:0 0 6px;font-size:1.15rem}
+.bubble-game .g-row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid #ffffff17}
+.bubble-game .g-row>span,.bubble-game .g-row>label{display:flex;align-items:center;gap:10px}
+.bubble-game .sw{min-width:78px;padding:8px 12px;border-radius:20px}
+.bubble-game .sw[aria-pressed=true]{background:#2fd47a;color:#032313}
+.bubble-game input[type=range]{width:50%;accent-color:#ffe066}
+.bubble-game select{font-size:1rem;padding:7px 10px;border-radius:10px;border:0;background:#fff;color:#111}
+.bubble-game #restart{width:100%;margin-top:14px;padding:13px;background:#ff5d73;color:#2b0309}
+.bubble-game summary{margin-top:12px;cursor:pointer;font-weight:700}
+.bubble-game details p{line-height:1.5;opacity:.85;margin:8px 0 0}
+.bubble-game .g-card em{display:block;font-style:normal;font-size:.62rem;line-height:1.2;min-height:1.2em;opacity:.85}
+.bubble-game .g-card small svg{width:11px;height:11px;margin-right:3px;vertical-align:-1px}
+.bubble-game .g-card.hi{border-color:#ffe06699;background:#ffbe0b1f}
+.bubble-game .g-card.hi b{color:#fff}
+.bubble-game .g-card.beat{border-color:#2fd47a;box-shadow:0 0 16px #2fd47a88}
+.bubble-game .g-card.beat em{color:#7dffb4;font-weight:700}
+.bubble-game #party{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#000a;pointer-events:auto}
+.bubble-game .prize{position:relative;z-index:1;width:min(320px,calc(100vw - 32px));padding:18px 30px;border-radius:24px;background:linear-gradient(#ffe680,#ffb000);color:#2a1c00;box-shadow:0 0 60px #ffcf33aa;animation:prize .6s cubic-bezier(.2,1.8,.4,1)}
+.bubble-game .prize svg{width:54px;height:54px}
+.bubble-game .prize h2{margin:4px 0;font-size:clamp(1.5rem,7vw,2.2rem)}
+.bubble-game .prize b{font-size:2.6rem}
+.bubble-game .prize p{margin:4px 0 0;font-weight:700}
+@keyframes prize{from{transform:scale(.2) rotate(-12deg);opacity:0}}
+.bubble-game .prize h2{min-height:1.3em}
+.bubble-game .prize b{font-variant-numeric:tabular-nums}
+.bubble-game #px{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;background:#2a1c00;color:#ffe680}
+.bubble-game #px svg{width:20px;height:20px}
+.bubble-game #pgo{margin-top:12px;padding:12px 22px;font-size:1rem;background:#2a1c00;color:#ffe680}
+.bubble-game .bit{pointer-events:none;z-index:2;position:absolute;top:-16px;width:9px;height:15px;border-radius:2px}
+@media (prefers-reduced-motion:reduce){
+.bubble-game .prize{animation:none}
+}
+.bubble-game #toast{position:fixed;z-index:6;left:50%;top:calc(max(8px,env(safe-area-inset-top)) + 70px);transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:9px 20px;border-radius:20px;background:linear-gradient(#8dfcc2,#25c878);color:#032313;box-shadow:0 6px 28px #25c87899;pointer-events:none;animation:drop .45s cubic-bezier(.2,1.7,.4,1)}
+.bubble-game #toast b{display:block;font-size:1.15rem}
+.bubble-game #toast small{font-weight:700}
+@keyframes drop{from{opacity:0;margin-top:-30px}}
+@media (orientation:landscape){
+.bubble-game #toast{top:10px}
+}
+@media (orientation:landscape){
+.bubble-game{--side:clamp(96px,16vw,220px)}
+.bubble-game .play-area{padding:0 var(--side)}
+.bubble-game .hud{position:absolute;left:max(8px,env(safe-area-inset-left));top:8px;width:calc(var(--side) - 14px);grid-template-columns:1fr}
+.bubble-game h1{max-width:none;font-size:clamp(.85rem,1.8vw,1.5rem)}
+.bubble-game .bar{position:absolute;left:0;right:0;bottom:0;max-width:none;padding:0 max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));pointer-events:none}
+.bubble-game .bar button{pointer-events:auto}
+}
+@media (min-width:700px) and (min-height:600px){
+.bubble-game .fab{width:68px;height:68px}
+.bubble-game #sheet{bottom:88px}
+}
+.bubble-game:fullscreen{height:100%;--nav-h:0px}
+.bubble-game #sheet{max-height:calc(100vh - var(--nav-h) - 86px);max-height:calc(100dvh - var(--nav-h) - 86px)}
+.bubble-game #party{z-index:30}.bubble-game #toast{z-index:25}
+@media (orientation:landscape){.bubble-game #toast{top:calc(var(--nav-h) + 10px)}}
+.bubble-game h1,.bubble-game h2{line-height:1.2}

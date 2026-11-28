@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { type Lang, languages, langPaths, href } from '../../lib/i18n';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = languages[lang];
+// one card per sentence of the help text
+const steps = t.helpText.split(/(?<=\.)\s+(?=\p{Lu})/u);
+---
+<BaseLayout lang={lang} title={`${t.help} – ${t.name}`} description={t.howIntro} page="how-to-play">
+  <div class="container py-5" style="max-width: 760px">
+    <h1 class="mb-2">{t.help}</h1>
+    <p class="lead text-body-secondary">{t.howIntro}</p>
+    <ol class="list-group list-group-numbered mb-4">
+      {steps.map((s) => <li class="list-group-item">{s}</li>)}
+    </ol>
+    <a class="btn btn-warning btn-lg" href={href(lang)}>{t.play}</a>
+  </div>
+</BaseLayout>

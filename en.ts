@@ -1,0 +1,93 @@
+// English text. Every language file must have the same keys.
+const en = {
+  "name": "Bubble Pop Fun",
+  "title": "Bubble Pop Fun – Free Bubble Shooter Game",
+  "description": "Free bubble shooter in your browser. No login, no download, works on mobile.",
+  "tagline": "Aim, match, pop!",
+  "score": "Your score",
+  "highScore": "High score",
+  "board": "Game board",
+  "swap": "Swap",
+  "menu": "Menu",
+  "closeMenu": "Close menu",
+  "close": "Close",
+  "sound": "Sound",
+  "music": "Music",
+  "fullscreen": "Full screen",
+  "vibration": "Vibration",
+  "volume": "Volume",
+  "level": "Level",
+  "easy": "Easy",
+  "medium": "Medium",
+  "hard": "Hard",
+  "restart": "Restart game",
+  "tapRestart": "Tap again to restart",
+  "newGame": "New Game",
+  "play": "Play",
+  "resume": "Resume",
+  "cont": "Continue",
+  "on": "On",
+  "off": "Off",
+  "na": "Not available",
+  "help": "How to Play",
+  "helpText": "Aim with your mouse or finger, then click or release to shoot. Match three or more bubbles of the same color to pop them. Bubbles no longer connected to the top fall down. A new row appears every few shots (depending on the level). The game ends if the bubbles reach the red line. Bubbles that fall give a drop bonus: 20 points each, 30 each if 5 or more fall at once, multiplied by your combo. Reach 1000, 2500, 5000, 10000 points and beyond for milestones, and earn badges for big shots, long combos and clearing the board.",
+  "continuePlaying": "Continue playing",
+  "counting": "Counting score…",
+  "newRecord": "New record!",
+  "toBeat": "{n} to beat",
+  "setRecord": "Set a record",
+  "before": "Before: ",
+  "oldRecord": "Your old record: ",
+  "msg": [
+    "Nice combo!",
+    "Smooth!",
+    "On fire!",
+    "Unstoppable!",
+    "Legendary!"
+  ],
+  "badges": {
+    "big": [
+      "Big Shot",
+      "10+ bubbles in one shot"
+    ],
+    "combo": [
+      "Combo Master",
+      "5 combo in a row"
+    ],
+    "clear": [
+      "Board Cleaner",
+      "Board cleared"
+    ]
+  },
+  "praise": [
+    "Great!",
+    "Amazing!",
+    "Incredible!",
+    "Legendary!"
+  ],
+  "points": " points!",
+  "badgeEarned": "Badge earned: ",
+  "overRecord": "Over old record: +",
+  "bestCombo": "Best combo: x",
+  "biggestDrop": "Biggest drop: ",
+  "badgesLabel": "Badges: ",
+  "great": "Great!",
+  "fantastic": "Fantastic!",
+  "dropBonus": "Drop bonus +",
+  "boardCleared": "Board cleared!",
+  "takeTime": "Take your time",
+  "paused": "Paused",
+  "next": "Next",
+  "newRowIn": "New row in ",
+  "gameOver": "Game over",
+  "scoreLabel": "Score: ",
+  "bestLabel": "Best: ",
+  "tapAgain": "Tap to play again",
+  "navPlay": "Play",
+  "navHelp": "How to Play",
+  "language": "Language",
+  "footer": "Free browser game. No login, no download.",
+  "howIntro": "Everything you need to know to play."
+};
+export type Strings = typeof en;
+export default en;

@@ -1,0 +1,69 @@
+# Project memory
+Last update: 2026-11-28 (zip 13)
+
+## Owner
+- Talks in Hinglish, short requests, often with typos. Uses PC, phone and tablet matter.
+- Zip file names: `blasenspass (N).zip`, N goes up by 1 with each new zip (current: 13)
+- Plan: micro niche "Bubble Shooter" web game; English first, then other languages on other domains/folders; beginner to advanced.
+- Free, no login, no download, hosted on GitHub Pages. Will supply own custom sounds later.
+
+## Likes
+- HD, crisp bubbles; rich animation (pop, falling, aim path, trail, combo glow lines)
+- Sound on actions incl. aiming tick; music
+- Big board with room above the red line; focus on the game
+- Clear score and record, celebration on new record
+- Three-line menu bottom right; SVG icons
+
+## Does not want
+- Blurry graphics, small or cramped layout, UI that distracts or gets stuck
+
+## Current state
+- Zip 13: moved to Astro + Bootstrap. Languages EN (`/`), DE (`/de/`), FR (`/fr/`); pages: game and how-to-play. Replaces the old two HTML files.
+- Names "Bubble Pop Fun" / "Blasenspaß" / "Bulles Fun" are placeholders; trademark not checked.
+- French text not reviewed by a native speaker.
+- Not deployed; GitHub workflow not yet run. Not verified on a real device.
+- Same browser storage keys as before, shared by all languages.
+
+## Features
+### Gameplay
+- Match 3, floating bubbles fall, new rows, infinity mode, game over screen
+- Levels easy / medium / hard (`LEVELS`), swap, pause (auto on tab hide), start/continue screen
+- Auto-save incl. finished game; best score `rekord` shared by all levels
+- Phone/portrait board 10 cols 400x560 LIMIT 13; landscape >=800px 12 cols 480x700 LIMIT 17 (`BIG`, chosen on load)
+- Combo streak x1..x5 (`streak`), 12% chance doubles it; popup `+N xM`; HUD score counts up
+- Drop bonus: fallen bubbles 20 each (30 each if 5+), times combo; per-bubble and total popups
+- Per-bubble value 10+(n-3)*5; streak messages `MSG`
+- Fairness: `pick()` prefers exposed colors (after 2 misses the most exposed); near red line new row delayed up to 2 shots (`grace`) and copies colors below
+### Look and feel
+- Pop, drop, aim path (flowing dots, pulsing rings), trail, cannon, bump, popups, shake, row slide
+- Combo glow for 4+: smooth curved links (`spread()`, `link()` with `s0`, `len`, `s`), `halo()`
+- Red line `dangerLine()` blinks when bubbles are close
+### UI
+- No-scroll layout; score/title/high score on top (landscape: left column); board fitted by `fit()`
+- Swap bottom left; menu button bottom right opens `#sheet`: Sound, Music, Full screen, Vibration, Volume, Level, Restart (second tap confirms), How to Play. Closes by button, outside tap, Esc/M. Keys P pause, S swap
+- Score card: points needed to beat record; record card shows previous record once beaten
+- New record: `queueParty()` waits for the shot and score count to finish, `celebrate()` counts the score up, then confetti; stays open until X / Continue / Esc; once per game
+- Milestones 1000, 2500, 5000, 10000, then every 5000 (`checkMile()`); badges big shot 10+, combo x5, board clear (`award()`), once per game; non-blocking `toast()`; game over `summary()`
+- Not built: score-based levels (owner has not asked for them)
+### Audio
+- Generated sounds `TONES` (custom paths `SOUNDS`), music loop (`MUSIC` path optional, key `musik`, default on)
+- Master gain `bus` x2.5 + compressor; volume `laut`; vibration `vibra`, `BUZZ` (hidden if unsupported)
+
+## Fixed bugs
+- Endless loop in `land()` while adding a row
+- Aim ring differed from landing cell: shared `cellFor()`, glide via `snap`, release at/below cannon cancels
+
+## Watch out
+- No global named `vol` (`play()` has a local `vol`)
+- Text only in `src/lib/i18n/`
+- `VERSION` = 2: bump only to clear saved games (keeps `rekord`, `stumm`)
+- In loops over `grid`, do not push rows inside a `<=grid.length` loop
+
+## Next
+- Convert `game.ts` to real TypeScript types and split into modules (later)
+- Test on real phone/tablet
+- Final name and domain (check TMview, USPTO, IP India)
+- SEO (FAQ, share image, sitemap), privacy page, German Impressum
+- Deploy on GitHub Pages
+- Later: bomb and rainbow bubble, level map with stars, color-blind mode, themes, daily challenge, share, PWA
+- Custom sounds in `sounds/` (under `public/sounds/`, path must include the base path on project sites)
