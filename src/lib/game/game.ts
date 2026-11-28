@@ -347,6 +347,10 @@ if(v){wasPaused=paused;setPause(true);labels()}
 sheet.hidden=shade.hidden=!v;openBtn.innerHTML=v?ICON.x:ICON.menu;openBtn.setAttribute('aria-expanded',v);openBtn.setAttribute('aria-label',v?tr.closeMenu:tr.menu);
 if(!v){disarm();if(!wasPaused)setPause(false)}}
 openBtn.onclick=()=>{unlock();showSheet(sheet.hidden)};shade.onclick=()=>showSheet(false);
+// share button next to the menu button: native share sheet, else copy link
+$('share').onclick=async()=>{const url=location.href.split('#')[0],text=tr.shareText.replace('{score}',String(Math.max(score,0)));
+try{if(navigator.share){await navigator.share({title:tr.name,text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+try{await navigator.clipboard.writeText(url);toast(tr.linkCopied,'')}catch(e){prompt(tr.share,url)}};
 $('swap').onclick=swap;go.onclick=()=>{unlock();started=true;disarm();setPause(false)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)setPause(true);musicUpdate()});
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='escape')showSheet(false);if(k==='m')showSheet(sheet.hidden);if(!sheet.hidden)return;if(k==='p')setPause(!paused);if(k==='s')swap()});
