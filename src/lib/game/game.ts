@@ -320,8 +320,8 @@ if(swp){swp.t+=1/22;const k=Math.min(1,swp.t),e=k<.5?2*k*k:1-(-2*k+2)**2/2,j=Mat
 lx=NX+(SX-NX)*e;lyy=HEIGHT-25+(SY-HEIGHT+25)*e-j*80;ls=13+(R-1-13)*e;
 nx=SX+(NX-SX)*e;ny=SY+(HEIGHT-25-SY)*e-j*40;ns=R-1+(13-R+1)*e;if(k>=1)swp=null}
 if(ball)ball.power?pdot(ball.x,ball.y,ball.power):dot(ball.x,ball.y,ball.col);else if(curPower)pdot(SX,SY,curPower,load);else dot(lx,lyy,cur,ls);texts();
-if(cfg.nextv&&swapHot&&!over&&!curPower){x.save();x.strokeStyle=INK();x.shadowColor=INK();x.shadowBlur=14;x.lineWidth=2;x.beginPath();x.arc(NX,HEIGHT-25,19+Math.sin(performance.now()/130)*1.5,0,7);x.stroke();x.restore()}
-if(cfg.nextv&&!curPower){x.save();x.translate(cfg.left?W-84:70,HEIGHT-40);x.scale(.65,.65);x.globalAlpha=swapHot?1:.55;x.strokeStyle=INK();x.lineWidth=2.4;x.lineCap=x.lineJoin='round';x.stroke(SWAPICON);x.restore()}
+if(cfg.nextv&&swapHot&&!over){x.save();x.strokeStyle=INK();x.shadowColor=INK();x.shadowBlur=14;x.lineWidth=2;x.beginPath();x.arc(NX,HEIGHT-25,19+Math.sin(performance.now()/130)*1.5,0,7);x.stroke();x.restore()}
+if(cfg.nextv){x.save();x.translate(cfg.left?W-84:70,HEIGHT-40);x.scale(.65,.65);x.globalAlpha=swapHot?1:.55;x.strokeStyle=INK();x.lineWidth=2.4;x.lineCap=x.lineJoin='round';x.stroke(SWAPICON);x.restore()}
 if(cfg.nextv)dot(nx,ny,next,ns);x.fillStyle=cfg.mode===1?'#10223f':'#eef';x.font='13px system-ui';x.textAlign='center';if(cfg.nextv)x.fillText(tr.next,NX,HEIGHT-50);powerHud();
 if(over&&!fx.length){x.fillStyle=cfg.mode===1?'#ffffffd9':'#000c';x.fillRect(0,0,W,HEIGHT);x.textAlign='center';x.fillStyle=INK();x.font='bold 34px system-ui';x.fillText(tr.gameOver,MID,210);
 x.font='22px system-ui';x.fillText(tr.scoreLabel+score,MID,260);x.fillText(tr.bestLabel+best,MID,295);
@@ -337,7 +337,7 @@ angle=Math.atan2(Math.min(my-SY,-1),mx-SX);angle=Math.max(-Math.PI+.15,Math.min(
 let tickAngle=angle,tickTime=0;
 function aimSound(e){aim(e);if(!paused&&!over&&(toastTimer||toasts.length))clearToasts();const now=performance.now();
 if(!ball&&!over&&Math.abs(angle-tickAngle)>=.06&&now-tickTime>=50){tickAngle=angle;tickTime=now;play('aim')}}
-cv.onpointermove=e=>{if(e.timeStamp-mvT<12)return;mvT=e.timeStamp;aimSound(e);swapHot=inSwap(e)&&pwHit(e)<0;cv.style.cursor=(swapHot&&!over&&!curPower)||(!over&&pwHit(e)>=0)?'pointer':''};cv.onpointerleave=()=>{swapHot=false;cv.style.cursor=''};cv.onpointerdown=e=>{unlock();aimSound(e)};
+cv.onpointermove=e=>{if(e.timeStamp-mvT<12)return;mvT=e.timeStamp;aimSound(e);swapHot=inSwap(e)&&pwHit(e)<0;cv.style.cursor=(swapHot&&!over)||(!over&&pwHit(e)>=0)?'pointer':''};cv.onpointerleave=()=>{swapHot=false;cv.style.cursor=''};cv.onpointerdown=e=>{unlock();aimSound(e)};
 cv.onpointerup=e=>{unlock();
 if(paused){setPause(false);return}
 if(over){if(performance.now()-overAt>800)start();return}
@@ -351,7 +351,7 @@ const menu=$('menu'),go=$('go'),sel=$('level'),sheet=$('sheet'),shade=$('shade')
 let started=false,wasPaused=false,armed=null;
 // swap: the two bubbles jump past each other (cannon <-> Next spot). On PC the round button is hidden; the Next bubble on the board is the swap button.
 let swp=null,swapHot=false;
-function swap(){if(ball||over||paused||curPower||!cfg.nextv)return;[cur,next]=[next,cur];load=1;swp={t:0};play('stick');save()}
+function swap(){if(ball||over||paused)return;if(curPower){curPower=null;load=0;swp=null;play('stick');save();return}if(!cfg.nextv)return;[cur,next]=[next,cur];load=1;swp={t:0};play('stick');save()}
 const SWAPICON=new Path2D('M4 8h13M14 4l4 4-4 4M20 16H7M10 12l-4 4 4 4');
 // power icons (bottom HUD): tap/swipe onto a ready icon loads it into the cannon; tap the loaded one to put it back
 function pwHit(e){const q=cv.getBoundingClientRect(),mx=(e.clientX-q.left)*W/q.width,my=(e.clientY-q.top)*HEIGHT/q.height,bx=cfg.left?100:W-100,i=Math.round((mx-bx)/36)+1;return my>HEIGHT-58&&i>=0&&i<3&&Math.abs(mx-(bx+(i-1)*36))<19?i:-1}
