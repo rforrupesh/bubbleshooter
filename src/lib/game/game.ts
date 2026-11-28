@@ -180,9 +180,11 @@ function hit(px,py){return py<=R||grid.some((l,r)=>l.some((v,c)=>{if(v==null)ret
 function move(o){o.x+=o.dx*2;o.y+=o.dy*2;if(o.x<R){o.x=R;o.dx=Math.abs(o.dx)}if(o.x>W-R){o.x=W-R;o.dx=-Math.abs(o.dx)}}
 function path(){const o={x:SX,y:SY,dx:Math.cos(angle),dy:Math.sin(angle)},t=performance.now(),flow=Math.floor(t/45)%8;
 const pc=curPower?'#ffd23f':COLORS[cur];x.save();x.fillStyle=pc;x.shadowColor=pc;x.shadowBlur=12;
-for(let i=1,n=0;i<L().aim&&!hit(o.x,o.y);i++){move(o);if(i%8==flow){const wave=Math.max(0,Math.sin(n++*.7-t/110));x.beginPath();x.arc(o.x,o.y,2.5+wave*2,0,7);x.fill()}}
-const p=Math.sin(t/150),[a,b]=pos(...cellFor(o.x,o.y));x.strokeStyle=pc;x.lineWidth=2.5;x.beginPath();x.arc(a,b,R-3+p*2,0,7);x.stroke();
-x.setLineDash([9,7]);x.lineDashOffset=-t/40;x.lineWidth=1.5;x.beginPath();x.arc(a,b,R+5+p*2,0,7);x.stroke();x.restore()}
+// Easy/medium: follow the whole path (all bounces) so the ring always shows the real landing cell. Hard: short guide, ring only if it lands within it.
+const full=L().aim>=800;let i=1,n=0,done=false;
+for(;i<6000;i++){if(hit(o.x,o.y)){done=true;break}move(o);if((full||i<L().aim)&&i%8==flow){const wave=Math.max(0,Math.sin(n++*.7-t/110));x.beginPath();x.arc(o.x,o.y,2.5+wave*2,0,7);x.fill()}}
+if(done&&(full||i<L().aim)){const p=Math.sin(t/150),[a,b]=pos(...cellFor(o.x,o.y));x.strokeStyle=pc;x.lineWidth=2.5;x.beginPath();x.arc(a,b,R-3+p*2,0,7);x.stroke();
+x.setLineDash([9,7]);x.lineDashOffset=-t/40;x.lineWidth=1.5;x.beginPath();x.arc(a,b,R+5+p*2,0,7);x.stroke()}x.restore()}
 // red line: moving light, blinks faster when bubbles come close
 function dangerLine(y){const t=performance.now(),near=grid.length>=LIMIT-2;x.save();x.strokeStyle='#ff4d5e';x.shadowColor='#ff4d5e';
 x.shadowBlur=near?18+10*Math.sin(t/90):8;x.lineWidth=near?3.5+Math.sin(t/90):2;x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke();

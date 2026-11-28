@@ -1,9 +1,9 @@
 # Project memory
-Last update: 2026-11-28 (zip 23)
+Last update: 2026-11-28 (zip 24)
 
 ## Owner
 - Talks in Hinglish, short requests, often with typos. Uses PC, phone and tablet matter.
-- Zip file names: `blasenspass (N).zip`, N goes up by 1 with each new zip (current: 23)
+- Zip file names: `blasenspass (N).zip`, N goes up by 1 with each new zip (current: 24)
 - Plan: micro niche "Bubble Shooter" web game; English first, then other languages on other domains/folders; beginner to advanced.
 - Free, no login, no download, hosted on GitHub Pages. Will supply own custom sounds later.
 
@@ -34,6 +34,7 @@ Last update: 2026-11-28 (zip 23)
 
 - Zip 18: owner does not want people to see it is Astro or read the game code. `astro.config.mjs`: assets folder is `/static/` (not `/_astro/`), all file names are neutral hashes (no "astro" anywhere in `dist`), and the small integration `protectGame` obfuscates the game script after build (found by its storage key `spielstand`; bootstrap chunk is left alone) with `javascript-obfuscator` (devDependency, light settings so the game stays fast). Tested in headless Chrome: game loads and shoots, no console errors. If the storage key in `game.ts` is ever renamed, update the check in `protectGame`. Not 100% hiding: browser JS can never be fully secret, and source in a public GitHub repo is readable.
 
+- Zip 24: aim bug fix. `path()` stopped after `L().aim` steps (800 = 1600 px), so on the tall PC board long wall-bounce shots showed the landing ring in the wrong place. Now easy/medium follow the whole path (cap 6000 steps), hard keeps the short guide and hides the ring if it lands beyond it. Tested: ring = real landing cell, PC and phone.
 - Zip 23: bomb slow motion: `dt` (effect speed) drops to 0.3 for ~2 s after a bomb (110 ms hit-stop first, then eases back); pops, falling bubbles, texts and blast use `dt`. Ray flicker is now smooth.
 - Zip 22: top always shows at least 3 rows (`turnEnd()` adds rows on top when fewer remain). Bomb impact: white flash, 26 jagged white glow rays, white shockwave ring, white spark streaks, zoom punch (`punch`), board frame flash (`shock()` + `.stage.shock` in game.css), stronger vibration.
 - Zip 21: pattern boards (`PATTERNS`, `newBoard()`): heart, diamond, square, star, 3D cube. Used after a cleared board (name popup) and 50% at game start. Shapes all touch the top row (checked: nothing floats); BIG board pads 1 empty cell per side. Texts `patternNames`.
