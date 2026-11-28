@@ -340,7 +340,7 @@ if((e.clientY-q.top)*HEIGHT/q.height>SY-25)return;
 aim(e);if(!ball&&!over){ball={x:SX,y:SY,dx:Math.cos(angle),dy:Math.sin(angle),col:cur,power:curPower};curPower=null;clearToasts();play('shoot');recoil=12;load=0}};
 const ICON={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',menu:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
 const $=id=>document.getElementById(id);
-const menu=$('menu'),go=$('go'),sel=$('level'),sheet=$('sheet'),shade=$('shade'),openBtn=$('open'),restartBtn=$('restart');
+const menu=$('menu'),go=$('go'),sel=$('level'),sheet=$('sheet'),shade=$('shade'),openBtn=$('open'),restartBtn=document.createElement("button");
 let started=false,wasPaused=false,armed=null;
 // swap: the two bubbles jump past each other (cannon <-> Next spot). On PC the round button is hidden; the Next bubble on the board is the swap button.
 let swp=null,swapHot=false;
@@ -393,7 +393,7 @@ secs.forEach((d,i)=>{const sum=d.querySelector('summary'),pane=document.createEl
 [...d.children].forEach(ch=>{if(ch===sum)return;if(ch.classList.contains('g-act'))foot.prepend(ch);else pane.appendChild(ch)});
 if(i<secs.length-1){const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.innerHTML=sum.querySelector('.sl').innerHTML;b.onclick=()=>{panes.forEach((q,j)=>{q[0].classList.toggle('on',j===i);q[1].classList.toggle('on',j===i);q[1].setAttribute('aria-selected',j===i)})};bar.appendChild(b);panes.push([pane,b])}
 d.replaceWith(pane);if(i===secs.length-1)pane.remove()});
-const rs=$('restart'),hp=sheet.querySelector(':scope>details');panes[3][0].append(rs,hp);
+
 sheet.prepend(bar);panes[0][1].click()}
 $('czCancel').onclick=()=>{if(snap0){Object.assign(cfg,snap0);saveCfg();applyCfg()}showSheet(false)};
 modal=Modal.getOrCreateInstance(mEl);mEl.addEventListener('hidden.bs.modal',()=>showSheet(false))}
