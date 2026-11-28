@@ -62,10 +62,10 @@
 @media (prefers-reduced-motion:reduce){
 .bubble-game .prize{animation:none}
 }
-.bubble-game #toast{position:absolute;z-index:6;left:50%;bottom:12%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 16px);padding:6px 16px;border-radius:20px;background:linear-gradient(#8dfcc2,#25c878);color:#032313;box-shadow:0 6px 28px #25c87899;pointer-events:none;animation:drop .45s cubic-bezier(.2,1.7,.4,1)}
+.bubble-game #toast{position:absolute;z-index:6;left:50%;top:22%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 16px);padding:6px 16px;border-radius:20px;background:linear-gradient(#8dfcc2,#25c878);color:#032313;box-shadow:0 6px 28px #25c87899;pointer-events:none;animation:drop .45s cubic-bezier(.2,1.7,.4,1)}
 .bubble-game #toast b{display:block;font-size:1rem}
 .bubble-game #toast small{font-weight:700}
-@keyframes drop{from{opacity:0;margin-bottom:-30px}}
+@keyframes drop{from{opacity:0;margin-top:-30px}}
 @media (orientation:landscape){
 .bubble-game{--side:clamp(96px,16vw,220px)}
 .bubble-game .play-area{padding:0 var(--side)}
