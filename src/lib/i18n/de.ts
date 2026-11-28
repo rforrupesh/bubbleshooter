@@ -104,6 +104,106 @@ const de: Strings = {
   "published": "Veröffentlicht",
   "noPosts": "Noch keine Beiträge.",
   "editionsTitle": "Sprache wählen",
-  "editionsIntro": "Das Spiel ist in jeder Sprache gleich. Such dir deine aus."
+  "editionsIntro": "Das Spiel ist in jeder Sprache gleich. Such dir deine aus.",
+  "cz": {
+    "title": "🎨 Anpassen",
+    "secs": [
+      "Aussehen",
+      "Effekte",
+      "Spielweise",
+      "Spieleinstellungen",
+      "Anzeige",
+      "Aktionen"
+    ],
+    "prev": "Vorschau",
+    "o": {
+      "theme": [
+        "Klassisch",
+        "Glänzend",
+        "Flach",
+        "Bonbon",
+        "Neon"
+      ],
+      "colors": [
+        "Standard",
+        "Pastell",
+        "Kräftig",
+        "Sonnenuntergang",
+        "Ozean"
+      ],
+      "bg": [
+        "Nacht",
+        "Ozean",
+        "Wald",
+        "Sonnenuntergang",
+        "Schwarz",
+        "Lila"
+      ],
+      "cannon": [
+        "Klassisch",
+        "Gold",
+        "Neon",
+        "Bonbon",
+        "Stahl"
+      ],
+      "size": [
+        "Klein",
+        "Mittel",
+        "Groß"
+      ],
+      "glow": [
+        "Aus",
+        "Schwach",
+        "Stark"
+      ],
+      "pop": [
+        "Platzen",
+        "Ring",
+        "Funkeln",
+        "Einfach"
+      ],
+      "level": [
+        "Aus",
+        "Wenig",
+        "Normal",
+        "Viel"
+      ],
+      "speed": [
+        "Langsam",
+        "Normal",
+        "Schnell"
+      ],
+      "ui": [
+        "Klein",
+        "Mittel",
+        "Groß"
+      ],
+      "mode": [
+        "Dunkel",
+        "Hell"
+      ]
+    },
+    "theme": "Blasen-Design",
+    "colors": "Blasenfarben",
+    "bg": "Hintergrund",
+    "cannon": "Kanone / Shooter-Skin",
+    "size": "Blasengröße",
+    "glow": "Leuchteffekt",
+    "pop": "Platzeffekt",
+    "particles": "Partikeleffekte",
+    "shake": "Bildschirmwackeln",
+    "speed": "Animationsgeschwindigkeit",
+    "aim": "Zielhilfe",
+    "nextv": "Vorschau nächste Blase",
+    "traj": "Flugbahnlinie",
+    "left": "Linkshänder-Modus",
+    "cb": "Farbenblind-Modus",
+    "diff": "Schwierigkeit",
+    "reduce": "Weniger Bewegung",
+    "mode": "Dunkelmodus",
+    "ui": "Oberflächengröße",
+    "preview": "Änderungen ansehen",
+    "reset": "Auf Standard zurücksetzen"
+  }
 };
 export default de;

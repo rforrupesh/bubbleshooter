@@ -26,6 +26,9 @@ const links = [
               aria-current={l.path === page ? 'page' : undefined}>{l.label}</a>
           </li>
         ))}
+        <li class="nav-item">
+          <a class="nav-link" id="navCustomize" href={href(lang) + '#customize'}>{t.cz.title}</a>
+        </li>
       </ul>
       <div class="btn-group btn-group-sm" role="group" aria-label={t.language}>
         {langs.map((l) => (
@@ -39,4 +42,11 @@ const links = [
 
 <script>
   import 'bootstrap/js/dist/collapse';
+  // On the game page the Customize tab opens the panel; on other pages it links to the game page.
+  document.getElementById('navCustomize')?.addEventListener('click', (e) => {
+    if (!document.getElementById('game')) return;
+    e.preventDefault();
+    document.getElementById('siteMenu')?.classList.remove('show');
+    dispatchEvent(new Event('customize'));
+  });
 </script>

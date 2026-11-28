@@ -104,7 +104,107 @@ const en = {
   "published": "Published",
   "noPosts": "No posts yet.",
   "editionsTitle": "Choose your language",
-  "editionsIntro": "The game is the same in every language. Pick the one you like."
+  "editionsIntro": "The game is the same in every language. Pick the one you like.",
+  "cz": {
+    "title": "🎨 Customize",
+    "secs": [
+      "Appearance",
+      "Effects",
+      "Gameplay",
+      "Game Settings",
+      "Screen",
+      "Actions"
+    ],
+    "prev": "Preview",
+    "o": {
+      "theme": [
+        "Classic",
+        "Glossy",
+        "Flat",
+        "Candy",
+        "Neon"
+      ],
+      "colors": [
+        "Default",
+        "Pastel",
+        "Vivid",
+        "Sunset",
+        "Ocean"
+      ],
+      "bg": [
+        "Night",
+        "Ocean",
+        "Forest",
+        "Sunset",
+        "Black",
+        "Purple"
+      ],
+      "cannon": [
+        "Classic",
+        "Gold",
+        "Neon",
+        "Candy",
+        "Steel"
+      ],
+      "size": [
+        "Small",
+        "Medium",
+        "Large"
+      ],
+      "glow": [
+        "Off",
+        "Low",
+        "High"
+      ],
+      "pop": [
+        "Burst",
+        "Ring",
+        "Sparkle",
+        "Simple"
+      ],
+      "level": [
+        "Off",
+        "Low",
+        "Normal",
+        "High"
+      ],
+      "speed": [
+        "Slow",
+        "Normal",
+        "Fast"
+      ],
+      "ui": [
+        "Small",
+        "Medium",
+        "Large"
+      ],
+      "mode": [
+        "Dark",
+        "Light"
+      ]
+    },
+    "theme": "Bubble Theme",
+    "colors": "Bubble Colors",
+    "bg": "Background",
+    "cannon": "Shooter / Cannon Skin",
+    "size": "Bubble Size",
+    "glow": "Glow Effect",
+    "pop": "Bubble Pop Effect",
+    "particles": "Particle Effects",
+    "shake": "Screen Shake",
+    "speed": "Animation Speed",
+    "aim": "Aim Guide",
+    "nextv": "Next Bubble Preview",
+    "traj": "Trajectory Line",
+    "left": "Left-Handed Mode",
+    "cb": "Color-Blind Mode",
+    "diff": "Difficulty",
+    "reduce": "Reduced Motion",
+    "mode": "Dark Mode",
+    "ui": "UI Scale",
+    "preview": "Preview Changes",
+    "reset": "Reset to Default"
+  }
 };
 export type Strings = typeof en;
 export default en;

@@ -1,9 +1,9 @@
 # Project memory
-Last update: 2026-11-28 (zip 28)
+Last update: 2026-11-28 (zip 30)
 
 ## Owner
 - Talks in Hinglish, short requests, often with typos. Uses PC, phone and tablet matter.
-- Zip file names: `blasenspass (N).zip`, N goes up by 1 with each new zip (current: 28)
+- Zip file names: `blasenspass (N).zip`, N goes up by 1 with each new zip (current: 30)
 - Plan: micro niche "Bubble Shooter" web game; English first, then other languages on other domains/folders; beginner to advanced.
 - Free, no login, no download, hosted on GitHub Pages. Will supply own custom sounds later.
 
@@ -34,6 +34,8 @@ Last update: 2026-11-28 (zip 28)
 
 - Zip 18: owner does not want people to see it is Astro or read the game code. `astro.config.mjs`: assets folder is `/static/` (not `/_astro/`), all file names are neutral hashes (no "astro" anywhere in `dist`), and the small integration `protectGame` obfuscates the game script after build (found by its storage key `spielstand`; bootstrap chunk is left alone) with `javascript-obfuscator` (devDependency, light settings so the game stays fast). Tested in headless Chrome: game loads and shoots, no console errors. If the storage key in `game.ts` is ever renamed, update the check in `protectGame`. Not 100% hiding: browser JS can never be fully secret, and source in a public GitHub repo is readable.
 
+- Zip 30: navbar tab "Customize" (`#navCustomize` in `Navbar.astro`, text `cz.title`). On the game page it fires the `customize` event (game.ts opens the panel); on other pages it links to `/#customize`, which opens the panel on load.
+- Zip 29: the three-dot menu is now a **Customize** panel (`#sheet`, collapsible sections). Settings object `cfg` in game.ts (defaults `CZ_DEF`, saved in localStorage key `custom`, applied live by `applyCfg()`). Appearance: bubble theme (`dot()`: classic/glossy/flat/candy/neon), color palettes (`PALS`, `applyPalette()` rewrites `COLORS`/`SHADE` in place), background (`BGS`), cannon skin (`CANNONS`), bubble size (`SZ`, visual only), glow. Effects: pop style (`popStyle()`), particles (`PK()`), shake (`SK()`), animation speed (`AS()`). Gameplay: aim guide (landing ring), trajectory line (dots) both in `path()`, next-bubble preview (also disables swap), left-handed (`.lefty` class + Next bubble on the right), color-blind (Okabe-Ito palette + a symbol per color, `mark()`). Settings: sound, music, vibration (hidden if unsupported), difficulty, reduced motion (default = OS setting). Screen: light/dark (`.light`), fullscreen (disabled if unsupported), UI scale (`--ui`). Actions: Preview Changes (`preview()`, closes panel 3 s and shows a demo), Reset to Default (does not change difficulty). Texts in `cz` of en/de/fr. Also this session: shot speed 2x (`SHOT_STEPS`), frame-rate independent loop (`fs`), shorter bomb slow motion (0.9 s), toast hides on aim/shoot (`clearToasts()`).
 - Zip 28: menu bug fix. `#sheet` and `#shade` were `position:fixed` (to the screen) while the buttons sit at the bottom of the game, so when the page was scrolled the sheet overlapped the buttons. Now both are `position:absolute` inside `.bubble-game` (max-height in %), and `showSheet()` scrolls the game into view. Tested PC, PC scrolled, phone, tablet.
 - Zip 27: round swap button removed on phone too (no `#swap` any more). Swap = tap the Next bubble on the board (bottom left of canvas) or S key.
 - Zip 26: yellow Share button next to the blue menu button (bottom right, PC and phone; wrapper `.right` in `Game.astro`). Uses native share sheet (`navigator.share`, text has score); fallback copies link + toast. Texts `share`, `shareText`, `linkCopied` in EN/DE/FR. Tested PC + phone screenshots, no errors.

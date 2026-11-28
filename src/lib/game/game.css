@@ -3,10 +3,10 @@
 .bubble-game [hidden]{display:none!important}
 .bubble-game{position:relative;overflow:hidden;height:calc(100vh - var(--nav-h));height:calc(100dvh - var(--nav-h));min-height:300px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:radial-gradient(circle at 50% -10%,#1d6f8f,#10294a 45%,#070d1c);color:#f2f7ff;font-family:system-ui,sans-serif;text-align:center;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .bubble-game .hud{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;width:100%;max-width:520px}
-.bubble-game h1{margin:0;font-size:clamp(.95rem,4.2vw,1.35rem);line-height:1.15;max-width:42vw;color:#fff;text-shadow:0 0 14px #3ee6ff99}
+.bubble-game h1{margin:0;font-size:calc(clamp(.95rem,4.2vw,1.35rem)*var(--ui,1));line-height:1.15;max-width:42vw;color:#fff;text-shadow:0 0 14px #3ee6ff99}
 .bubble-game .g-card{padding:4px 10px;border-radius:14px;background:#ffffff14;border:1px solid #ffffff26;min-width:0}
-.bubble-game .g-card small{display:block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
-.bubble-game .g-card b{display:block;font-size:clamp(1.15rem,5vw,1.9rem);color:#ffe066;font-variant-numeric:tabular-nums}
+.bubble-game .g-card small{display:block;font-size:calc(.62rem*var(--ui,1));letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.bubble-game .g-card b{display:block;font-size:calc(clamp(1.15rem,5vw,1.9rem)*var(--ui,1));color:#ffe066;font-variant-numeric:tabular-nums}
 .bubble-game .play-area{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
 .bubble-game .stage{position:relative;padding:3px;border-radius:20px;background:linear-gradient(160deg,#3ee6ff,#3d5cff55 50%,#ff6bd6);box-shadow:0 10px 36px #000a,0 0 28px #3ee6ff33}
 .bubble-game canvas{display:block;border-radius:17px;background:linear-gradient(#173253,#0d1a33);touch-action:none;cursor:crosshair}
@@ -22,13 +22,13 @@
 .bubble-game .g-big{width:min(220px,100%);padding:13px;font-size:1.05rem}
 .bubble-game .g-main{background:linear-gradient(#ffe680,#ffbe0b);color:#2a1c00;box-shadow:0 4px 0 #a87400}
 .bubble-game .bar{display:flex;justify-content:space-between;width:100%;max-width:520px;position:relative;z-index:5}
-.bubble-game .fab{width:56px;height:56px;border:1px solid #ffffff33;background:#12284acc}
-.bubble-game .fab svg{width:28px;height:28px}
+.bubble-game .fab{width:calc(56px*var(--ui,1));height:calc(56px*var(--ui,1));border:1px solid #ffffff33;background:#12284acc}
+.bubble-game .fab svg{width:calc(28px*var(--ui,1));height:calc(28px*var(--ui,1))}
 .bubble-game .right{display:flex;gap:10px}
 .bubble-game #share{background:linear-gradient(#ffe680,#ffbe0b);color:#2a1c00;box-shadow:0 4px 0 #a87400}
 .bubble-game #open{background:linear-gradient(#52ecff,#149cd8);color:#04202e;box-shadow:0 4px 0 #0a5f86}
 .bubble-game #shade{position:absolute;inset:0;background:#0009;z-index:3}
-.bubble-game #sheet{position:absolute;z-index:4;right:max(8px,env(safe-area-inset-right));bottom:calc(max(8px,env(safe-area-inset-bottom)) + 70px);width:min(330px,calc(100% - 16px));max-height:calc(100% - 90px);overflow:auto;padding:14px;border-radius:22px;background:#112347;border:1px solid #ffffff30;box-shadow:0 18px 50px #000c;text-align:left;animation:up .18s ease-out}
+.bubble-game #sheet{position:absolute;z-index:4;right:max(8px,env(safe-area-inset-right));bottom:calc(max(8px,env(safe-area-inset-bottom)) + calc(70px*var(--ui,1)));width:min(350px,calc(100% - 16px));max-height:calc(100% - 90px);overflow:auto;padding:14px;border-radius:22px;background:#112347;border:1px solid #ffffff30;box-shadow:0 18px 50px #000c;text-align:left;animation:up .18s ease-out}
 @keyframes up{from{opacity:0;transform:translateY(16px)}}
 .bubble-game #sheet h2{margin:0 0 6px;font-size:1.15rem}
 .bubble-game .g-row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid #ffffff17}
@@ -78,8 +78,8 @@
 .bubble-game .bar button{pointer-events:auto}
 }
 @media (min-width:700px) and (min-height:600px){
-.bubble-game .fab{width:68px;height:68px}
-.bubble-game #sheet{bottom:88px}
+.bubble-game .fab{width:calc(68px*var(--ui,1));height:calc(68px*var(--ui,1))}
+.bubble-game #sheet{bottom:calc(88px*var(--ui,1))}
 }
 .bubble-game:fullscreen{height:100%;--nav-h:0px}
 .bubble-game #sheet{max-height:calc(100% - 86px)}
@@ -93,3 +93,35 @@
 @media (prefers-reduced-motion:reduce){.bubble-game .stage.shock{animation:none}}
 
 .bubble-game .right{margin-left:auto}
+
+/* Customize panel */
+.bubble-game #sheet{font-size:calc(1rem*var(--ui,1))}
+.bubble-game #sheet button,.bubble-game #sheet select{font-size:calc(.9rem*var(--ui,1))}
+.bubble-game #sheet .g-row{min-height:calc(46px*var(--ui,1))}
+.bubble-game #sheet h2{font-size:calc(1.2rem*var(--ui,1))}
+.bubble-game #sheet details.sec{border-top:1px solid #ffffff1f;margin-top:6px}
+.bubble-game #sheet details.sec>summary{margin:0;padding:11px 2px;font-size:calc(.78rem*var(--ui,1));letter-spacing:.12em;text-transform:uppercase;color:#7fe6ff;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.bubble-game #sheet details.sec>summary::-webkit-details-marker{display:none}
+.bubble-game #sheet details.sec>summary::after{content:"▾";transition:transform .15s}
+.bubble-game #sheet details.sec[open]>summary::after{transform:rotate(180deg)}
+.bubble-game #sheet select{max-width:48%}
+.bubble-game .g-act{display:flex;gap:8px;padding:4px 0 8px}
+.bubble-game .g-act button{flex:1;padding:12px 8px}
+.bubble-game #preview{background:linear-gradient(#52ecff,#149cd8);color:#04202e}
+.bubble-game #zreset{background:#ffffff1f}
+.bubble-game.lefty .right{margin-left:0;margin-right:auto}
+.bubble-game.lefty .right{flex-direction:row-reverse}
+.bubble-game.lefty #sheet{right:auto;left:max(8px,env(safe-area-inset-left))}
+.bubble-game.reduce .stage.shock,.bubble-game.reduce .prize,.bubble-game.reduce #sheet,.bubble-game.reduce #toast{animation:none}
+/* light mode: the board keeps its own background, the frame around it gets light */
+.bubble-game.light{background:radial-gradient(circle at 50% -10%,#fff,#d9ebff 50%,#b9d4f5);color:#10223f}
+.bubble-game.light h1{color:#10223f;text-shadow:none}
+.bubble-game.light .g-card{background:#ffffffb3;border-color:#10223f33}
+.bubble-game.light .g-card b{color:#b45f00}
+.bubble-game.light .g-card.hi b{color:#10223f}
+.bubble-game.light .fab{background:#ffffffd9;color:#10223f;border-color:#10223f33}
+.bubble-game.light #sheet{background:#fff;color:#10223f;border-color:#10223f33}
+.bubble-game.light #sheet .g-row,.bubble-game.light #sheet details.sec{border-color:#10223f1f}
+.bubble-game.light #sheet details.sec>summary{color:#0a6a8c}
+.bubble-game.light #sheet .sw:not([aria-pressed=true]),.bubble-game.light #zreset{background:#10223f1a}
+.bubble-game.light #sheet select{background:#eef3fb;border:1px solid #10223f33}

@@ -104,6 +104,106 @@ const fr: Strings = {
   "published": "Publié le",
   "noPosts": "Aucun article pour le moment.",
   "editionsTitle": "Choisis ta langue",
-  "editionsIntro": "Le jeu est le même dans toutes les langues. Choisis celle que tu préfères."
+  "editionsIntro": "Le jeu est le même dans toutes les langues. Choisis celle que tu préfères.",
+  "cz": {
+    "title": "🎨 Personnaliser",
+    "secs": [
+      "Apparence",
+      "Effets",
+      "Jeu",
+      "Réglages du jeu",
+      "Écran",
+      "Actions"
+    ],
+    "prev": "Aperçu",
+    "o": {
+      "theme": [
+        "Classique",
+        "Brillant",
+        "Plat",
+        "Bonbon",
+        "Néon"
+      ],
+      "colors": [
+        "Défaut",
+        "Pastel",
+        "Vif",
+        "Coucher de soleil",
+        "Océan"
+      ],
+      "bg": [
+        "Nuit",
+        "Océan",
+        "Forêt",
+        "Coucher de soleil",
+        "Noir",
+        "Violet"
+      ],
+      "cannon": [
+        "Classique",
+        "Or",
+        "Néon",
+        "Bonbon",
+        "Acier"
+      ],
+      "size": [
+        "Petite",
+        "Moyenne",
+        "Grande"
+      ],
+      "glow": [
+        "Aucun",
+        "Faible",
+        "Fort"
+      ],
+      "pop": [
+        "Éclat",
+        "Anneau",
+        "Étincelles",
+        "Simple"
+      ],
+      "level": [
+        "Aucun",
+        "Faible",
+        "Normal",
+        "Fort"
+      ],
+      "speed": [
+        "Lent",
+        "Normal",
+        "Rapide"
+      ],
+      "ui": [
+        "Petite",
+        "Moyenne",
+        "Grande"
+      ],
+      "mode": [
+        "Sombre",
+        "Clair"
+      ]
+    },
+    "theme": "Thème des bulles",
+    "colors": "Couleurs des bulles",
+    "bg": "Arrière-plan",
+    "cannon": "Skin du canon",
+    "size": "Taille des bulles",
+    "glow": "Effet lumineux",
+    "pop": "Effet d'éclatement",
+    "particles": "Effets de particules",
+    "shake": "Secousse de l'écran",
+    "speed": "Vitesse des animations",
+    "aim": "Guide de visée",
+    "nextv": "Aperçu de la prochaine bulle",
+    "traj": "Ligne de trajectoire",
+    "left": "Mode gaucher",
+    "cb": "Mode daltonien",
+    "diff": "Difficulté",
+    "reduce": "Mouvement réduit",
+    "mode": "Mode sombre",
+    "ui": "Taille de l'interface",
+    "preview": "Aperçu des changements",
+    "reset": "Réinitialiser"
+  }
 };
 export default fr;
