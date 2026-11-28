@@ -175,7 +175,7 @@ maxDrop=Math.max(maxDrop,lost.length);if(got.length+lost.length>=10)award('big')
 lost.forEach(([a,d,v])=>{const [u,w]=pos(a,d);pops.push({x:u,y:w,s:'+30',size:15,t:0});drop(a,d,v);grid[a][d]=null;score+=30});
 if(lost.length)pops.push({x:MID,y:HEIGHT-360,s:tr.dropBonus+lost.length*30,size:28,t:0});
 pops.push({x:MID,y:HEIGHT-300,s:tr.powerNames[POWERS.indexOf(type)]+'  +'+(score-start0),size:34,t:0});
-shake=type==='bomb'?30:16;punch=type==='bomb'?1:.5;if(type==='bomb'){hitUntil=performance.now()+110;slowUntil=performance.now()+2100}pcx=ox;pcy=oy;shock();play('boom');play('drop',.2);turnEnd()}
+shake=type==='bomb'?30:16;punch=type==='bomb'?1:.5;if(type==='bomb'){hitUntil=performance.now()+110;slowUntil=performance.now()+900}pcx=ox;pcy=oy;shock();play('boom');play('drop',.2);turnEnd()}
 function trim(){while(grid.length&&grid[grid.length-1].every(v=>v==null))grid.pop()}
 function hit(px,py){return py<=R||grid.some((l,r)=>l.some((v,c)=>{if(v==null)return false;const [a,b]=pos(r,c);return Math.hypot(a-px,b-py)<D-5}))}
 function move(o){o.x+=o.dx*2;o.y+=o.dy*2;if(o.x<R){o.x=R;o.dx=Math.abs(o.dx)}if(o.x>W-R){o.x=W-R;o.dx=-Math.abs(o.dx)}}
@@ -262,7 +262,7 @@ if(dist>0&&dist<D*2.2){const k=7*(1-dist/(D*2.2));bumps[a+','+d]={x:(u-px)/dist*
 function offset(r,c){const m=bumps[r+','+c];if(!m)return[0,0];const k=Math.sin(Math.PI*m.t/14);return[m.x*k,m.y*k]}
 function draw(){
 if(paused){x.fillStyle='#10182b';x.fillRect(0,0,W,HEIGHT);x.fillStyle='#fff';x.textAlign='center';x.font='bold 32px system-ui';x.fillText(tr.paused,MID,HEIGHT/2);requestAnimationFrame(draw);return}
-{const now=performance.now(),rem=slowUntil-now;dt=now<hitUntil?.03:rem<=0?1:rem>550?.3:.3+.7*(1-rem/550)}
+{const now=performance.now(),rem=slowUntil-now;dt=now<hitUntil?.03:rem<=0?1:rem>400?.3:.3+.7*(1-rem/400)}
 step();x.clearRect(0,0,W,HEIGHT);
 for(const k in bumps)if(++bumps[k].t>=14)delete bumps[k];
 slide*=.85;shake*=.88;recoil*=.85;punch*=.94**dt;load=Math.min(1,load+.08);
