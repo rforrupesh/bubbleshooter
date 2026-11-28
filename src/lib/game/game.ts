@@ -303,7 +303,7 @@ if(paused){setPause(false);return}
 if(over){if(performance.now()-overAt>800)start();return}
 const q=cv.getBoundingClientRect();if((e.clientX-q.left)*W/q.width<100&&(e.clientY-q.top)*HEIGHT/q.height>HEIGHT-70){swap();return}
 if((e.clientY-q.top)*HEIGHT/q.height>SY-25)return;
-aim(e);if(!ball&&!over){ball={x:SX,y:SY,dx:Math.cos(angle),dy:Math.sin(angle),col:cur,power:curPower};curPower=null;play('shoot');recoil=12;load=0}};
+aim(e);if(!ball&&!over){ball={x:SX,y:SY,dx:Math.cos(angle),dy:Math.sin(angle),col:cur,power:curPower};curPower=null;clearToasts();play('shoot');recoil=12;load=0}};
 const ICON={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',menu:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
 const $=id=>document.getElementById(id);
 const menu=$('menu'),go=$('go'),sel=$('level'),sheet=$('sheet'),shade=$('shade'),openBtn=$('open'),restartBtn=$('restart');
