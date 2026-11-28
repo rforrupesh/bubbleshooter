@@ -28,7 +28,7 @@ try{mute=localStorage.getItem('stumm')==='1'}catch(e){}
 let volume=1,vib=true;
 try{volume=localStorage.getItem('laut')===null?1:+localStorage.getItem('laut');vib=localStorage.getItem('vibra')!=='0'}catch(e){}
 // Vibration patterns in ms (Android; iOS Safari has no vibration API)
-const BUZZ={shoot:12,bounce:8,pop:18,drop:35,over:[90,60,180],win:[60,40,60,40,160],boom:[50,30,140]};
+const BUZZ={shoot:12,bounce:8,pop:18,drop:35,over:[90,60,180],win:[60,40,60,40,160],boom:[60,30,120,30,220]};
 function buzz(n,wait){const p=BUZZ[n];if(!vib||!p||!navigator.vibrate)return;setTimeout(()=>{try{navigator.vibrate(p)}catch(e){}},wait*1000)}
 // Background music: own generated loop. Custom file: set MUSIC, e.g. 'sounds/music.mp3'
 const MUSIC='';
@@ -49,7 +49,7 @@ o.type=w;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTim
 g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(bus);o.start(t);o.stop(t+d)}
 function unlock(){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!ac){ac=new C();const m=ac.createGain(),k=ac.createDynamicsCompressor();m.gain.value=volume*2.5;m.connect(k).connect(ac.destination);bus=m;mg=ac.createGain();mg.connect(bus);musicUpdate()}if(ac.state==='suspended')ac.resume();if(MUSIC)musicUpdate()}
 // Power bubble: every STEP points (and on board clear) the next shot is a big power bubble: bomb, color blast or row blast
-const BOMBR=D*3.1,STEP=1200,POWERS=['bomb','color','row'];let curPower=null,powerAt=STEP;
+let punch=0,pcx=0,pcy=0;const BOMBR=D*3.1,STEP=1200,POWERS=['bomb','color','row'];let curPower=null,powerAt=STEP;
 const MSG=tr.msg;let miss=0,grace=2,streak=0,shown=0,grid,shift,ball,cur,next,shots,score,over,won,angle=-Math.PI/2,best=0;
 try{best=+localStorage.getItem('rekord')||0}catch(e){}
 const odd=r=>(r+shift)%2;
@@ -150,7 +150,8 @@ if(streak>1)pops.push({x:MID,y:HEIGHT-290,s:MSG[Math.min(streak-2,4)]+(streak>2?
 turnEnd()}
 function turnEnd(){trim();
 if(!grid.length){award('clear');score+=500;powerAt=0;shots=0;const pk=newBoard(true);slide=H*grid.length;bumps={};play('win');pops.push({x:MID,y:HEIGHT-270,s:tr.boardCleared,size:32,t:0},{x:MID,y:HEIGHT-232,s:tr.patternNames[pk],size:28,t:0})}
-else{if(grid.length<LIMIT-4)grace=2;if(++shots%L().every==0){if(grid.length>=LIMIT-2&&grace>0){grace--;shots--;pops.push({x:MID,y:HEIGHT-330,s:tr.takeTime,size:24,t:0})}else{const g=grid[0],calm=grid.length>=LIMIT-3;shift^=1;grid.unshift(calm?Array.from({length:width(0)},(_,i)=>g[Math.min(i,g.length-1)]??(Math.random()*L().colors|0)):row(0));slide=H;bumps={};snap=null}}
+else{while(grid.length<3){shift^=1;grid.unshift(row(0));slide=H;bumps={};snap=null}
+if(grid.length<LIMIT-4)grace=2;if(++shots%L().every==0){if(grid.length>=LIMIT-2&&grace>0){grace--;shots--;pops.push({x:MID,y:HEIGHT-330,s:tr.takeTime,size:24,t:0})}else{const g=grid[0],calm=grid.length>=LIMIT-3;shift^=1;grid.unshift(calm?Array.from({length:width(0)},(_,i)=>g[Math.min(i,g.length-1)]??(Math.random()*L().colors|0)):row(0));slide=H;bumps={};snap=null}}
 if(grid.length>=LIMIT){over=true;overAt=performance.now()}}
 const left=new Set(grid.flat());if(!over&&!left.has(next))next=pick();
 if(over)play('over',.4);
@@ -158,12 +159,13 @@ cur=next;next=pick();
 if(!over&&!curPower&&score>=powerAt){curPower=POWERS[Math.random()*3|0];powerAt=(score/STEP|0)*STEP+STEP;toast('💥 '+tr.powerReady,tr.powerHint)}
 hud();save()}
 // Power bubble lands: clears bubbles by type, then loose bubbles fall like after a normal pop
+function shock(){const st=document.querySelector('.bubble-game .stage');if(!st||matchMedia('(prefers-reduced-motion:reduce)').matches)return;st.classList.remove('shock');void st.offsetWidth;st.classList.add('shock')}
 function boom(){const p=ball,type=p.power,ox=p.x,oy=p.y;ball=null;miss=0;const start0=score;
 let hc=null,bd=1e9;grid.forEach((l,a)=>l.forEach((v,d)=>{if(v==null)return;const [u,w]=pos(a,d),k=Math.hypot(u-ox,w-oy);if(k<bd){bd=k;hc=[a,d]}}));
 const got=[];grid.forEach((l,a)=>l.forEach((v,d)=>{if(v==null)return;const [u,w]=pos(a,d);
 if(type==='bomb'?Math.hypot(u-ox,w-oy)<BOMBR:hc&&(type==='row'?a===hc[0]:v===grid[hc[0]][hc[1]]))got.push([a,d,v,Math.hypot(u-ox,w-oy)])}));
 got.sort((a,b)=>a[3]-b[3]);
-fx.push({blast:type,parts:Array.from({length:44},(_,i)=>({a:i/44*Math.PI*2+Math.random()*.3,v:BOMBR*(.6+Math.random()*.9),c:i%6,s:3+Math.random()*4})),x:ox,y:type==='row'&&hc?pos(hc[0],0)[1]:oy,t:0,pts:got.map(([a,d])=>pos(a,d))});
+fx.push({blast:type,rays:Array.from({length:26},()=>({a:Math.random()*Math.PI*2,l:BOMBR*(.8+Math.random()*1.2),w:2.5+Math.random()*3.5,j:14+Math.random()*22})),parts:Array.from({length:44},(_,i)=>({a:i/44*Math.PI*2+Math.random()*.3,v:BOMBR*(.6+Math.random()*.9),c:i%6,s:3+Math.random()*4})),x:ox,y:type==='row'&&hc?pos(hc[0],0)[1]:oy,t:0,pts:got.map(([a,d])=>pos(a,d))});
 got.forEach(([a,d,v],i)=>{pop(a,d,v,Math.min(i,20)*2,true);play('pop',Math.min(i,20)*.03);grid[a][d]=null;score+=30});
 const held=new Set(flood(grid[0].map((_,i)=>[0,i]),()=>true).map(String)),lost=[];
 grid.forEach((l,a)=>l.forEach((v,d)=>{if(v!=null&&!held.has(a+','+d))lost.push([a,d,v])}));
@@ -171,7 +173,7 @@ maxDrop=Math.max(maxDrop,lost.length);if(got.length+lost.length>=10)award('big')
 lost.forEach(([a,d,v])=>{const [u,w]=pos(a,d);pops.push({x:u,y:w,s:'+30',size:15,t:0});drop(a,d,v);grid[a][d]=null;score+=30});
 if(lost.length)pops.push({x:MID,y:HEIGHT-360,s:tr.dropBonus+lost.length*30,size:28,t:0});
 pops.push({x:MID,y:HEIGHT-300,s:tr.powerNames[POWERS.indexOf(type)]+'  +'+(score-start0),size:34,t:0});
-shake=type==='bomb'?24:14;play('boom');play('drop',.2);turnEnd()}
+shake=type==='bomb'?30:16;punch=type==='bomb'?1:.5;pcx=ox;pcy=oy;shock();play('boom');play('drop',.2);turnEnd()}
 function trim(){while(grid.length&&grid[grid.length-1].every(v=>v==null))grid.pop()}
 function hit(px,py){return py<=R||grid.some((l,r)=>l.some((v,c)=>{if(v==null)return false;const [a,b]=pos(r,c);return Math.hypot(a-px,b-py)<D-5}))}
 function move(o){o.x+=o.dx*2;o.y+=o.dy*2;if(o.x<R){o.x=R;o.dx=Math.abs(o.dx)}if(o.x>W-R){o.x=W-R;o.dx=-Math.abs(o.dx)}}
@@ -199,14 +201,22 @@ function pop(r,c,col,wait,glow){const [a,b]=pos(r,c);fx.push({x:a,y:b,col,glow,t
 function drop(r,c,col){const [a,b]=pos(r,c);fx.push({x:a,y:b,col,fall:true,vx:Math.random()*2-1,vy:-2,t:0})}
 function effects(){fx=fx.filter(f=>{f.t++;
 if(f.link)return true;
-if(f.blast){const life=f.blast==='bomb'?44:26,k=f.t/life;x.save();x.globalAlpha=Math.max(0,1-k);x.shadowBlur=30;x.lineCap='round';
+if(f.blast){const life=f.blast==='bomb'?52:26,k=f.t/life;x.save();x.globalAlpha=Math.max(0,1-k);x.shadowBlur=30;x.lineCap='round';
 if(f.blast==='bomb'){const cr=Math.max(1,BOMBR*.95*Math.min(1,f.t/5)*(1-k*.5)),g=x.createRadialGradient(f.x,f.y,0,f.x,f.y,cr);
 g.addColorStop(0,'#fff');g.addColorStop(.3,'#fff3a0');g.addColorStop(.65,'rgba(255,110,50,.65)');g.addColorStop(1,'rgba(255,60,120,0)');
 x.globalAlpha=Math.max(0,1-k*1.7);x.fillStyle=g;x.beginPath();x.arc(f.x,f.y,cr,0,7);x.fill();
 for(let i=0;i<5;i++){const q=Math.min(1,Math.max(0,(f.t-i*3)/30));if(q<=0||q>=1)continue;x.globalAlpha=1-q;x.shadowColor=x.strokeStyle=COLORS[i%6];x.lineWidth=13*(1-q)+2;x.beginPath();x.arc(f.x,f.y,BOMBR*1.2*(1-(1-q)**3),0,7);x.stroke()}
 x.shadowBlur=14;
 for(let i=0;i<12;i++){const g2=i*Math.PI/6+f.t*.06,len=BOMBR*(.5+.7*Math.min(1,k*2.5)),w2=Math.max(0,1-k*1.4);if(w2<=0)break;x.globalAlpha=w2*.8;x.strokeStyle=COLORS[i%6];x.lineWidth=5*w2;x.beginPath();x.moveTo(f.x+Math.cos(g2)*cr*.3,f.y+Math.sin(g2)*cr*.3);x.lineTo(f.x+Math.cos(g2)*len,f.y+Math.sin(g2)*len);x.stroke()}
-const e=1-(1-k)**2;f.parts.forEach(q=>{x.globalAlpha=Math.max(0,1-k*1.1);x.shadowColor=x.fillStyle=COLORS[q.c];x.beginPath();x.arc(f.x+Math.cos(q.a)*q.v*e,f.y+Math.sin(q.a)*q.v*e+k*k*50,Math.max(.3,q.s*(1-k*.7)),0,7);x.fill()})}
+const e=1-(1-k)**2;f.parts.forEach(q=>{x.globalAlpha=Math.max(0,1-k*1.1);x.shadowColor=x.fillStyle=COLORS[q.c];x.beginPath();x.arc(f.x+Math.cos(q.a)*q.v*e,f.y+Math.sin(q.a)*q.v*e+k*k*50,Math.max(.3,q.s*(1-k*.7)),0,7);x.fill();
+if(q.c%2===0){const e2=e*.8;x.strokeStyle='#fff';x.lineWidth=1.8;x.beginPath();x.moveTo(f.x+Math.cos(q.a)*q.v*e2,f.y+Math.sin(q.a)*q.v*e2+k*k*40);x.lineTo(f.x+Math.cos(q.a)*q.v*e,f.y+Math.sin(q.a)*q.v*e+k*k*50);x.stroke()}});
+// impact: white flash, jagged white glow rays, thick white shockwave
+x.shadowBlur=0;if(f.t<7){x.globalAlpha=(1-f.t/7)*.8;x.fillStyle='#fff';x.fillRect(-60,-60,W+120,HEIGHT+120)}
+x.shadowColor=x.strokeStyle='#fff';x.shadowBlur=28;x.lineCap=x.lineJoin='round';
+const fade=Math.max(0,1-Math.max(0,f.t-6)/36),pr=Math.min(1,f.t/8);
+if(fade>0)f.rays.forEach(q=>{x.globalAlpha=fade;x.lineWidth=q.w*fade+.8;const L2=q.l*(1-(1-pr)**3);x.beginPath();x.moveTo(f.x,f.y);
+for(let j=1;j<=6;j++){const d=L2*j/6,jt=j<6?(Math.random()-.5)*q.j:0;x.lineTo(f.x+Math.cos(q.a)*d-Math.sin(q.a)*jt,f.y+Math.sin(q.a)*d+Math.cos(q.a)*jt)}x.stroke()});
+const wr=Math.min(1,f.t/18);if(wr<1){x.globalAlpha=1-wr;x.lineWidth=9*(1-wr)+1;x.beginPath();x.arc(f.x,f.y,BOMBR*1.4*(1-(1-wr)**3),0,7);x.stroke()}}
 else if(f.blast==='row'){const h=10*(1-k)+2;x.shadowColor='#35d0ff';x.fillStyle='#fff';x.fillRect(0,f.y-h,W,h*2)}
 else{x.shadowColor=x.strokeStyle='#e9b8ff';x.lineWidth=3;if(f.t<14)f.pts.forEach(([u,v])=>{x.beginPath();x.moveTo(f.x,f.y);x.lineTo((f.x+u)/2+(Math.random()-.5)*20,(f.y+v)/2+(Math.random()-.5)*20);x.lineTo(u,v);x.stroke()})}
 x.restore();return f.t<life}
@@ -250,8 +260,9 @@ function draw(){
 if(paused){x.fillStyle='#10182b';x.fillRect(0,0,W,HEIGHT);x.fillStyle='#fff';x.textAlign='center';x.font='bold 32px system-ui';x.fillText(tr.paused,MID,HEIGHT/2);requestAnimationFrame(draw);return}
 step();x.clearRect(0,0,W,HEIGHT);
 for(const k in bumps)if(++bumps[k].t>=14)delete bumps[k];
-slide*=.85;shake*=.88;recoil*=.85;load=Math.min(1,load+.08);
+slide*=.85;shake*=.88;recoil*=.85;punch*=.87;load=Math.min(1,load+.08);
 x.save();x.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
+if(punch>.01){const sc=1+punch*.07;x.translate(pcx,pcy);x.scale(sc,sc);x.translate(-pcx,-pcy)}
 grid.forEach((l,r)=>l.forEach((v,c)=>{if(v==null)return;const [a,b]=pos(r,c),[u,w]=offset(r,c);const q=snap&&snap.r==r&&snap.c==c?snap:null;dot(a+u+(q?q.x:0),b+w-slide+(q?q.y:0),v)}));
 if(snap){snap.x*=.6;snap.y*=.6;if(Math.hypot(snap.x,snap.y)<.5)snap=null}
 const ly=R+(LIMIT-1)*H-R+2;dangerLine(ly);
