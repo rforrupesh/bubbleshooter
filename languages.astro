@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { type Lang, languages, langPaths, langs, langNames, href } from '../../lib/i18n';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = languages[lang];
+---
+<BaseLayout lang={lang} title={`${t.editionsTitle} – ${t.name}`} description={t.editionsIntro} page="languages">
+  <div class="container py-5" style="max-width: 760px">
+    <h1 class="mb-2">{t.editionsTitle}</h1>
+    <p class="lead text-body-secondary">{t.editionsIntro}</p>
+    <div class="row g-3">
+      {langs.map((l) => (
+        <div class="col-sm-6 col-md-4">
+          <a class="btn btn-outline-warning w-100 py-3" href={href(l)} hreflang={l} lang={l}>
+            <span class="d-block fs-5">{langNames[l]}</span>
+            <small class="text-body-secondary">{languages[l].name}</small>
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

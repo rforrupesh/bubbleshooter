@@ -4,3 +4,5 @@ body { background: #070d1c; }
 @media (max-width: 767.98px) {
   .site-nav .navbar-collapse { position: absolute; top: 100%; left: 0; right: 0; background: #0a1428; padding: .5rem 1rem 1rem; border-bottom: 1px solid #ffffff22; }
 }
+.post { line-height: 1.7; }
+.post h2 { font-size: 1.35rem; margin-top: 1.8rem; }

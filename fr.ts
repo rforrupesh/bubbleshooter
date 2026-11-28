@@ -87,6 +87,16 @@ const fr: Strings = {
   "navHelp": "Comment jouer",
   "language": "Langue",
   "footer": "Jeu gratuit dans le navigateur. Sans inscription ni téléchargement.",
-  "howIntro": "Tout ce qu’il faut savoir pour jouer."
+  "howIntro": "Tout ce qu’il faut savoir pour jouer.",
+  "navBlog": "Blog",
+  "navEditions": "Langues",
+  "blogTitle": "Blog du Bubble Shooter",
+  "blogIntro": "Astuces et notes sur le jeu.",
+  "readMore": "Lire la suite",
+  "backToBlog": "Retour au blog",
+  "published": "Publié le",
+  "noPosts": "Aucun article pour le moment.",
+  "editionsTitle": "Choisis ta langue",
+  "editionsIntro": "Le jeu est le même dans toutes les langues. Choisis celle que tu préfères."
 };
 export default fr;

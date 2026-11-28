@@ -1,11 +1,14 @@
 ---
 import { type Lang, href, langs, langNames } from '../lib/i18n';
 import type { Strings } from '../lib/i18n/en';
-interface Props { lang: Lang; t: Strings; page: string }
-const { lang, t, page } = Astro.props;
+interface Props { lang: Lang; t: Strings; page: string; alt?: Partial<Record<Lang, string>> }
+const { lang, t, page, alt } = Astro.props;
+const to = (l: Lang) => href(l, alt ? (alt[l] ?? 'blog') : page);
 const links = [
   { path: '', label: t.navPlay },
   { path: 'how-to-play', label: t.navHelp },
+  { path: 'blog', label: t.navBlog },
+  { path: 'languages', label: t.navEditions },
 ];
 ---
 <nav class="navbar navbar-expand-md site-nav border-bottom">
@@ -19,14 +22,14 @@ const links = [
       <ul class="navbar-nav me-auto">
         {links.map((l) => (
           <li class="nav-item">
-            <a class:list={['nav-link', { active: l.path === page }]} href={href(lang, l.path)}
+            <a class:list={['nav-link', { active: l.path === page || (l.path === 'blog' && page.startsWith('blog/')) }]} href={href(lang, l.path)}
               aria-current={l.path === page ? 'page' : undefined}>{l.label}</a>
           </li>
         ))}
       </ul>
       <div class="btn-group btn-group-sm" role="group" aria-label={t.language}>
         {langs.map((l) => (
-          <a class:list={['btn', l === lang ? 'btn-info' : 'btn-outline-info']} href={href(l, page)}
+          <a class:list={['btn', l === lang ? 'btn-info' : 'btn-outline-info']} href={to(l)}
             hreflang={l} lang={l} title={langNames[l]}>{l.toUpperCase()}</a>
         ))}
       </div>

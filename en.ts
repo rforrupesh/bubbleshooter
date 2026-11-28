@@ -87,7 +87,17 @@ const en = {
   "navHelp": "How to Play",
   "language": "Language",
   "footer": "Free browser game. No login, no download.",
-  "howIntro": "Everything you need to know to play."
+  "howIntro": "Everything you need to know to play.",
+  "navBlog": "Blog",
+  "navEditions": "Languages",
+  "blogTitle": "Bubble Shooter Blog",
+  "blogIntro": "Tips, tricks and notes about the game.",
+  "readMore": "Read more",
+  "backToBlog": "Back to blog",
+  "published": "Published",
+  "noPosts": "No posts yet.",
+  "editionsTitle": "Choose your language",
+  "editionsIntro": "The game is the same in every language. Pick the one you like."
 };
 export type Strings = typeof en;
 export default en;

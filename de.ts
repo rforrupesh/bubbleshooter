@@ -87,6 +87,16 @@ const de: Strings = {
   "navHelp": "Anleitung",
   "language": "Sprache",
   "footer": "Kostenloses Browserspiel. Ohne Anmeldung, ohne Download.",
-  "howIntro": "Alles, was du zum Spielen wissen musst."
+  "howIntro": "Alles, was du zum Spielen wissen musst.",
+  "navBlog": "Blog",
+  "navEditions": "Sprachen",
+  "blogTitle": "Bubble-Shooter-Blog",
+  "blogIntro": "Tipps, Tricks und Notizen zum Spiel.",
+  "readMore": "Weiterlesen",
+  "backToBlog": "Zurück zum Blog",
+  "published": "Veröffentlicht",
+  "noPosts": "Noch keine Beiträge.",
+  "editionsTitle": "Sprache wählen",
+  "editionsIntro": "Das Spiel ist in jeder Sprache gleich. Such dir deine aus."
 };
 export default de;

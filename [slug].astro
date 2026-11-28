@@ -1,0 +1,33 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { type Lang, languages, defaultLang, href } from '../../../lib/i18n';
+import { allPosts } from '../../../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await allPosts();
+  return posts.map((post) => {
+    // which languages have this post
+    const alt: Partial<Record<Lang, string>> = {};
+    for (const p of posts) if (p.slug === post.slug) alt[p.lang] = `blog/${p.slug}`;
+    return {
+      params: { lang: post.lang === defaultLang ? undefined : post.lang, slug: post.slug },
+      props: { post, lang: post.lang, alt },
+    };
+  });
+}
+
+const { post, lang, alt } = Astro.props;
+const t = languages[lang as Lang];
+const { Content } = await render(post);
+const fmt = new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' });
+---
+<BaseLayout lang={lang} title={`${post.data.title} – ${t.name}`} description={post.data.description} page={`blog/${post.slug}`} alt={alt}>
+  <div class="container py-5" style="max-width: 760px">
+    <p><a href={href(lang, 'blog')}>← {t.backToBlog}</a></p>
+    <h1 class="mb-2">{post.data.title}</h1>
+    <p class="text-body-secondary small mb-4">{t.published}: {fmt.format(post.data.date)}</p>
+    <div class="post"><Content /></div>
+    <a class="btn btn-warning btn-lg mt-4" href={href(lang)}>{t.play}</a>
+  </div>
+</BaseLayout>

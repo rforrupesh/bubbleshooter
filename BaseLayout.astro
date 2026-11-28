@@ -5,10 +5,12 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import { type Lang, langs, defaultLang, href, languages } from '../lib/i18n';
 
-interface Props { lang: Lang; title: string; description: string; page?: string }
-const { lang, title, description, page = '' } = Astro.props;
+// alt: page path per language, for pages that do not exist in every language (blog posts)
+interface Props { lang: Lang; title: string; description: string; page?: string; alt?: Partial<Record<Lang, string>> }
+const { lang, title, description, page = '', alt } = Astro.props;
 const t = languages[lang];
-const full = (l: Lang) => new URL(href(l, page), Astro.site).href;
+const pageOf = (l: Lang) => (alt ? alt[l] : page);
+const full = (l: Lang) => new URL(href(l, pageOf(l) ?? ''), Astro.site).href;
 ---
 <!doctype html>
 <html lang={lang} data-bs-theme="dark">
@@ -19,12 +21,12 @@ const full = (l: Lang) => new URL(href(l, page), Astro.site).href;
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`} />
     <link rel="canonical" href={full(lang)} />
-    {langs.map((l) => <link rel="alternate" hreflang={l} href={full(l)} />)}
-    <link rel="alternate" hreflang="x-default" href={full(defaultLang)} />
+    {langs.filter((l) => pageOf(l) !== undefined).map((l) => <link rel="alternate" hreflang={l} href={full(l)} />)}
+    {pageOf(defaultLang) !== undefined && <link rel="alternate" hreflang="x-default" href={full(defaultLang)} />}
   </head>
   <body>
-    <Navbar lang={lang} t={t} page={page} />
+    <Navbar lang={lang} t={t} page={page} alt={alt} />
     <main><slot /></main>
-    <Footer lang={lang} t={t} page={page} />
+    <Footer lang={lang} t={t} page={page} alt={alt} />
   </body>
 </html>
