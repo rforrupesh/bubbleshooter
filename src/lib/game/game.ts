@@ -50,7 +50,7 @@ o.type=w;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTim
 g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(bus);o.start(t);o.stop(t+d)}
 function unlock(){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!ac){ac=new C();const m=ac.createGain(),k=ac.createDynamicsCompressor();m.gain.value=volume*2.5;m.connect(k).connect(ac.destination);bus=m;mg=ac.createGain();mg.connect(bus);musicUpdate()}if(ac.state==='suspended')ac.resume();if(MUSIC)musicUpdate()}
 // Power bubble: every STEP points (and on board clear) the next shot is a big power bubble: bomb, color blast or row blast
-let punch=0,pcx=0,pcy=0,dt=1,slowUntil=0,hitUntil=0; // dt: effect speed (1 = normal, <1 = slow motion after a bomb)
+let lastT=0,fs=1,acc=0,punch=0,pcx=0,pcy=0,dt=1,slowUntil=0,hitUntil=0; // dt: effect speed (1 = normal, <1 = slow motion after a bomb)
 const BOMBR=D*3.1,STEP=1200,POWERS=['bomb','color','row'];let curPower=null,powerAt=STEP;
 const MSG=tr.msg;let miss=0,grace=2,streak=0,shown=0,grid,shift,ball,cur,next,shots,score,over,won,angle=-Math.PI/2,best=0;
 try{best=+localStorage.getItem('rekord')||0}catch(e){}
@@ -235,7 +235,7 @@ x.lineWidth=5*(1-k)+.5;for(let i=0;i<6;i++){const g=i*Math.PI/3+f.x;x.beginPath(
 for(let i=0;i<10;i++){const g=i*Math.PI/5+f.y,d=R*.5+e*(i%2?42:28),u=px+Math.cos(g)*d,v=py+Math.sin(g)*d+k*k*22;
 x.fillStyle=i%3?c:'#fff';x.beginPath();x.arc(u,v,(i%2?4:2.5)*(1-k)+.5,0,7);x.fill()}
 x.restore();return f.t<31})}
-function step(){if(!ball)return;for(let i=0;i<SHOT_STEPS&&ball;i++){const dx=ball.dx;move(ball);if(dx!==ball.dx)play('bounce');if(hit(ball.x,ball.y))land()}
+function step(){if(!ball)return;acc+=SHOT_STEPS*fs;const n=Math.floor(acc);acc-=n;for(let i=0;i<n&&ball;i++){const dx=ball.dx;move(ball);if(dx!==ball.dx)play('bounce');if(hit(ball.x,ball.y))land()}
 if(ball){trail.push([ball.x,ball.y]);if(trail.length>8)trail.shift()}else trail=[]}
 const SHADE=['#b81f35','#0f64c4','#1f9e3d','#c98a00','#7b2cbf','#c85f00'];
 function dot(a,b,col,s=R-1){if(s<=0)return;const g=x.createRadialGradient(a-s*.25,b-s*.3,0,a,b,s);
@@ -261,11 +261,11 @@ function bump(r,c){const [px,py]=pos(r,c);grid.forEach((l,a)=>l.forEach((v,d)=>{
 if(dist>0&&dist<D*2.2){const k=7*(1-dist/(D*2.2));bumps[a+','+d]={x:(u-px)/dist*k,y:(w-py)/dist*k,t:0}}}))}
 function offset(r,c){const m=bumps[r+','+c];if(!m)return[0,0];const k=Math.sin(Math.PI*m.t/14);return[m.x*k,m.y*k]}
 function draw(){
-if(paused){x.fillStyle='#10182b';x.fillRect(0,0,W,HEIGHT);x.fillStyle='#fff';x.textAlign='center';x.font='bold 32px system-ui';x.fillText(tr.paused,MID,HEIGHT/2);requestAnimationFrame(draw);return}
-{const now=performance.now(),rem=slowUntil-now;dt=now<hitUntil?.03:rem<=0?1:rem>400?.3:.3+.7*(1-rem/400)}
+if(paused){lastT=0;x.fillStyle='#10182b';x.fillRect(0,0,W,HEIGHT);x.fillStyle='#fff';x.textAlign='center';x.font='bold 32px system-ui';x.fillText(tr.paused,MID,HEIGHT/2);requestAnimationFrame(draw);return}
+{const now=performance.now(),rem=slowUntil-now;dt=now<hitUntil?.03:rem<=0?1:rem>400?.3:.3+.7*(1-rem/400);fs=lastT?Math.min(3,Math.max(.25,(now-lastT)/16.667)):1;lastT=now;dt*=fs}
 step();x.clearRect(0,0,W,HEIGHT);
-for(const k in bumps)if(++bumps[k].t>=14)delete bumps[k];
-slide*=.85;shake*=.88;recoil*=.85;punch*=.94**dt;load=Math.min(1,load+.08);
+for(const k in bumps)if((bumps[k].t+=fs)>=14)delete bumps[k];
+slide*=.85**fs;shake*=.88**fs;recoil*=.85**fs;punch*=.94**dt;load=Math.min(1,load+.08*fs);
 x.save();x.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
 if(punch>.01){const sc=1+punch*.07;x.translate(pcx,pcy);x.scale(sc,sc);x.translate(-pcx,-pcy)}
 grid.forEach((l,r)=>l.forEach((v,c)=>{if(v==null)return;const [a,b]=pos(r,c),[u,w]=offset(r,c);const q=snap&&snap.r==r&&snap.c==c?snap:null;dot(a+u+(q?q.x:0),b+w-slide+(q?q.y:0),v)}));
