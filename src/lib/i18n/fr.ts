@@ -81,7 +81,7 @@ const fr: Strings = {
   "takeTime": "Prenez votre temps",
   "powerReady": "Bulle Power !",
   "powerHint": "Une grosse bulle Power est chargée. Tirez !",
-  "powerNames": ["BOMBE !", "COULEUR !", "ÉCLAIR !"],
+  "powerNames": ["BOMBE !", "FEU !", "FUSÉE !"],
   "patternNames": ["Cœur", "Losange", "Carré", "Étoile", "Cube 3D"],
   "paused": "Pause",
   "next": "Suivante",

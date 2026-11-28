@@ -81,7 +81,7 @@ const en = {
   "takeTime": "Take your time",
   "powerReady": "Power bubble!",
   "powerHint": "A big power bubble is loaded. Shoot it!",
-  "powerNames": ["BOMB!", "COLOR BLAST!", "LIGHTNING!"],
+  "powerNames": ["BOMB!", "FIRE!", "ROCKET!"],
   "patternNames": ["Heart", "Diamond", "Square", "Star", "3D Cube"],
   "paused": "Paused",
   "next": "Next",

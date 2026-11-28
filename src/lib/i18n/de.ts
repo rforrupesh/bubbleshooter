@@ -81,7 +81,7 @@ const de: Strings = {
   "takeTime": "Nimm dir Zeit",
   "powerReady": "Power-Blase!",
   "powerHint": "Eine große Power-Blase ist geladen. Schieß sie ab!",
-  "powerNames": ["BOMBE!", "FARBBLITZ!", "BLITZ!"],
+  "powerNames": ["BOMBE!", "FEUER!", "RAKETE!"],
   "patternNames": ["Herz", "Raute", "Quadrat", "Stern", "3D-Würfel"],
   "paused": "Pausiert",
   "next": "Nächste",
