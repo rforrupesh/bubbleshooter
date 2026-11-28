@@ -27,8 +27,8 @@
 .bubble-game .right{display:flex;gap:10px}
 .bubble-game #share{background:linear-gradient(#ffe680,#ffbe0b);color:#2a1c00;box-shadow:0 4px 0 #a87400}
 .bubble-game #open{background:linear-gradient(#52ecff,#149cd8);color:#04202e;box-shadow:0 4px 0 #0a5f86}
-.bubble-game #shade{position:fixed;inset:0;background:#0009;z-index:3}
-.bubble-game #sheet{position:fixed;z-index:4;right:max(8px,env(safe-area-inset-right));bottom:calc(max(8px,env(safe-area-inset-bottom)) + 70px);width:min(330px,calc(100vw - 16px));max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px);overflow:auto;padding:14px;border-radius:22px;background:#112347;border:1px solid #ffffff30;box-shadow:0 18px 50px #000c;text-align:left;animation:up .18s ease-out}
+.bubble-game #shade{position:absolute;inset:0;background:#0009;z-index:3}
+.bubble-game #sheet{position:absolute;z-index:4;right:max(8px,env(safe-area-inset-right));bottom:calc(max(8px,env(safe-area-inset-bottom)) + 70px);width:min(330px,calc(100% - 16px));max-height:calc(100% - 90px);overflow:auto;padding:14px;border-radius:22px;background:#112347;border:1px solid #ffffff30;box-shadow:0 18px 50px #000c;text-align:left;animation:up .18s ease-out}
 @keyframes up{from{opacity:0;transform:translateY(16px)}}
 .bubble-game #sheet h2{margin:0 0 6px;font-size:1.15rem}
 .bubble-game .g-row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid #ffffff17}
@@ -82,7 +82,7 @@
 .bubble-game #sheet{bottom:88px}
 }
 .bubble-game:fullscreen{height:100%;--nav-h:0px}
-.bubble-game #sheet{max-height:calc(100vh - var(--nav-h) - 86px);max-height:calc(100dvh - var(--nav-h) - 86px)}
+.bubble-game #sheet{max-height:calc(100% - 86px)}
 .bubble-game #party{z-index:30}.bubble-game #toast{z-index:25}
 @media (orientation:landscape){.bubble-game #toast{top:calc(var(--nav-h) + 10px)}}
 .bubble-game h1,.bubble-game h2{line-height:1.2}

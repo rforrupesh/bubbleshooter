@@ -342,7 +342,7 @@ $('menunew').onclick=e=>{const b=e.currentTarget;if(running()&&armed!==b){armed=
 sel.onchange=()=>{if(running()){armed=restartBtn;restartBtn.textContent=tr.tapRestart}else{restart();wasPaused=false}};
 // menu button bottom right: opens and closes
 function showSheet(v){if(v===!sheet.hidden)return;
-if(v){wasPaused=paused;setPause(true);labels()}
+if(v){wasPaused=paused;setPause(true);labels();$('game').scrollIntoView({block:'nearest'})}
 sheet.hidden=shade.hidden=!v;openBtn.innerHTML=v?ICON.x:ICON.menu;openBtn.setAttribute('aria-expanded',v);openBtn.setAttribute('aria-label',v?tr.closeMenu:tr.menu);
 if(!v){disarm();if(!wasPaused)setPause(false)}}
 openBtn.onclick=()=>{unlock();showSheet(sheet.hidden)};shade.onclick=()=>showSheet(false);

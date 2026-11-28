@@ -1,9 +1,9 @@
 # Project memory
-Last update: 2026-11-28 (zip 27)
+Last update: 2026-11-28 (zip 28)
 
 ## Owner
 - Talks in Hinglish, short requests, often with typos. Uses PC, phone and tablet matter.
-- Zip file names: `blasenspass (N).zip`, N goes up by 1 with each new zip (current: 27)
+- Zip file names: `blasenspass (N).zip`, N goes up by 1 with each new zip (current: 28)
 - Plan: micro niche "Bubble Shooter" web game; English first, then other languages on other domains/folders; beginner to advanced.
 - Free, no login, no download, hosted on GitHub Pages. Will supply own custom sounds later.
 
@@ -34,6 +34,7 @@ Last update: 2026-11-28 (zip 27)
 
 - Zip 18: owner does not want people to see it is Astro or read the game code. `astro.config.mjs`: assets folder is `/static/` (not `/_astro/`), all file names are neutral hashes (no "astro" anywhere in `dist`), and the small integration `protectGame` obfuscates the game script after build (found by its storage key `spielstand`; bootstrap chunk is left alone) with `javascript-obfuscator` (devDependency, light settings so the game stays fast). Tested in headless Chrome: game loads and shoots, no console errors. If the storage key in `game.ts` is ever renamed, update the check in `protectGame`. Not 100% hiding: browser JS can never be fully secret, and source in a public GitHub repo is readable.
 
+- Zip 28: menu bug fix. `#sheet` and `#shade` were `position:fixed` (to the screen) while the buttons sit at the bottom of the game, so when the page was scrolled the sheet overlapped the buttons. Now both are `position:absolute` inside `.bubble-game` (max-height in %), and `showSheet()` scrolls the game into view. Tested PC, PC scrolled, phone, tablet.
 - Zip 27: round swap button removed on phone too (no `#swap` any more). Swap = tap the Next bubble on the board (bottom left of canvas) or S key.
 - Zip 26: yellow Share button next to the blue menu button (bottom right, PC and phone; wrapper `.right` in `Game.astro`). Uses native share sheet (`navigator.share`, text has score); fallback copies link + toast. Texts `share`, `shareText`, `linkCopied` in EN/DE/FR. Tested PC + phone screenshots, no errors.
 - Zip 25: PC swap: round swap button hidden when `BIG` (S key still works); the Next bubble on the board is the swap button (pointer cursor + white ring + small swap icon on hover, `inSwap()`, `swapHot`). Swap animation: bubbles jump past each other (`swp`). Menu button uses margin-left:auto so it stays right. Phone keeps the round button.
