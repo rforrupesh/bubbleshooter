@@ -38,6 +38,7 @@ const en = {
   "counting": "Counting score…",
   "newRecord": "New record!",
   "toBeat": "{n} to beat",
+  "jackpot": "JACKPOT!",
   "hookRecord": "So close! Only {n} points to your record.",
   "hookGoal": "Next goal {g}: {n} to go",
   "hookLeft": "Only {n} bubbles left to clear the board!",

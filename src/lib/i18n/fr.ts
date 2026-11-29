@@ -38,6 +38,7 @@ const fr: Strings = {
   "counting": "Calcul du score…",
   "newRecord": "Nouveau record !",
   "toBeat": "Encore {n}",
+  "jackpot": "JACKPOT !",
   "hookRecord": "Si près ! Encore {n} points pour battre votre record.",
   "hookGoal": "Prochain objectif {g} : encore {n}",
   "hookLeft": "Plus que {n} bulles pour vider le plateau !",

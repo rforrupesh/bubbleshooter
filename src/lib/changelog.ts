@@ -4,6 +4,10 @@ export type ChangeType = 'new' | 'improved' | 'fixed';
 export interface Change { date: string; type: ChangeType; en: string; de: string; fr: string }
 export const changes: Change[] = [
   { date: "2026-11-29", type: "new",
+    en: "Golden bubble: now and then one bubble on the board turns golden. Pop it for a surprise: bonus points, a free power or a rare jackpot.",
+    de: "Goldene Blase: Ab und zu wird eine Blase auf dem Brett golden. Lass sie platzen für eine Überraschung: Bonuspunkte, eine Gratis-Power oder ein seltener Jackpot.",
+    fr: "Bulle dorée : de temps en temps, une bulle du plateau devient dorée. Éclatez-la pour une surprise : points bonus, un Power gratuit ou un jackpot rare." },
+  { date: "2026-11-29", type: "new",
     en: "Almost there hints: how close you are to your record or the next goal on the pause menu and game over screen, and a message when only a few bubbles are left to clear the board.",
     de: "Fast-geschafft-Hinweise: Im Pausenmenü und bei Game Over siehst du, wie nah du an deinem Rekord oder dem nächsten Ziel bist, plus ein Hinweis, wenn nur noch wenige Blasen bis zum leeren Brett fehlen.",
     fr: "Indices « presque » : dans le menu pause et à la fin de partie, voyez à quel point vous êtes proche de votre record ou du prochain objectif, plus un message quand il ne reste que quelques bulles à éliminer." },
