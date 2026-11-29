@@ -109,3 +109,5 @@ Last update: 2026-11-28 (zip 33)
 - Customize tab names renamed to simple user-need names (en: Looks / Effects / Aim & Controls / Sound & Level / Display; de, fr same idea) in `cz.secs`.
 
 - Customize tabs split like pickerwheel (specific names): Sound / Difficulty / Bubbles / Background / Effects / Aim Guide / Controls / Display (+ Actions = footer buttons). Names in `cz.secs` (9 entries incl. Actions); rows grouped in `Game.astro` (`bubbles, bgs, fx, aimT, ctrlT`). Reduced Motion now sits in Effects; Dark mode, fullscreen, UI scale in Display.
+
+- Vibration setting is shown only on real mobile/touch devices (`CAN_VIB`: navigator.vibrate + touch points + mobile UA). Desktop Chrome has vibrate() but no motor, so it is hidden there.

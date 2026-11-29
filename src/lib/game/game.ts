@@ -33,7 +33,8 @@ let volume=1,vib=true;
 try{volume=localStorage.getItem('laut')===null?1:+localStorage.getItem('laut');vib=localStorage.getItem('vibra')!=='0'}catch(e){}
 // Vibration patterns in ms (Android; iOS Safari has no vibration API)
 const BUZZ={shoot:12,bounce:8,pop:18,drop:35,over:[90,60,180],win:[60,40,60,40,160],boom:[60,30,120,30,220]};
-function buzz(n,wait){const p=BUZZ[n];if(!vib||!p||!navigator.vibrate)return;setTimeout(()=>{try{navigator.vibrate(p)}catch(e){}},wait*1000)}
+const CAN_VIB=!!navigator.vibrate&&navigator.maxTouchPoints>0&&(navigator.userAgentData?navigator.userAgentData.mobile:/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent));
+function buzz(n,wait){const p=BUZZ[n];if(!vib||!p||!CAN_VIB)return;setTimeout(()=>{try{navigator.vibrate(p)}catch(e){}},wait*1000)}
 // Background music: own generated loop. Custom file: set MUSIC, e.g. 'sounds/music.mp3'
 const MUSIC='';
 const TUNE=[523,0,659,784,0,659,587,0,440,0,523,659,0,587,523,0],BASS=[131,110,87,98];
@@ -379,13 +380,14 @@ function labels(){sw('snd',!mute);sw('mus',music);sw('vib',vib);
 if(enter)sw('full',isFull());else{$('full').disabled=true;$('full').textContent=tr.na}}
 $('snd').onclick=()=>{mute=!mute;store('stumm',mute?'1':'0');unlock();labels();play('pop')};
 $('mus').onclick=()=>{music=!music;store('musik',music?'1':'0');unlock();musicUpdate();labels()};
-$('vib').onclick=()=>{vib=!vib;store('vibra',vib?'1':'0');labels();if(vib&&navigator.vibrate)navigator.vibrate(40)};
+$('vib').onclick=()=>{vib=!vib;store('vibra',vib?'1':'0');labels();if(vib&&CAN_VIB)navigator.vibrate(40)};
 $('full').onclick=()=>{const p=isFull()?(document.exitFullscreen||document.webkitExitFullscreen).call(document):enter.call(root);if(p&&p.catch)p.catch(()=>{})};
 for(const ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,()=>{labels();fit()});
 const vs=$('vol');vs.value=Math.round(volume*100);
 vs.oninput=()=>{volume=vs.value/100;if(bus)bus.gain.value=volume*2.5;store('laut',volume);musicUpdate()};
 vs.onchange=()=>{unlock();play('pop')};
-if(!navigator.vibrate)$('vibrow').hidden=true;
+// Desktop Chrome has navigator.vibrate but cannot vibrate: show the setting only on real touch phones/tablets
+if(!CAN_VIB){$('vibrow').hidden=true;$('vibrow').style.display='none'}
 // Customize panel
 const SELK=['theme','colors','bg','cannon','size','glow','pop','particles','shake','speed','mode','ui'],TOGK=['aim','nextv','traj','left','cb','reduce'];
 function applyCfg(){applyPalette();cv.style.background=(cfg.mode===1?BGL:BGS)[cfg.bg];
