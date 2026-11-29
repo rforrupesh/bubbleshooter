@@ -4,6 +4,10 @@ export type ChangeType = 'new' | 'improved' | 'fixed';
 export interface Change { date: string; type: ChangeType; en: string; de: string; fr: string }
 export const changes: Change[] = [
   { date: "2026-11-29", type: "new",
+    en: "Almost there hints: how close you are to your record or the next goal on the pause menu and game over screen, and a message when only a few bubbles are left to clear the board.",
+    de: "Fast-geschafft-Hinweise: Im Pausenmenü und bei Game Over siehst du, wie nah du an deinem Rekord oder dem nächsten Ziel bist, plus ein Hinweis, wenn nur noch wenige Blasen bis zum leeren Brett fehlen.",
+    fr: "Indices « presque » : dans le menu pause et à la fin de partie, voyez à quel point vous êtes proche de votre record ou du prochain objectif, plus un message quand il ne reste que quelques bulles à éliminer." },
+  { date: "2026-11-29", type: "new",
     en: "New signature sound: every pop is a soft musical bloop, and combos climb a scale like a xylophone. New start jingle, win and game over motifs.",
     de: "Neuer Signature-Sound: Jedes Platzen ist ein weicher musikalischer Ton, Kombos steigen wie bei einem Xylophon die Tonleiter hinauf. Neue Start-, Sieg- und Game-Over-Melodien.",
     fr: "Nouveau son signature : chaque éclatement est une note douce, et les combos montent la gamme comme un xylophone. Nouveaux jingles de départ, de victoire et de fin de partie." },

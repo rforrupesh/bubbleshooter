@@ -1,5 +1,5 @@
 # Project memory
-Last update: 2026-11-29 (zip 42)
+Last update: 2026-11-29 (zip 43)
 
 ## Owner
 - Talks in Hinglish, short requests, often with typos. Uses PC, phone and tablet matter.
@@ -34,6 +34,7 @@ Last update: 2026-11-29 (zip 42)
 
 - Zip 18: owner does not want people to see it is Astro or read the game code. `astro.config.mjs`: assets folder is `/static/` (not `/_astro/`), all file names are neutral hashes (no "astro" anywhere in `dist`), and the small integration `protectGame` obfuscates the game script after build (found by its storage key `spielstand`; bootstrap chunk is left alone) with `javascript-obfuscator` (devDependency, light settings so the game stays fast). Tested in headless Chrome: game loads and shoots, no console errors. If the storage key in `game.ts` is ever renamed, update the check in `protectGame`. Not 100% hiding: browser JS can never be fully secret, and source in a public GitHub repo is readable.
 
+- Zip 43: Zeigarnik "unfinished" hints in `game.ts`: `hook()` (near record if within max(250, 20% of record), else next milestone, daily = next star) shown in the pause menu (replaces tagline while a game is running) and at game over (yellow first line of `summary()`); `nearClear()` shows "Only N bubbles left" once when <=8 bubbles remain.
 - Zip 42: Signature sound in `game.ts` (`SIG`, `bell`, `PENTA`): pop = pitched bloop on pentatonic scale (same notes as music), chains/combos climb the scale (`play('pop',wait,k)`), motifs for `win`, `over` and `logo` (start jingle, only on first Play). Custom files in `SOUNDS` still override. Owner can hear a demo: signature-sound-demo.wav.
 - Zip 41: Navbar order Play, Customize, Daily, Blog, About + "More" dropdown (How to Play, Updates, Feedback, FAQ); Bootstrap dropdown JS. New pages /faq/ and /feedback/ (+de, fr). FAQ text now lives in `src/lib/faq.ts` (home wrappers import it, edit only there). Feedback form opens mailto to `CONTACT_EMAIL` in `site.ts`; while empty the page shows "coming soon". Owner must fill CONTACT_EMAIL.
 - Zip 40: Daily psychology: 3 stars (1000/2500/5000, shown under score as "X more for ⭐"), free power gift of the day (`giftIdx`, ready at start), streak-loss message, next streak goal, countdown to new board in modal.

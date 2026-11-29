@@ -132,7 +132,13 @@ el.hidden=true;void el.offsetWidth;el.querySelector('b').textContent=t[0];el.que
 toastTimer=setTimeout(nextToast,2200)}
 function clearToasts(){clearTimeout(toastTimer);toastTimer=0;toasts=[];document.getElementById('toast').hidden=true}
 // game over summary drawn on the board
+// UNFINISHED BUSINESS (Zeigarnik effect): always show the player what is almost done: a near record, the next star/milestone, a nearly cleared board.
+function hook(){if(daily&&starsOf(score)<3)return tr.daily.toStar.replace('{n}',STARS[starsOf(score)]-score).replace('{s}',starTxt(starsOf(score)+1));
+const nm=nextMile(passed(score));if(!beaten&&record>score&&record-score<=Math.max(250,record*.2))return tr.hookRecord.replace('{n}',record-score+1);return tr.hookGoal.replace('{g}',nm).replace('{n}',nm-score)}
+let leftShown=false;
+function nearClear(){const left=grid.reduce((n,r)=>n+r.filter(v=>v!=null).length,0);if(left>8){leftShown=false;return}if(left>0&&!leftShown){leftShown=true;pops.push({x:MID,y:HEIGHT-330,s:tr.hookLeft.replace('{n}',left),size:22,t:0})}}
 function summary(){x.fillStyle=INK();x.font='16px system-ui';let y=425;const line=v=>{x.fillText(v,MID,y);y+=24};
+if(score>0){x.fillStyle='#ffd23f';line(hook());x.fillStyle=INK()}
 if(beaten)line(tr.overRecord+(score-record));line(tr.bestCombo+Math.min(5,maxStreak)+'   ·   '+tr.biggestDrop+maxDrop);
 if(badges.length){line(tr.badgesLabel);x.fillStyle='#7dffb4';line(badges.map(k=>BADGES[k][0]).join(' · '))}}
 function hideParty(){partyPending=false;clearTimeout(partyTimer);cancelAnimationFrame(partyFrame);const p=document.getElementById('party');p.hidden=true;p.querySelectorAll('.bit').forEach(e=>e.remove())}
@@ -187,7 +193,7 @@ if(score>start0){const n=score-start0;pops.push({x:Math.max(50,Math.min(W-50,at[
 if(n>=60){shake=Math.min(14,n/10);pops.push({x:MID,y:HEIGHT-230,s:n>=120?tr.fantastic:tr.great,size:34,t:0})}}
 if(streak>1)pops.push({x:MID,y:HEIGHT-290,s:MSG[Math.min(streak-2,4)]+(streak>2?' x'+Math.min(streak,5):''),size:30,t:0});
 turnEnd()}
-function turnEnd(){trim();
+function turnEnd(){trim();nearClear();
 if(!grid.length){award('clear');score+=500;cd[POWERS[rnd()*3|0]]=0;shots=0;const pk=newBoard(true);slide=H*grid.length;bumps={};play('win');pops.push({x:MID,y:HEIGHT-270,s:tr.boardCleared,size:32,t:0},{x:MID,y:HEIGHT-232,s:tr.patternNames[pk],size:28,t:0})}
 else{while(grid.length<3){shift^=1;grid.unshift(row(0));slide=H;bumps={};snap=null}
 if(grid.length<LIMIT-4)grace=2;if(++shots%L().every==0){if(grid.length>=LIMIT-2&&grace>0){grace--;shots--;pops.push({x:MID,y:HEIGHT-330,s:tr.takeTime,size:24,t:0})}else{const g=grid[0],calm=grid.length>=LIMIT-3;shift^=1;grid.unshift(calm?Array.from({length:width(0)},(_,i)=>g[Math.min(i,g.length-1)]??(rnd()*L().colors|0)):row(0));slide=H;bumps={};snap=null}}
@@ -434,7 +440,7 @@ const SWAPICON=new Path2D('M4 8h13M14 4l4 4-4 4M20 16H7M10 12l-4 4 4 4');
 function pwHit(e){const q=cv.getBoundingClientRect(),mx=(e.clientX-q.left)*W/q.width,my=(e.clientY-q.top)*HEIGHT/q.height,bx=cfg.left?100:W-100,i=Math.round((mx-bx)/PSP)+1;return my>HEIGHT-72&&i>=0&&i<3&&Math.abs(mx-(bx+(i-1)*PSP))<PSP/2?i:-1}
 function pickPower(i){const p=POWERS[i];if(ball||over||paused)return;if(curPower===p)curPower=null;else if(cd[p]<=0){curPower=p;load=0;clearToasts()}else return;play('stick');save()}
 function inSwap(e){if(!cfg.nextv)return false;const q=cv.getBoundingClientRect(),mx=(e.clientX-q.left)*W/q.width;return (mx<100||mx>W-100)&&(e.clientY-q.top)*HEIGHT/q.height>HEIGHT-70}
-function pauseLabel(){menu.hidden=!paused;go.innerHTML=ICON.play+(started?tr.resume:score>0?tr.cont:tr.play)}
+function pauseLabel(){menu.hidden=!paused;menu.querySelector('p').textContent=score>0&&!over?hook():tr.tagline;go.innerHTML=ICON.play+(started?tr.resume:score>0?tr.cont:tr.play)}
 function setPause(v){paused=v&&!over;pauseLabel()}
 var saveT=0;function save(){clearTimeout(saveT);saveT=setTimeout(saveNow,250)}
 function saveNow(){clearTimeout(saveT);if(daily)return;try{localStorage.setItem(SAVEKEY,JSON.stringify({grid,shift,cur,next,shots,score,level,over,record,beaten,mile,badges,maxStreak,maxDrop,curPower,cd}))}catch(e){}}
