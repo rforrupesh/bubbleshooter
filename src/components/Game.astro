@@ -68,6 +68,8 @@ const ctrlT: [string, string][] = [['left', c.left], ['cb', c.cb]];
 </details>
 <details class="sec"><summary><span class="sl"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS['bg']} />{c.secs[3]}</span></summary>
 {bgs.map(([k,l,o])=><div class="g-row"><label for={'z-'+k}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[k]} />{l}</label><select id={'z-'+k}>{o.map((n,i)=><option value={i}>{n}</option>)}</select></div>)}
+<div class="g-row" id="bgimgrow" style="display:none"><button type="button" class="bgbtn" id="bgpick">{c.bgPick}</button><button type="button" class="bgbtn" id="bgclear">{c.bgClear}</button><input type="file" id="bgfile" accept="image/*" hidden></div>
+<p class="bgnote">{c.bgNote}</p>
 </details>
 <details class="sec"><summary><span class="sl"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS['secFx']} />{c.secs[4]}</span></summary>
 {fx.map(([k,l,o])=><div class="g-row"><label for={'z-'+k}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[k]} />{l}</label><select id={'z-'+k}>{o.map((n,i)=><option value={i}>{n}</option>)}</select></div>)}

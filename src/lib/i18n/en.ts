@@ -140,7 +140,14 @@ const en = {
         "Forest",
         "Sunset",
         "Black",
-        "Purple"
+        "Purple",
+        "Aurora",
+        "Galaxy",
+        "Twilight",
+        "Sunrise",
+        "Mint Waves",
+        "Deep Space",
+        "My Image"
       ],
       "cannon": [
         "Classic",
@@ -205,6 +212,9 @@ const en = {
     "reduce": "Reduced Motion",
     "mode": "Dark Mode",
     "ui": "UI Scale",
+    "bgPick": "Choose image",
+    "bgClear": "Remove image",
+    "bgNote": "Your image stays on your device only. Dark pictures look best.",
     "reset": "Reset to Default",
     "cancel": "Cancel",
     "ok": "OK"

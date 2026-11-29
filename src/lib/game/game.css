@@ -190,3 +190,8 @@
 .bubble-game .modal-footer .g-act button{flex:1;padding:10px 8px}
 .bubble-game #czCancel,.bubble-game #czOk{flex:1;padding:10px;justify-content:center}
 }
+
+.bubble-game .bgbtn{flex:1;padding:10px 12px;border-radius:10px;border:1px solid #ffffff33;background:#ffffff14;color:inherit;font-size:.9rem}
+.bubble-game .bgbtn:hover{background:#ffffff24}
+.bubble-game .bgnote{opacity:.65;font-size:.82rem;margin:8px 0 0}
+[data-bs-theme=light] .bubble-game .bgbtn{border-color:#10223f33;background:#10223f0d}

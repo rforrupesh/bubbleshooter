@@ -140,7 +140,14 @@ const fr: Strings = {
         "Forêt",
         "Coucher de soleil",
         "Noir",
-        "Violet"
+        "Violet",
+        "Aurore",
+        "Galaxie",
+        "Crépuscule",
+        "Lever de soleil",
+        "Vagues menthe",
+        "Espace profond",
+        "Mon image"
       ],
       "cannon": [
         "Classique",
@@ -205,6 +212,9 @@ const fr: Strings = {
     "reduce": "Mouvement réduit",
     "mode": "Mode sombre",
     "ui": "Taille de l'interface",
+    "bgPick": "Choisir une image",
+    "bgClear": "Supprimer l'image",
+    "bgNote": "Ton image reste uniquement sur ton appareil. Les images sombres rendent mieux.",
     "reset": "Réinitialiser",
     "cancel": "Annuler",
     "ok": "OK"

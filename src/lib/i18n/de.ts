@@ -140,7 +140,14 @@ const de: Strings = {
         "Wald",
         "Sonnenuntergang",
         "Schwarz",
-        "Lila"
+        "Lila",
+        "Aurora",
+        "Galaxie",
+        "Dämmerung",
+        "Sonnenaufgang",
+        "Minzwellen",
+        "Weltraum",
+        "Mein Bild"
       ],
       "cannon": [
         "Klassisch",
@@ -205,6 +212,9 @@ const de: Strings = {
     "reduce": "Weniger Bewegung",
     "mode": "Dunkelmodus",
     "ui": "Oberflächengröße",
+    "bgPick": "Bild wählen",
+    "bgClear": "Bild entfernen",
+    "bgNote": "Dein Bild bleibt nur auf deinem Gerät. Dunkle Bilder wirken am besten.",
     "reset": "Auf Standard zurücksetzen",
     "cancel": "Abbrechen",
     "ok": "OK"

@@ -112,3 +112,5 @@ Last update: 2026-11-28 (zip 33)
 
 - Vibration setting is shown only on real mobile/touch devices (`CAN_VIB`: navigator.vibrate + touch points + mobile UA). Desktop Chrome has vibrate() but no motor, so it is hidden there.
 - Left-Handed Mode row is hidden on mouse-only devices (no touch / no coarse pointer), same idea as vibration.
+
+- Background tab: 6 own wallpapers (CSS gradients `WALL`, bg index 6-11) + "My Image" (index 12): file picked, shrunk to 1000 px JPEG, stored in localStorage `bgimg` (this device only), shown with a light dark overlay (`bgCss()`). Row `#bgimgrow` (Choose / Remove) only visible when My Image is selected. Wallpapers/own image use dark canvas ink even in Light mode (`LC()`).
