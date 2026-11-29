@@ -3,6 +3,10 @@
 export type ChangeType = 'new' | 'improved' | 'fixed';
 export interface Change { date: string; type: ChangeType; en: string; de: string; fr: string }
 export const changes: Change[] = [
+  { date: "2026-11-29", type: "improved",
+    en: "The Customize tab in the menu now shows only on the game page.",
+    de: "Der Tab Anpassen im Menü erscheint jetzt nur auf der Spielseite.",
+    fr: "L'onglet Personnaliser du menu n'apparaît plus que sur la page du jeu." },
   { date: "2026-11-29", type: "fixed",
     en: "Score and high score on the top bar now always update on phones, even if the browser cannot play the little bounce animation.",
     de: "Punkte und Rekord in der oberen Leiste werden auf Handys jetzt immer aktualisiert, auch wenn der Browser die kleine Hüpf-Animation nicht abspielen kann.",

@@ -1,9 +1,9 @@
 # Project memory
-Last update: 2026-11-29 (zip 34)
+Last update: 2026-11-29 (zip 35)
 
 ## Owner
 - Talks in Hinglish, short requests, often with typos. Uses PC, phone and tablet matter.
-- Zip file names: `blasenspass (N).zip`, N goes up by 1 with each new zip (current: 34)
+- Zip file names: `blasenspass (N).zip`, N goes up by 1 with each new zip (current: 35)
 - Plan: micro niche "Bubble Shooter" web game; English first, then other languages on other domains/folders; beginner to advanced.
 - Free, no login, no download, hosted on GitHub Pages. Will supply own custom sounds later.
 
@@ -34,6 +34,7 @@ Last update: 2026-11-29 (zip 34)
 
 - Zip 18: owner does not want people to see it is Astro or read the game code. `astro.config.mjs`: assets folder is `/static/` (not `/_astro/`), all file names are neutral hashes (no "astro" anywhere in `dist`), and the small integration `protectGame` obfuscates the game script after build (found by its storage key `spielstand`; bootstrap chunk is left alone) with `javascript-obfuscator` (devDependency, light settings so the game stays fast). Tested in headless Chrome: game loads and shoots, no console errors. If the storage key in `game.ts` is ever renamed, update the check in `protectGame`. Not 100% hiding: browser JS can never be fully secret, and source in a public GitHub repo is readable.
 
+- Zip 35: navbar "Customize" tab is rendered only on the game/home page (`page === ''` in `Navbar.astro`); other pages no longer show it.
 - Zip 34: score bug on phone. Could not reproduce in Chromium phone/landscape sizes (EN/DE/FR, light/dark, big scores: HUD `#p`/`#r` fine). Hardened `hud()`: `Element.animate` in try/catch (it threw on some browsers and left score at 0), high score written before the animation, rAF falls back to setTimeout. Removed duplicate `#vibrow` row in `Game.astro`. Still need owner phone model/browser + screenshot if it keeps happening.
 - Zip 33: inline SVG icons (stroke style, 24x24) on every Customize row, section/tab, title, Preview/Reset/OK buttons and the navbar tab; emoji removed from `cz.title`. Icon paths in the `ICONS` map in `Game.astro` (used with `set:html`).
 - Zip 32: PC Customize modal is wide (1000px max) like a settings dialog: sections became tabs (Appearance, Effects, Gameplay, Game Settings, Screen; built in `initGame` from the sheet's `details.sec`), two columns per tab, footer = Preview / Reset on the left, Cancel (restores settings from when it was opened, `snap0`) and OK on the right. Phone/tablet sheet unchanged.
