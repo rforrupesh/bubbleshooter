@@ -9,7 +9,7 @@ Last update: 2026-11-28 (zip 33)
 
 ## Likes
 - HD, crisp bubbles; rich animation (pop, falling, aim path, trail, combo glow lines)
-- Sound on actions incl. aiming tick; music
+- Sound on actions (NO aiming tick, removed by owner); music
 - Big board with room above the red line; focus on the game
 - Clear score and record, celebration on new record
 - Three-line menu bottom right; SVG icons
@@ -100,3 +100,5 @@ Last update: 2026-11-28 (zip 33)
 - Deploy on GitHub Pages
 - Later: level map with stars, color-blind mode, themes, daily challenge, share, PWA
 - Custom sounds in `sounds/` (under `public/sounds/`, path must include the base path on project sites)
+
+- Aiming tick sound removed: `aimSound()` now only aims/clears toasts. `play('aim')` is still used for the score count-up tick in `celebrate()`.

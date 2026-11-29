@@ -338,10 +338,8 @@ cv.width=Math.round(W*k);cv.height=Math.round(HEIGHT*k);x.setTransform(cv.width/
 sharp();
 function aim(e){const b=cv.getBoundingClientRect(),mx=(e.clientX-b.left)*W/b.width,my=(e.clientY-b.top)*HEIGHT/b.height;
 angle=Math.atan2(Math.min(my-SY,-1),mx-SX);angle=Math.max(-Math.PI+.15,Math.min(-.15,angle))}
-// Tick sound while aiming: every 0.06 rad, at most every 50 ms
-let tickAngle=angle,tickTime=0;
-function aimSound(e){aim(e);if(!paused&&!over&&(toastTimer||toasts.length))clearToasts();const now=performance.now();
-if(!ball&&!over&&Math.abs(angle-tickAngle)>=.06&&now-tickTime>=50){tickAngle=angle;tickTime=now;play('aim')}}
+// Aiming is silent (tick sound removed on owner request)
+function aimSound(e){aim(e);if(!paused&&!over&&(toastTimer||toasts.length))clearToasts()}
 cv.onpointermove=e=>{if(e.timeStamp-mvT<12)return;mvT=e.timeStamp;aimSound(e);const ph=pwHit(e);pwHot=ph;swapHot=inSwap(e)&&ph<0;cv.style.cursor=(swapHot&&!over)||(!over&&ph>=0)?'pointer':''};cv.onpointerleave=()=>{swapHot=false;pwHot=-1;cv.style.cursor=''};cv.onpointerdown=e=>{unlock();aimSound(e);const ph=pwHit(e);pwHot=ph;swapHot=inSwap(e)&&ph<0};cv.onpointercancel=()=>{swapHot=false;pwHot=-1};
 cv.onpointerup=e=>{unlock();if(e.pointerType!=='mouse'){swapHot=false;pwHot=-1}
 if(paused){setPause(false);return}
