@@ -8,14 +8,23 @@ const ic = {
   play: '<path d="M8 5l11 7-11 7z"/>',
   help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>',
   blog: '<path d="M5 4h11l3 3v13H5zM9 11h6M9 15h6"/>',
+  about: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  feedback: '<path d="M4 5h16v11H9l-5 4z"/>',
+  faq: '<path d="M5 4h14v16H5zM9 9h6M9 13h4"/>',
   updates: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
 };
 const links = [
   { path: '', label: t.navPlay, icon: ic.play },
-  { path: 'how-to-play', label: t.navHelp, icon: ic.help },
   { path: 'blog', label: t.navBlog, icon: ic.blog },
-  { path: 'updates', label: t.navUpdates, icon: ic.updates },
+  { path: 'about', label: t.navAbout, icon: ic.about },
 ];
+const more = [
+  { path: 'how-to-play', label: t.navHelp, icon: ic.help },
+  { path: 'updates', label: t.navUpdates, icon: ic.updates },
+  { path: 'feedback', label: t.navFeedback, icon: ic.feedback },
+  { path: 'faq', label: t.navFaq, icon: ic.faq },
+];
+const moreActive = more.some((m) => m.path === page);
 ---
 <nav class="navbar navbar-expand-md site-nav border-bottom">
   <div class="container-fluid">
@@ -26,7 +35,7 @@ const links = [
     </button>
     <div class="collapse navbar-collapse" id="siteMenu">
       <ul class="navbar-nav ms-auto">
-        {links.map((l) => (
+        {links.slice(0, 1).map((l) => (
           <li class="nav-item">
             <a class:list={['nav-link', { active: l.path === page || (l.path === 'blog' && page.startsWith('blog/')) }]} href={href(lang, l.path)}
               aria-current={l.path === page ? 'page' : undefined}><svg class="nav-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={l.icon} />{l.label}</a>
@@ -37,6 +46,25 @@ const links = [
           <a class="nav-link nav-accent" id="navCustomize" href={href(lang) + '#customize'}><svg class="nav-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2.1-.4-1.2.3-2.4 1.6-2.4H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/></svg> {t.cz.title}</a>
         </li>
         )}
+        {page === '' && (
+        <li class="nav-item">
+          <a class="nav-link nav-accent" id="navDaily" href={href(lang) + '#daily'}><svg class="nav-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> {t.navDaily}</a>
+        </li>
+        )}
+        {links.slice(1).map((l) => (
+          <li class="nav-item">
+            <a class:list={['nav-link', { active: l.path === page || (l.path === 'blog' && page.startsWith('blog/')) }]} href={href(lang, l.path)}
+              aria-current={l.path === page ? 'page' : undefined}><svg class="nav-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={l.icon} />{l.label}</a>
+          </li>
+        ))}
+        <li class="nav-item dropdown">
+          <a class:list={['nav-link dropdown-toggle', { active: moreActive }]} href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label={t.navMore}><svg class="nav-ic" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>{t.navMore}</a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            {more.map((m) => (
+              <li><a class:list={['dropdown-item', { active: m.path === page }]} href={href(lang, m.path)} aria-current={m.path === page ? 'page' : undefined}><svg class="nav-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={m.icon} /> {m.label}</a></li>
+            ))}
+          </ul>
+        </li>
       </ul>
     </div>
   </div>
@@ -44,11 +72,18 @@ const links = [
 
 <script>
   import 'bootstrap/js/dist/collapse';
+  import 'bootstrap/js/dist/dropdown';
   // On the game page the Customize tab opens the panel; on other pages it links to the game page.
   document.getElementById('navCustomize')?.addEventListener('click', (e) => {
     if (!document.getElementById('game')) return;
     e.preventDefault();
     document.getElementById('siteMenu')?.classList.remove('show');
     dispatchEvent(new Event('customize'));
+  });
+  document.getElementById('navDaily')?.addEventListener('click', (e) => {
+    if (!document.getElementById('game')) return;
+    e.preventDefault();
+    document.getElementById('siteMenu')?.classList.remove('show');
+    dispatchEvent(new Event('daily'));
   });
 </script>

@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { type Lang, languages, href } from '../../lib/i18n';
+import { faqs } from '../../lib/faq';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = languages[lang];
+const faq = faqs[lang];
+---
+<BaseLayout lang={lang} title={`${t.faqTitle} – ${t.name}`} description={t.faqIntro} page="faq">
+  <div class="container py-5" style="max-width: 760px">
+    <h1 class="mb-2">{t.faqTitle}</h1>
+    <p class="lead text-body-secondary">{t.faqIntro}</p>
+    <div class="accordion mt-4" id="faqList">
+      {faq.map((f, i) => (
+        <div class="accordion-item">
+          <h2 class="accordion-header"><button class:list={['accordion-button', { collapsed: i > 0 }]} type="button" data-bs-toggle="collapse" data-bs-target={`#faq${i}`} aria-expanded={i ? 'false' : 'true'} aria-controls={`faq${i}`}>{f.q}</button></h2>
+          <div id={`faq${i}`} class:list={['accordion-collapse collapse', { show: i === 0 }]} data-bs-parent="#faqList"><div class="accordion-body">{f.a}</div></div>
+        </div>
+      ))}
+    </div>
+    <a class="btn btn-warning mt-4" href={href(lang)}>{t.play}</a>
+  </div>
+</BaseLayout>
+<script>import 'bootstrap/js/dist/collapse';</script>

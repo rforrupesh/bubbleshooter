@@ -67,8 +67,21 @@ try{best=+localStorage.getItem('rekord')||0}catch(e){}
 const odd=r=>(r+shift)%2;
 const pos=(r,c)=>[R+c*D+(odd(r)?R:0),R+r*H];
 const width=r=>odd(r)?COLS-1:COLS;
-function pick(){const w={};grid.forEach((l,a)=>l.forEach((v,d)=>{if(v!=null&&(a==grid.length-1||neigh(a,d).some(([x,y])=>grid[x][y]==null)))w[v]=(w[v]||0)+1}));const k=Object.keys(w);if(!k.length)return Math.random()*L().colors|0;if(miss>=2)return +k.sort((a,b)=>w[b]-w[a])[0];let t=Math.random()*k.reduce((s,c)=>s+w[c],0);return +k.find(c=>(t-=w[c])<0)}
-const row=r=>Array.from({length:width(r)},()=>Math.random()*L().colors|0);
+// Daily challenge: one board per day for everyone (seeded random), kept only in this browser. rnd = Math.random normally, seeded in daily mode.
+let daily=null,rnd=Math.random;
+const dkey=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function seeded(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}let a=h>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let dstat={day:'',best:0,streak:0,last:''};try{Object.assign(dstat,JSON.parse(localStorage.getItem('daily')||'{}'))}catch(e){}
+const dBest=()=>dstat.day===dkey()?dstat.best:0;
+const dStreak=()=>dstat.last===dkey()||dstat.last===dkey(-1)?dstat.streak:0;
+// Psychology helpers: 3 stars (goal gradient), free power gift of the day (surprise), streak milestones and a countdown to the next board (loss aversion, scarcity)
+const STARS=[1000,2500,5000],starsOf=v=>STARS.filter(q=>v>=q).length,starTxt=n=>'⭐'.repeat(n)+'☆'.repeat(3-n);
+const giftIdx=()=>seeded(dkey()+'-gift')()*3|0;
+function dailyUpdate(){if(!daily||score<=0)return;const t=dkey();if(dstat.day!==t){dstat.day=t;dstat.best=0}
+if(dstat.last!==t){dstat.streak=dstat.last===dkey(-1)?dstat.streak+1:1;dstat.last=t}
+if(score>dstat.best)dstat.best=score;store('daily',JSON.stringify(dstat))}
+function pick(){const w={};grid.forEach((l,a)=>l.forEach((v,d)=>{if(v!=null&&(a==grid.length-1||neigh(a,d).some(([x,y])=>grid[x][y]==null)))w[v]=(w[v]||0)+1}));const k=Object.keys(w);if(!k.length)return rnd()*L().colors|0;if(miss>=2)return +k.sort((a,b)=>w[b]-w[a])[0];let t=rnd()*k.reduce((s,c)=>s+w[c],0);return +k.find(c=>(t-=w[c])<0)}
+const row=r=>Array.from({length:width(r)},()=>rnd()*L().colors|0);
 // Pattern boards (after a cleared board, and sometimes at the start): heart, diamond, square, star, 3D cube.
 // Rows alternate 10 and 9 characters (BIG board pads 1 empty cell on each side). Letters = colors (random per board), '.' = empty. Every shape touches the top row.
 const PATTERNS=[
@@ -79,16 +92,17 @@ const PATTERNS=[
 ['....aa....','..aaaaa..','.aaaaaaaa.','.bbbaccc.','.bbbbcccc.','..bbbcc..','...bbcc...','....b....']];
 let lastPat=-1;
 function newBoard(pattern){shift=0;grid=[];if(!pattern){for(let r=0;r<L().rows;r++)grid.push(row(r));return -1}
-let k;do{k=Math.random()*PATTERNS.length|0}while(k===lastPat);lastPat=k;
-const cols=[...Array(L().colors).keys()].sort(()=>Math.random()-.5),pad=(COLS-10)/2;
+let k;do{k=rnd()*PATTERNS.length|0}while(k===lastPat);lastPat=k;
+const cols=[...Array(L().colors).keys()],pad=(COLS-10)/2;
+for(let i=cols.length-1;i>0;i--){const j=rnd()*(i+1)|0;[cols[i],cols[j]]=[cols[j],cols[i]]}
 PATTERNS[k].forEach(str=>{const a=[...str].map(ch=>ch==='.'?null:cols[ch.charCodeAt(0)-97]);grid.push([...Array(pad).fill(null),...a,...Array(pad).fill(null)])});return k}
-function start(){curPower=null;cd={...CD};mile=maxStreak=maxDrop=0;badges=[];clearToasts();record=best;beaten=false;hideParty();started=true;shift=0;newBoard(Math.random()<.5);cur=pick();next=pick();ball=null;fx=[];trail=[];pops=[];bumps={};slide=shake=recoil=0;load=0;snap=null;shots=score=streak=miss=0;grace=2;over=false;paused=false;hud();pauseLabel();save()}
-function hud(){if(score>best){best=score;try{localStorage.setItem('rekord',best)}catch(e){}}
-const e=document.getElementById('p'),up=score>shown,t=()=>{shown=score<shown?score:shown+Math.ceil((score-shown)/8);e.textContent=shown;if(shown!=score)(window.requestAnimationFrame||setTimeout)(t)};document.getElementById('r').textContent=best;if(up){try{e.animate([{transform:'scale(1.35)'},{transform:'scale(1)'}],220)}catch(_){}}t();
+function start(){curPower=null;cd={...CD};mile=maxStreak=maxDrop=0;badges=[];clearToasts();record=daily?dBest():best;beaten=false;hideParty();started=true;shift=0;newBoard(rnd()<.5);cur=pick();next=pick();ball=null;fx=[];trail=[];pops=[];bumps={};slide=shake=recoil=0;load=0;snap=null;shots=score=streak=miss=0;grace=2;over=false;paused=false;hud();pauseLabel();save()}
+function hud(){if(!daily&&score>best){best=score;try{localStorage.setItem('rekord',best)}catch(e){}}dailyUpdate();
+const e=document.getElementById('p'),up=score>shown,t=()=>{shown=score<shown?score:shown+Math.ceil((score-shown)/8);e.textContent=shown;if(shown!=score)(window.requestAnimationFrame||setTimeout)(t)};document.getElementById('r').textContent=daily?Math.max(dBest(),0):best;if(up){try{e.animate([{transform:'scale(1.35)'},{transform:'scale(1)'}],220)}catch(_){}}t();
 if(!beaten&&record>0&&score>record){beaten=true;queueParty()}
 checkMile();
 const n=record-score+1,gap=document.getElementById('gap'),hi=document.querySelector('.g-card.hi');
-gap.textContent=beaten?tr.newRecord:record>0?tr.toBeat.replace('{n}',n):tr.setRecord;
+const st=daily?starsOf(score):3;gap.textContent=daily&&st<3&&!beaten?tr.daily.toStar.replace('{n}',STARS[st]-score).replace('{s}',starTxt(st+1)):beaten?tr.newRecord:record>0?tr.toBeat.replace('{n}',n):tr.setRecord;
 document.getElementById('prev').textContent=beaten?tr.before+record:'';hi.classList.toggle('beat',beaten)}
 let record=0,beaten=false,partyTimer,partyFrame;const oldText=tr.oldRecord;
 // milestones and badges: small banner that never stops the game
@@ -143,7 +157,7 @@ while(grid.length<=b[0])grid.push(Array(width(grid.length)).fill(null));
 const [r,c]=b,col=ball.col;grid[r][c]=col;ball=null;
 bump(r,c);
 const same=flood([[r,c]],v=>v===col);const start0=score,at=pos(r,c);let m=1;
-if(same.length>=3){miss=0;m=Math.min(5,++streak)*(Math.random()<.12?2:1);const glow=same.length>3,chain=spread(r,c,same);
+if(same.length>=3){miss=0;m=Math.min(5,++streak)*(rnd()<.12?2:1);const glow=same.length>3,chain=spread(r,c,same);
 if(glow){const par={},kid=new Set,sd={},sl={},mid=(s,t)=>[(s[0]+t[0])/2,(s[1]+t[1])/2];chain.forEach(([a,d,f])=>{par[a+','+d]=f;if(f)kid.add(String(f))});
 chain.forEach(([a,d,f],i)=>{if(!f)return;const p=pos(...f),n=pos(a,d),g=par[String(f)],A=g?mid(pos(...g),p):p,k=a+','+d,B=kid.has(k)?mid(p,n):n,s0=g?sd[String(f)]+sl[String(f)]:0,len=Math.hypot(p[0]-A[0],p[1]-A[1])+Math.hypot(B[0]-p[0],B[1]-p[1]);sd[k]=s0;sl[k]=len;fx.push({link:true,A,C:p,B,s0,len,col,s:i*4,t:-i*4})})}
 chain.forEach(([a,d],i)=>{pop(a,d,col,glow?i*4+8:i*3,glow);play('pop',glow?i*.067+.13:i*.05);grid[a][d]=null});score+=same.length*(10+(same.length-3)*5)*m;
@@ -162,9 +176,9 @@ if(n>=60){shake=Math.min(14,n/10);pops.push({x:MID,y:HEIGHT-230,s:n>=120?tr.fant
 if(streak>1)pops.push({x:MID,y:HEIGHT-290,s:MSG[Math.min(streak-2,4)]+(streak>2?' x'+Math.min(streak,5):''),size:30,t:0});
 turnEnd()}
 function turnEnd(){trim();
-if(!grid.length){award('clear');score+=500;cd[POWERS[Math.random()*3|0]]=0;shots=0;const pk=newBoard(true);slide=H*grid.length;bumps={};play('win');pops.push({x:MID,y:HEIGHT-270,s:tr.boardCleared,size:32,t:0},{x:MID,y:HEIGHT-232,s:tr.patternNames[pk],size:28,t:0})}
+if(!grid.length){award('clear');score+=500;cd[POWERS[rnd()*3|0]]=0;shots=0;const pk=newBoard(true);slide=H*grid.length;bumps={};play('win');pops.push({x:MID,y:HEIGHT-270,s:tr.boardCleared,size:32,t:0},{x:MID,y:HEIGHT-232,s:tr.patternNames[pk],size:28,t:0})}
 else{while(grid.length<3){shift^=1;grid.unshift(row(0));slide=H;bumps={};snap=null}
-if(grid.length<LIMIT-4)grace=2;if(++shots%L().every==0){if(grid.length>=LIMIT-2&&grace>0){grace--;shots--;pops.push({x:MID,y:HEIGHT-330,s:tr.takeTime,size:24,t:0})}else{const g=grid[0],calm=grid.length>=LIMIT-3;shift^=1;grid.unshift(calm?Array.from({length:width(0)},(_,i)=>g[Math.min(i,g.length-1)]??(Math.random()*L().colors|0)):row(0));slide=H;bumps={};snap=null}}
+if(grid.length<LIMIT-4)grace=2;if(++shots%L().every==0){if(grid.length>=LIMIT-2&&grace>0){grace--;shots--;pops.push({x:MID,y:HEIGHT-330,s:tr.takeTime,size:24,t:0})}else{const g=grid[0],calm=grid.length>=LIMIT-3;shift^=1;grid.unshift(calm?Array.from({length:width(0)},(_,i)=>g[Math.min(i,g.length-1)]??(rnd()*L().colors|0)):row(0));slide=H;bumps={};snap=null}}
 if(grid.length>=LIMIT){over=true;overAt=performance.now()}}
 const left=new Set(grid.flat());if(!over&&!left.has(next))next=pick();
 if(over)play('over',.4);
@@ -411,7 +425,7 @@ function inSwap(e){if(!cfg.nextv)return false;const q=cv.getBoundingClientRect()
 function pauseLabel(){menu.hidden=!paused;go.innerHTML=ICON.play+(started?tr.resume:score>0?tr.cont:tr.play)}
 function setPause(v){paused=v&&!over;pauseLabel()}
 var saveT=0;function save(){clearTimeout(saveT);saveT=setTimeout(saveNow,250)}
-function saveNow(){clearTimeout(saveT);try{localStorage.setItem(SAVEKEY,JSON.stringify({grid,shift,cur,next,shots,score,level,over,record,beaten,mile,badges,maxStreak,maxDrop,curPower,cd}))}catch(e){}}
+function saveNow(){clearTimeout(saveT);if(daily)return;try{localStorage.setItem(SAVEKEY,JSON.stringify({grid,shift,cur,next,shots,score,level,over,record,beaten,mile,badges,maxStreak,maxDrop,curPower,cd}))}catch(e){}}
 function restore(){try{const d=JSON.parse(localStorage.getItem(SAVEKEY));if(!d||!LEVELS[d.level]||!d.grid.length)return false;
 ({grid,shift,cur,next,shots,score,level}=d);over=!!d.over;record=score?d.record??best:best;beaten=!!d.beaten;mile=d.mile??passed(score);badges=d.badges||[];maxStreak=d.maxStreak||0;maxDrop=d.maxDrop||0;curPower=POWERS.includes(d.curPower)?d.curPower:null;cd={...CD};POWERS.forEach(q=>{const v=d.cd&&d.cd[q];if(Number.isFinite(v))cd[q]=Math.max(0,Math.min(CD[q],v))});sel.value=level;hud();return true}catch(e){return false}}
 const store=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
@@ -454,10 +468,10 @@ $('zreset').onclick=()=>{Object.assign(cfg,CZ_DEF);saveCfg();mute=false;music=tr
 // restart needs a second tap while a game is running (no browser popup, so full screen stays)
 const running=()=>score>0&&!over;
 function disarm(){armed=null;restartBtn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></svg>'+tr.restart;$('menunew').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></svg>'+tr.newGame;sel.value=level}
-function restart(){level=sel.value;armed=null;unlock();start();disarm()}
+function restart(){armed=null;unlock();if(daily){startDaily();disarm();return}level=sel.value;start();disarm()}
 restartBtn.onclick=()=>{if(running()&&armed!==restartBtn){armed=restartBtn;restartBtn.textContent=tr.tapRestart;return}restart();wasPaused=false;showSheet(false)};
 $('menunew').onclick=e=>{const b=e.currentTarget;if(running()&&armed!==b){armed=b;b.textContent=tr.tapRestart;return}restart()};
-sel.onchange=()=>{if(running()){armed=restartBtn;restartBtn.textContent=tr.tapRestart}else{restart();wasPaused=false}};
+sel.onchange=()=>{if(daily){sel.value='medium';return}if(running()){armed=restartBtn;restartBtn.textContent=tr.tapRestart}else{restart();wasPaused=false}};
 // menu button bottom right: opens and closes
 // Customize lives in a Bootstrap modal with tabs on every device (phone too); the plain sheet is only a fallback if Bootstrap's Modal is missing.
 let sheetOn=false,modal=null,snap0=null;
@@ -489,5 +503,19 @@ function fit(){const m=document.querySelector('.play-area'),s=getComputedStyle(m
 cv.style.width=W*k+'px';cv.style.height=HEIGHT*k+'px';sharp()}
 let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(fit,100)});
 if(!restore())start();started=false;disarm();labels();applyCfg();setPause(true);draw();
+function startDaily(){daily=dkey();rnd=seeded(daily+'-'+COLS);lastPat=-1;level='medium';sel.value=level;start();cd[POWERS[giftIdx()]]=0;pops.push({x:MID,y:HEIGHT-300,s:tr.daily.title,size:30,t:0})}
+function leaveDaily(){daily=null;rnd=Math.random;if(!restore())start();started=false}
+if(Modal){const dEl=$('dlModal'),dm=Modal.getOrCreateInstance(dEl);let dWas=false;
+const fill=()=>{const b=dBest(),s=dStreak();$('dlDate').textContent=new Date().toLocaleDateString(document.documentElement.lang||undefined,{weekday:'long',day:'numeric',month:'long'});$('dlBest').textContent=b>0?b:'–';$('dlStreak').textContent=s;
+$('dlStars').textContent=starTxt(starsOf(b));const ms=[3,7,14,30,60,100].find(m=>m>s);
+$('dlNote').textContent=b>0?tr.daily.done:s>0?tr.daily.keep.replace('{n}',s):tr.daily.intro;
+const gi=giftIdx();$('dlGift').textContent='🎁 '+tr.daily.gift.replace('{p}',PCOL[POWERS[gi]][3]+' '+tr.powerNames[gi].replace('!',''));
+const nx=new Date();nx.setHours(24,0,0,0);const mins=Math.max(1,Math.round((nx-Date.now())/6e4));
+$('dlNext').textContent=(s>0&&ms?tr.daily.next.replace('{n}',ms-s).replace('{m}',ms)+'  ·  ':'')+'⏳ '+tr.daily.newIn.replace('{t}',Math.floor(mins/60)+'h '+mins%60+'m');$('dlPlay').textContent=daily?tr.daily.again:b>0?tr.daily.again:tr.daily.play;$('dlBack').hidden=!daily};
+function openDaily(){unlock();if(sheetOn)showSheet(false);dWas=paused;setPause(true);fill();dm.show()}
+$('dlPlay').onclick=()=>{dWas=false;startDaily();dm.hide()};
+$('dlBack').onclick=()=>{dWas=false;leaveDaily();setPause(true);dm.hide()};
+dEl.addEventListener('hidden.bs.modal',()=>{if(!dWas)setPause(false)});
+addEventListener('daily',openDaily);if(location.hash==='#daily')openDaily()}
 addEventListener('customize',()=>{unlock();showSheet(true)});if(location.hash==='#customize')showSheet(true);
 }

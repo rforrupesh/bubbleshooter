@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { type Lang, languages, href } from '../../lib/i18n';
+import { CONTACT_EMAIL } from '../../lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = languages[lang];
+---
+<BaseLayout lang={lang} title={`${t.fbTitle} – ${t.name}`} description={t.fbIntro} page="feedback">
+  <div class="container py-5" style="max-width: 640px">
+    <h1 class="mb-2">{t.fbTitle}</h1>
+    <p class="lead text-body-secondary">{t.fbIntro}</p>
+    {CONTACT_EMAIL ? (
+      <form id="fbForm" class="mt-4" data-to={CONTACT_EMAIL} data-name={t.name}>
+        <label class="form-label" for="fbType">{t.fbType}</label>
+        <select class="form-select mb-3" id="fbType">{t.fbTypes.map((x) => <option>{x}</option>)}</select>
+        <label class="form-label" for="fbMsg">{t.fbMsg}</label>
+        <textarea class="form-control mb-2" id="fbMsg" rows="6" required maxlength="2000"></textarea>
+        <p class="small text-body-secondary">{t.fbNote}</p>
+        <button class="btn btn-warning" type="submit">{t.fbSend}</button>
+      </form>
+    ) : (
+      <div class="alert alert-info mt-4">{t.fbSoon}</div>
+    )}
+    <a class="btn btn-outline-secondary mt-4" href={href(lang)}>{t.play}</a>
+  </div>
+</BaseLayout>
+<script>
+  const f = document.getElementById('fbForm') as HTMLFormElement | null;
+  f?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const type = (document.getElementById('fbType') as HTMLSelectElement).value;
+    const msg = (document.getElementById('fbMsg') as HTMLTextAreaElement).value;
+    location.href = 'mailto:' + f.dataset.to + '?subject=' + encodeURIComponent('[' + type + '] ' + f.dataset.name) + '&body=' + encodeURIComponent(msg);
+  });
+</script>

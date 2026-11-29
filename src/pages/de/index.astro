@@ -1,14 +1,9 @@
 ---
 import HomePage from '../../components/pages/HomePage.astro';
 import { href } from '../../lib/i18n';
+import { faqs } from '../../lib/faq';
 const lang = 'de';
-// Plain-text copy of the FAQ below, used for FAQ schema (keep in sync)
-const faq = [
-  { q: "Ist Bubble Pop Fun wirklich kostenlos?", a: "Ja. Du kannst so lange spielen, wie du willst, ohne zu bezahlen und ohne Konto." },
-  { q: "Muss ich etwas herunterladen?", a: "Nein. Das Spiel läuft im Browser auf jedem aktuellen Smartphone, Tablet oder Computer." },
-  { q: "Wird mein Fortschritt gespeichert?", a: "Ja, im Browser auf deinem Gerät, samt Bestwert und laufendem Spiel. Löschst du die Browserdaten oder öffnest das Spiel auf einem anderen Gerät, fängst du neu an." },
-  { q: "In welchen Sprachen kann ich spielen?", a: "Auf Englisch, Deutsch und Französisch. Das Spiel ist in allen gleich, die Sprache wählst du auf der Sprachenseite." },
-];
+const faq = faqs.de;
 ---
 <HomePage lang="de" faq={faq}>
   <!-- SEO text under the game: edit freely -->

@@ -198,3 +198,24 @@
 
 /* settings that only make sense on phones/tablets are hidden by class (set at start of the game script) */
 .bubble-game.no-vib #vibrow,.bubble-game.no-touch #row-left{display:none!important}
+
+/* Daily challenge dialog: small and centered on PC, bottom panel on phone */
+.bubble-game #dlModal .modal-dialog{--bs-modal-width:min(440px,94vw);max-width:var(--bs-modal-width);margin:auto;min-height:auto;height:auto;display:flex;align-items:center}
+.bubble-game #dlModal .modal-content{width:100%;height:auto;max-height:none;border-radius:22px;border-bottom:1px solid #ffffff30}
+.bubble-game #dlModal .modal-body{min-height:0;text-align:center;padding:14px 18px}
+.bubble-game #dlModal .modal-title{display:inline-flex;align-items:center;gap:8px}
+.bubble-game #dlModal .modal-title svg{width:24px;height:24px;color:#7fe6ff}
+.bubble-game .dl-date{margin:0 0 12px;text-transform:capitalize;opacity:.8}
+.bubble-game .dl-stats{display:flex;gap:12px;justify-content:center;margin-bottom:12px}
+.bubble-game .dl-stats>div{flex:1;background:#ffffff14;border-radius:14px;padding:10px 8px}
+.bubble-game .dl-stats small{display:block;opacity:.75;font-size:.8rem}
+.bubble-game .dl-stats b{font-size:1.8rem;line-height:1.2}
+.bubble-game .dl-note{margin:0 0 6px}
+.bubble-game .dl-small{margin:0;font-size:.78rem;opacity:.6}
+.bubble-game #dlModal .modal-footer{justify-content:center;flex-wrap:wrap}
+.bubble-game #dlModal .dl-go{padding:12px 26px;font-weight:700;background:linear-gradient(#ffd23f,#f0a91f);color:#3a2600;border:0;border-radius:14px}
+[data-bs-theme=light] .bubble-game #dlModal .modal-content{border-color:#10223f33}
+[data-bs-theme=light] .bubble-game .dl-stats>div{background:#10223f12}
+@media (max-width:799px){.bubble-game #dlModal .modal-dialog{align-items:flex-end;min-height:100%;margin:0;--bs-modal-width:100%;max-width:none}.bubble-game #dlModal .modal-content{border-radius:20px 20px 0 0;border-bottom:0}}
+.bubble-game .dl-stars{display:block;font-size:1rem;letter-spacing:2px;margin-top:2px}
+.bubble-game .dl-hook{margin:4px 0 0;font-size:.88rem;opacity:.85}

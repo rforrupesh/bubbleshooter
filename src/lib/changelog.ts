@@ -4,6 +4,18 @@ export type ChangeType = 'new' | 'improved' | 'fixed';
 export interface Change { date: string; type: ChangeType; en: string; de: string; fr: string }
 export const changes: Change[] = [
   { date: "2026-11-29", type: "improved",
+    en: "New menu: Play, Customize, Daily, Blog, About, and a More menu with How to Play, Updates, Feedback and FAQ. New FAQ and Feedback pages.",
+    de: "Neues Menü: Spielen, Anpassen, Täglich, Blog, Über uns und ein Mehr-Menü mit Spielanleitung, Updates, Feedback und FAQ. Neue FAQ- und Feedback-Seiten.",
+    fr: "Nouveau menu : Jouer, Personnaliser, Quotidien, Blog, À propos et un menu Plus avec Comment jouer, Actualités, Commentaires et FAQ. Nouvelles pages FAQ et Commentaires." },
+  { date: "2026-11-29", type: "improved",
+    en: "Daily Challenge now has 3 stars to reach, a free power gift every day, streak goals and a countdown to the next board.",
+    de: "Die tägliche Challenge hat jetzt 3 Sterne zum Erreichen, jeden Tag ein Power-Geschenk, Serien-Ziele und einen Countdown zum nächsten Brett.",
+    fr: "Le défi du jour propose maintenant 3 étoiles à atteindre, un cadeau Power chaque jour, des objectifs de série et un compte à rebours." },
+  { date: "2026-11-29", type: "new",
+    en: "Daily Challenge: one board for everyone each day, with your best score and a day streak. Find it in the top menu.",
+    de: "Tägliche Challenge: jeden Tag ein Brett für alle, mit Tagesbestwert und Serie. Du findest sie im oberen Menü.",
+    fr: "Défi du jour : un plateau par jour pour tous, avec meilleur score et série. À retrouver dans le menu du haut." },
+  { date: "2026-11-29", type: "improved",
     en: "New language dropdown with flags in the footer.",
     de: "Neues Sprach-Dropdown mit Flaggen im Footer.",
     fr: "Nouveau menu de langue avec drapeaux dans le pied de page." },

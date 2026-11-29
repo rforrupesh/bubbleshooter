@@ -1,14 +1,9 @@
 ---
 import HomePage from '../../components/pages/HomePage.astro';
 import { href } from '../../lib/i18n';
+import { faqs } from '../../lib/faq';
 const lang = 'fr';
-// Plain-text copy of the FAQ below, used for FAQ schema (keep in sync)
-const faq = [
-  { q: "Bulles Fun est-il vraiment gratuit ?", a: "Oui. Tu peux jouer aussi longtemps que tu veux, sans payer et sans créer de compte." },
-  { q: "Faut-il télécharger quelque chose ?", a: "Non. Le jeu fonctionne dans le navigateur de n'importe quel téléphone, tablette ou ordinateur récent." },
-  { q: "Ma progression est-elle sauvegardée ?", a: "Oui, dans le navigateur de ton appareil, avec ton meilleur score et la partie en cours. Si tu effaces les données du navigateur ou ouvres le jeu sur un autre appareil, tu repars de zéro." },
-  { q: "Dans quelles langues peut-on jouer ?", a: "En anglais, en allemand et en français. Le jeu est le même partout, et tu choisis la langue sur la page des langues." },
-];
+const faq = faqs.fr;
 ---
 <HomePage lang="fr" faq={faq}>
   <!-- SEO text under the game: edit freely -->
