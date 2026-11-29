@@ -406,7 +406,7 @@ function swap(){if(ball||over||paused)return;if(curPower){curPower=null;load=0;s
 const SWAPICON=new Path2D('M4 8h13M14 4l4 4-4 4M20 16H7M10 12l-4 4 4 4');
 // power icons (bottom HUD): tap/swipe onto a ready icon loads it into the cannon; tap the loaded one to put it back
 function pwHit(e){const q=cv.getBoundingClientRect(),mx=(e.clientX-q.left)*W/q.width,my=(e.clientY-q.top)*HEIGHT/q.height,bx=cfg.left?100:W-100,i=Math.round((mx-bx)/PSP)+1;return my>HEIGHT-72&&i>=0&&i<3&&Math.abs(mx-(bx+(i-1)*PSP))<PSP/2?i:-1}
-function pickPower(i){const p=POWERS[i];if(ball||over||paused)return;if(curPower===p)curPower=null;else if(cd[p]<=0){curPower=p;load=0;clearToasts();toast(PCOL[p][3]+' '+tr.powerNames[i],tr.powerHint)}else return;play('stick');save()}
+function pickPower(i){const p=POWERS[i];if(ball||over||paused)return;if(curPower===p)curPower=null;else if(cd[p]<=0){curPower=p;load=0;clearToasts()}else return;play('stick');save()}
 function inSwap(e){if(!cfg.nextv)return false;const q=cv.getBoundingClientRect(),mx=(e.clientX-q.left)*W/q.width;return (mx<100||mx>W-100)&&(e.clientY-q.top)*HEIGHT/q.height>HEIGHT-70}
 function pauseLabel(){menu.hidden=!paused;go.innerHTML=ICON.play+(started?tr.resume:score>0?tr.cont:tr.play)}
 function setPause(v){paused=v&&!over;pauseLabel()}
