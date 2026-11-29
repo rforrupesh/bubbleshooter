@@ -34,3 +34,5 @@ Language object is `tr` (`t` is used as a local name).
 - Never hard-code board size; use `W`, `HEIGHT`. Own code, graphics, sound and text only.
 - Before saying done: check, build, test in a browser at phone and PC size, look at a screenshot.
 - Reply to the owner in short, simple Hinglish. Zip names: `blasenspass (N).zip`.
+
+- After every change: add a line at the top of `src/lib/changelog.ts` (date, type, en/de/fr).

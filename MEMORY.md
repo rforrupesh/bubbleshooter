@@ -120,3 +120,5 @@ Last update: 2026-11-28 (zip 33)
 - Customize tabs also open on mouse hover (`pointerenter`, mouse only); click/tap still works.
 
 - Aim: mouse outside the canvas (above top / sides) still steers the cannon (window `pointermove`, mouse only; clicks outside do not shoot). Canvas pointermove now aims on every event; before, the 12 ms throttle could drop the last move and leave a stale angle.
+
+- Changelog page `/updates/` (+ `/de/updates/`, `/fr/updates/`): data in `src/lib/changelog.ts` (newest first; add a new object at the TOP with date YYYY-MM-DD, type new/improved/fixed, en/de/fr text). Page `components/pages/Changelog.astro` groups by date and formats the date per language automatically. Linked in navbar + footer (`navUpdates`). Add an entry after every change.

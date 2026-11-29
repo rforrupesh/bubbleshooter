@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { type Lang, languages, href } from '../../lib/i18n';
+import { changes } from '../../lib/changelog';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = languages[lang];
+const label = { new: t.upNew, improved: t.upImproved, fixed: t.upFixed };
+const color = { new: 'success', improved: 'info', fixed: 'warning' };
+// group by date, newest date first (dates are formatted automatically per language)
+const days = [...new Set(changes.map((c) => c.date))].sort().reverse();
+const fmt = (d: string) => new Intl.DateTimeFormat(lang, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(new Date(d + 'T00:00:00Z'));
+---
+<BaseLayout lang={lang} title={`${t.upTitle} – ${t.name}`} description={t.upIntro} page="updates">
+  <div class="container py-5" style="max-width: 760px">
+    <h1 class="mb-2">{t.upTitle}</h1>
+    <p class="lead text-body-secondary">{t.upIntro}</p>
+    {days.map((d) => (
+      <section class="mb-4">
+        <h2 class="h5 border-bottom pb-2"><time datetime={d}>{fmt(d)}</time></h2>
+        <ul class="list-unstyled mb-0">
+          {changes.filter((c) => c.date === d).map((c) => (
+            <li class="d-flex gap-2 py-2 align-items-start">
+              <span class={`badge text-bg-${color[c.type]} flex-shrink-0`} style="min-width: 5.5rem">{label[c.type]}</span>
+              <span>{c[lang]}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <a class="btn btn-warning btn-lg mt-2" href={href(lang)}>{t.play}</a>
+  </div>
+</BaseLayout>
