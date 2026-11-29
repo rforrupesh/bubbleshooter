@@ -124,3 +124,5 @@ Last update: 2026-11-28 (zip 33)
 - Changelog page `/updates/` (+ `/de/updates/`, `/fr/updates/`): data in `src/lib/changelog.ts` (newest first; add a new object at the TOP with date YYYY-MM-DD, type new/improved/fixed, en/de/fr text). Page `components/pages/Changelog.astro` groups by date and formats the date per language automatically. Linked in navbar + footer (`navUpdates`). Add an entry after every change.
 
 - Navbar restyled like Picker Wheel: brand left, links right with icons, full-height items, hover/active fill + underline, Customize in green accent (`.nav-accent`). `--nav-h` now 64px. CSS at the end of `site.css`.
+
+- Powers redone: Rocket ('row') and Fire ('color') fly straight through the board (`burn()` each step, leave at the top, then `endPierce()` drops loose bubbles). Rocket pops (narrow path, whoosh sound), Fire melts (`melt` fx, wider path, crackle sound). Bomb sticks in its cell, 26-frame fuse (`ball.fuse`), then `boom()`. New noise sounds `fire`, `rocket` in `play()`. Aim preview for Rocket/Fire shows the line to the top without a landing ring. Internal names: bomb / color=fire / row=rocket.

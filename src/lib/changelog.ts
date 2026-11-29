@@ -3,6 +3,10 @@
 export type ChangeType = 'new' | 'improved' | 'fixed';
 export interface Change { date: string; type: ChangeType; en: string; de: string; fr: string }
 export const changes: Change[] = [
+  { date: "2026-11-29", type: "new",
+    en: "New power styles: the Rocket flies straight and pops everything on its way, the Fire melts bubbles with a fire sound, the Bomb sticks to the board and then explodes.",
+    de: "Neue Power-Stile: Die Rakete fliegt geradeaus und lässt alles auf dem Weg platzen, das Feuer schmilzt Blasen mit Feuer-Sound, die Bombe bleibt am Spielfeld hängen und explodiert dann.",
+    fr: "Nouveaux styles de pouvoirs : la fusée file droit et fait éclater tout sur son chemin, le feu fait fondre les bulles avec un son de feu, la bombe se colle au plateau puis explose." },
   { date: "2026-11-29", type: "improved",
     en: "New navigation bar: menu on the right with icons, and a highlight when you hover over an item.",
     de: "Neue Navigationsleiste: Menü rechts mit Symbolen und Hervorhebung beim Darüberfahren.",

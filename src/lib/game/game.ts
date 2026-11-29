@@ -23,9 +23,9 @@ cv.width=W;cv.height=HEIGHT;
 let fx=[],trail=[];
 let pops=[],bumps={},slide=0,shake=0,recoil=0,load=1;
 // Custom sounds: put files in public/sounds/ and enter the path, e.g. shoot:'sounds/shoot.mp3'. Empty = test tone.
-const SOUNDS={aim:'',shoot:'',bounce:'',pop:'',drop:'',stick:'',over:'',win:'',boom:''};
+const SOUNDS={aim:'',shoot:'',bounce:'',pop:'',drop:'',stick:'',over:'',win:'',boom:'',fire:'',rocket:''};
 // [start frequency, end frequency, duration in s, waveform]
-const TONES={aim:[900,750,.03,'square',.04],shoot:[300,700,.12,'triangle'],bounce:[500,400,.05,'sine'],pop:[600,1100,.09,'sine'],drop:[500,120,.35,'triangle'],stick:[220,160,.06,'sine'],over:[300,70,.7,'sawtooth'],win:[500,1200,.6,'triangle'],boom:[220,35,.9,'sawtooth',.3]};
+const TONES={aim:[900,750,.03,'square',.04],shoot:[300,700,.12,'triangle'],bounce:[500,400,.05,'sine'],pop:[600,1100,.09,'sine'],drop:[500,120,.35,'triangle'],stick:[220,160,.06,'sine'],over:[300,70,.7,'sawtooth'],win:[500,1200,.6,'triangle'],boom:[220,35,.9,'sawtooth',.3],fire:[2400,500,.45,'noise',.5],rocket:[600,3200,.7,'noise',.4]};
 let ac,bus,mute=false;
 try{mute=localStorage.getItem('stumm')==='1'}catch(e){}
 // Volume: master gain (boost x2.5 for phone speakers) + compressor so loud sounds don't distort
@@ -50,7 +50,12 @@ while(beatTime<ac.currentTime+.3){const i=beat%16;if(TUNE[i])note(TUNE[i],beatTi
 const PL={};let act=0;
 function play(n,wait=0){if(!wait){const t=performance.now();if(t-(PL[n]||0)<40)return;PL[n]=t}buzz(n,wait);if(mute||volume<=0)return;
 if(SOUNDS[n]){setTimeout(()=>{const a=new Audio(SOUNDS[n]);a.volume=Math.min(1,volume);a.play().catch(()=>{})},wait*1000);return}
-if(!ac||act>20)return;const [a,b,d,w,vol=.15]=TONES[n],t=ac.currentTime+wait,o=ac.createOscillator(),g=ac.createGain();
+if(!ac||act>20)return;const [a,b,d,w,vol=.15]=TONES[n],t=ac.currentTime+wait;
+if(w==='noise'){// fire crackle / rocket whoosh: filtered noise whose pitch sweeps from a to b
+const len=Math.floor(ac.sampleRate*d),buf=ac.createBuffer(1,len,ac.sampleRate),dd=buf.getChannelData(0);for(let i=0;i<len;i++)dd[i]=(Math.random()*2-1)*(n==='fire'&&Math.random()<.6?.25:1);
+const src=ac.createBufferSource(),fl=ac.createBiquadFilter(),gn=ac.createGain();src.buffer=buf;fl.type='bandpass';fl.Q.value=n==='fire'?.8:1.4;fl.frequency.setValueAtTime(a,t);fl.frequency.exponentialRampToValueAtTime(b,t+d);
+gn.gain.setValueAtTime(vol,t);gn.gain.exponentialRampToValueAtTime(.001,t+d);act++;src.onended=()=>act--;src.connect(fl).connect(gn).connect(bus);src.start(t);return}
+const o=ac.createOscillator(),g=ac.createGain();
 o.type=w;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d);
 g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);act++;o.onended=()=>act--;o.connect(g).connect(bus);o.start(t);o.stop(t+d)}
 function unlock(){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!ac){ac=new C();const m=ac.createGain(),k=ac.createDynamicsCompressor();m.gain.value=volume*2.5;m.connect(k).connect(ac.destination);bus=m;mg=ac.createGain();mg.connect(bus);musicUpdate()}if(ac.state==='suspended')ac.resume();if(MUSIC)musicUpdate()}
@@ -131,7 +136,8 @@ if(r>0&&!neigh(r,c).some(([a,d])=>grid[a][d]!=null))continue;
 const [u,w]=pos(r,c),d=Math.hypot(u-px,w-py);if(d<bd){bd=d;best=[r,c]}}
 grid.pop();return best}
 let snap=null;
-function land(){const b=cellFor(ball.x,ball.y);if(ball.power){boom();return}
+function land(){const b=cellFor(ball.x,ball.y);if(ball.power){// bomb sticks to the board in its cell, shows a short fuse, then explodes
+const [u,w]=pos(...b);ball.x=u;ball.y=w;ball.dx=ball.dy=0;ball.fuse=26;play('stick');return}
 while(grid.length<=b[0])grid.push(Array(width(grid.length)).fill(null));
 {const [u,w]=pos(...b);snap={r:b[0],c:b[1],x:ball.x-u,y:ball.y-w}}
 const [r,c]=b,col=ball.col;grid[r][c]=col;ball=null;
@@ -187,7 +193,8 @@ function path(){const o={x:SX,y:SY,dx:Math.cos(angle),dy:Math.sin(angle)},t=perf
 const pc=curPower?'#ffd23f':COLORS[cur];x.save();x.fillStyle=pc;x.shadowColor=pc;x.shadowBlur=12;
 // Easy/medium: follow the whole path (all bounces) so the ring always shows the real landing cell. Hard: short guide, ring only if it lands within it.
 const full=L().aim>=800;let i=1,n=0,done=false;
-for(;i<6000;i++){if(hit(o.x,o.y)){done=true;break}move(o);if(cfg.traj&&(full||i<L().aim)&&i%8==flow){const wave=Math.max(0,Math.sin(n++*.7-t/110));x.beginPath();x.arc(o.x,o.y,2.5+wave*2,0,7);x.fill()}}
+const pierce=curPower==='row'||curPower==='color';
+for(;i<6000;i++){if(pierce?o.y<-R:hit(o.x,o.y)){done=!pierce;break}move(o);if(cfg.traj&&(full||i<L().aim)&&i%8==flow){const wave=Math.max(0,Math.sin(n++*.7-t/110));x.beginPath();x.arc(o.x,o.y,2.5+wave*2,0,7);x.fill()}}
 if(cfg.aim&&done&&(full||i<L().aim)){const p=Math.sin(t/150),[a,b]=pos(...cellFor(o.x,o.y));x.strokeStyle=pc;x.lineWidth=2.5;x.beginPath();x.arc(a,b,R-3+p*2,0,7);x.stroke();
 x.setLineDash([9,7]);x.lineDashOffset=-t/40;x.lineWidth=1.5;x.beginPath();x.arc(a,b,R+5+p*2,0,7);x.stroke()}x.restore()}
 // red line: moving light, blinks faster when bubbles come close
@@ -229,6 +236,10 @@ const wr=Math.min(1,f.t/18);if(wr<1){x.globalAlpha=1-wr;x.lineWidth=9*(1-wr)+1;x
 else if(f.blast==='row'){const h=10*(1-k)+2;x.shadowColor='#35d0ff';x.fillStyle='#fff';x.fillRect(0,f.y-h,W,h*2)}
 else{x.shadowColor=x.strokeStyle='#e9b8ff';x.lineWidth=3;if(f.t<14)f.pts.forEach(([u,v])=>{x.beginPath();x.moveTo(f.x,f.y);x.lineTo((f.x+u)/2+(Math.random()-.5)*20,(f.y+v)/2+(Math.random()-.5)*20);x.lineTo(u,v);x.stroke()})}
 x.restore();return f.t<life}
+if(f.melt){const k=Math.min(1,f.t/34);x.save();x.globalAlpha=1-k*k;x.translate(f.x,f.y+k*R*.9);x.scale(1-k*.5,1+k*1.1);dot(0,0,f.col,R-1);x.restore();
+x.save();x.globalAlpha=(1-k)*.75;x.fillStyle='#ff7a1a';x.shadowColor='#ffb347';x.shadowBlur=18;x.beginPath();x.arc(f.x,f.y,(R-1)*(1-k*.4),0,7);x.fill();x.restore();
+for(let i=0;i<3;i++){x.save();x.globalAlpha=(1-k)*.9;x.fillStyle=COLORS[f.col];x.beginPath();x.ellipse(f.x+(i-1)*R*.55,f.y+R*.3+k*(24+i*9)+k*k*20,3.2,5.5,0,0,7);x.fill();x.restore()}
+return f.t<34}
 if(f.fall){const ly=R+(LIMIT-1)*H-R+2,y0=f.y;f.vy+=.4*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;
 // falling bubble touches the red line: it pops there, with sound
 if(y0<ly&&f.y>=ly){spawn.push({x:f.x,y:ly,col:f.col,glow:false,t:0});play('pop');return false}
@@ -244,7 +255,24 @@ x.lineWidth=5*(1-k)+.5;for(let i=0;i<(ps===2?0:6);i++){const g=i*Math.PI/3+f.x;x
 const nd=ps===1?0:Math.round((ps===2?14:10)*PK());for(let i=0;i<nd;i++){const g=i*Math.PI*2/nd+f.y,d=R*.5+e*(i%2?42:28)*(ps===2?1.4:1),u=px+Math.cos(g)*d,v=py+Math.sin(g)*d+k*k*22;
 x.fillStyle=x.strokeStyle=i%3?c:'#fff';if(ps===2){const z=(i%2?6:4)*(1-k)+1;x.lineWidth=1.8;x.beginPath();x.moveTo(u-z,v);x.lineTo(u+z,v);x.moveTo(u,v-z);x.lineTo(u,v+z);x.stroke()}else{x.beginPath();x.arc(u,v,(i%2?4:2.5)*(1-k)+.5,0,7);x.fill()}}
 x.restore();return f.t<31});if(spawn.length)fx.push(...spawn.splice(0))}
-function step(){if(!ball)return;acc+=SHOT_STEPS*fs;const n=Math.floor(acc);acc-=n;for(let i=0;i<n&&ball;i++){const dx=ball.dx;move(ball);if(dx!==ball.dx)play('bounce');if(hit(ball.x,ball.y))land()}
+// Rocket and Fire fly straight through the board (they do not stick), burn what they touch and leave at the top
+function burn(){const T=ball.power,rad=T==='color'?D*1.15:D*.85;if(ball.s0==null){ball.s0=score;ball.n=0}
+if(T==='color'&&(ball.snd=(ball.snd||0)+1)%9===1)play('fire');
+grid.forEach((l,a)=>l.forEach((v,d)=>{if(v==null)return;const [u,w]=pos(a,d);if(Math.hypot(u-ball.x,w-ball.y)>=rad)return;
+if(T==='color'){fx.push({melt:true,x:u,y:w,col:v,t:0});play('fire')}else{pop(a,d,v,0,true);play('pop')}
+grid[a][d]=null;score+=30;ball.n++;shake=Math.max(shake,5)}))}
+function endPierce(){const p=ball,type=p.power,s0=p.s0??score;ball=null;miss=0;trail=[];
+const held=new Set(flood(grid[0]?grid[0].map((_,i)=>[0,i]):[],()=>true).map(String)),lost=[];
+grid.forEach((l,a)=>l.forEach((v,d)=>{if(v!=null&&!held.has(a+','+d))lost.push([a,d,v])}));
+maxDrop=Math.max(maxDrop,lost.length);if(p.n+lost.length>=10)award('big');
+lost.forEach(([a,d,v])=>{const [u,w]=pos(a,d);pops.push({x:u,y:w,s:'+30',size:15,t:0});drop(a,d,v);grid[a][d]=null;score+=30});
+if(lost.length){pops.push({x:MID,y:HEIGHT-360,s:tr.dropBonus+lost.length*30,size:28,t:0});play('drop',.1)}
+pops.push({x:MID,y:HEIGHT-300,s:tr.powerNames[POWERS.indexOf(type)]+'  +'+(score-s0),size:34,t:0});turnEnd()}
+function step(){if(!ball)return;
+if(ball.fuse!=null){trail=[];ball.fuse-=fs;if(ball.fuse<=0)boom();return}
+acc+=SHOT_STEPS*fs;const n=Math.floor(acc);acc-=n;for(let i=0;i<n&&ball;i++){const dx=ball.dx;move(ball);if(dx!==ball.dx)play('bounce');
+if(ball.power==='row'||ball.power==='color'){burn();if(ball.y<-R*2)endPierce();continue}
+if(hit(ball.x,ball.y))land()}
 if(ball){trail.push([ball.x,ball.y]);if(trail.length>8)trail.shift()}else trail=[]}
 const SHADE=['#b81f35','#0f64c4','#1f9e3d','#c98a00','#7b2cbf','#c85f00'];
 // ---- Customize: settings are saved in localStorage 'custom' and applied live ----
@@ -339,7 +367,8 @@ const NX=cfg.left?W-50:50;let lx=SX,lyy=SY,ls=(R-1)*load,nx=NX,ny=HEIGHT-25,ns=N
 if(swp){swp.t+=frozen?0:1/22;const k=Math.min(1,swp.t),e=k<.5?2*k*k:1-(-2*k+2)**2/2,j=Math.sin(Math.PI*k);
 lx=NX+(SX-NX)*e;lyy=HEIGHT-25+(SY-HEIGHT+25)*e-j*80;ls=NR+(R-1-NR)*e;
 nx=SX+(NX-SX)*e;ny=SY+(HEIGHT-25-SY)*e-j*40;ns=R-1+(NR-R+1)*e;if(k>=1)swp=null}
-if(ball)ball.power?pdot(ball.x,ball.y,ball.power):dot(ball.x,ball.y,ball.col);else if(curPower)pdot(SX,SY,curPower,load);else dot(lx,lyy,cur,ls);texts();
+if(ball&&(ball.power==='row'||ball.power==='color'))trail.forEach(([a,b],i)=>{x.save();x.globalAlpha=(i+1)/trail.length*.55;x.fillStyle=ball.power==='color'?(i%2?'#ffb347':'#ff4d1a'):(i%2?'#cfe0ff':'#6b8cff');x.shadowColor=x.fillStyle;x.shadowBlur=12;x.beginPath();x.arc(a,b,R*.6*(i+1)/trail.length,0,7);x.fill();x.restore()});
+if(ball)ball.power?pdot(ball.x,ball.y,ball.power,ball.fuse!=null?1+.18*Math.sin(ball.fuse*1.3):1):dot(ball.x,ball.y,ball.col);else if(curPower)pdot(SX,SY,curPower,load);else dot(lx,lyy,cur,ls);texts();
 if(cfg.nextv&&swapHot&&!over){x.save();x.strokeStyle=INK();x.shadowColor=INK();x.shadowBlur=14;x.lineWidth=2;x.beginPath();x.arc(NX,HEIGHT-25,NR+7+Math.sin(performance.now()/130)*1.5,0,7);x.stroke();x.restore()}
 if(cfg.nextv){x.save();x.translate(cfg.left?W-96:76,HEIGHT-40);x.scale(.65,.65);x.globalAlpha=swapHot?1:.55;x.strokeStyle=INK();x.lineWidth=2.4;x.lineCap=x.lineJoin='round';x.stroke(SWAPICON);x.restore()}
 if(cfg.nextv)dot(nx,ny,next,ns);x.fillStyle=LC()?'#10223f':'#eef';x.font='13px system-ui';x.textAlign='center';if(cfg.nextv)x.fillText(tr.next,NX,HEIGHT-56);powerHud();
@@ -364,7 +393,7 @@ if(over){if(performance.now()-overAt>800)start();return}
 const pi=pwHit(e);if(pi>=0){pickPower(pi);return}
 const q=cv.getBoundingClientRect();if(inSwap(e)){swap();return}
 if((e.clientY-q.top)*HEIGHT/q.height>SY-25)return;
-aim(e);if(!ball&&!over){ball={x:SX,y:SY,dx:Math.cos(angle),dy:Math.sin(angle),col:cur,power:curPower};if(curPower)cd[curPower]=CD[curPower];curPower=null;clearToasts();play('shoot');recoil=12;load=0}};
+aim(e);if(!ball&&!over){ball={x:SX,y:SY,dx:Math.cos(angle),dy:Math.sin(angle),col:cur,power:curPower};if(curPower)cd[curPower]=CD[curPower];curPower=null;clearToasts();play('shoot');if(ball.power==='row')play('rocket');if(ball.power==='color')play('fire');recoil=12;load=0}};
 const ICON={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',menu:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
 const $=id=>document.getElementById(id);
 const menu=$('menu'),go=$('go'),sel=$('level'),sheet=$('sheet'),shade=$('shade'),openBtn=$('open'),restartBtn=document.createElement("button");
