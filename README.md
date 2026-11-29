@@ -10,4 +10,4 @@
 3. Push, or run the "Deploy to GitHub Pages" workflow in the Actions tab.
 4. Custom domain: Settings > Pages > Custom domain, then set DNS at your domain provider.
 
-Languages: `/` English, `/de/` German, `/fr/` French. Blog: `/blog/`. Language list: `/languages/`.
+Languages: `/` English, `/de/` German, `/fr/` French. Blog: `/blog/`.

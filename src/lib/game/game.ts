@@ -384,7 +384,8 @@ function restore(){try{const d=JSON.parse(localStorage.getItem(SAVEKEY));if(!d||
 const store=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 // switches in the menu
 function sw(id,on){const b=$(id);b.setAttribute('aria-pressed',on);b.textContent=on?tr.on:tr.off}
-const root=$('game'),enter=root.requestFullscreen||root.webkitRequestFullscreen;
+const root=$('game');if(!CAN_VIB)root.classList.add('no-vib');if(!(navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches))root.classList.add('no-touch');
+const enter=root.requestFullscreen||root.webkitRequestFullscreen;
 const isFull=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
 function labels(){sw('snd',!mute);sw('mus',music);sw('vib',vib);
 if(enter)sw('full',isFull());else{$('full').disabled=true;$('full').textContent=tr.na}}

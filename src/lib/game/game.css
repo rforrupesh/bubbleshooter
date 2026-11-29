@@ -195,3 +195,6 @@
 .bubble-game .bgbtn:hover{background:#ffffff24}
 .bubble-game .bgnote{opacity:.65;font-size:.82rem;margin:8px 0 0}
 [data-bs-theme=light] .bubble-game .bgbtn{border-color:#10223f33;background:#10223f0d}
+
+/* settings that only make sense on phones/tablets are hidden by class (set at start of the game script) */
+.bubble-game.no-vib #vibrow,.bubble-game.no-touch #row-left{display:none!important}

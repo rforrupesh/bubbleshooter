@@ -18,10 +18,9 @@ const year = new Date().getFullYear();
           <li class="list-inline-item"><a class="link-body-emphasis" href={href(lang)}>{t.navPlay}</a></li>
           <li class="list-inline-item"><a class="link-body-emphasis" href={href(lang, 'how-to-play')}>{t.navHelp}</a></li>
           <li class="list-inline-item"><a class="link-body-emphasis" href={href(lang, 'blog')}>{t.navBlog}</a></li>
-          <li class="list-inline-item"><a class="link-body-emphasis" href={href(lang, 'languages')}>{t.navEditions}</a></li>
         </ul>
-        <ul class="list-inline small mb-1">
-          {langs.map((l) => <li class="list-inline-item"><a class="link-secondary" href={to(l)} lang={l}>{langNames[l]}</a></li>)}
+        <ul class="list-inline small mb-1" aria-label={t.language}>
+          {langs.map((l) => <li class="list-inline-item"><a class:list={['link-secondary', { 'fw-bold': l === lang }]} href={to(l)} lang={l} hreflang={l} aria-current={l === lang ? 'true' : undefined}>{langNames[l]}</a></li>)}
         </ul>
         <p class="text-body-secondary small mb-0">© {year} {t.name}</p>
       </div>
