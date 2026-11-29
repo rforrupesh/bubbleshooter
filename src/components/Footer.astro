@@ -1,6 +1,7 @@
 ---
 import { type Lang, href, langs, langNames } from '../lib/i18n';
 import type { Strings } from '../lib/i18n/en';
+import { flags } from '../lib/flags';
 import { CONTACT_EMAIL, SOCIAL, PAGES } from '../lib/site';
 interface Props { lang: Lang; t: Strings; page: string; alt?: Partial<Record<Lang, string>> }
 const { lang, t, page, alt } = Astro.props;
@@ -60,9 +61,22 @@ const legal = [
           </button>
         ))}
       </div>
-      <ul class="list-inline small mb-0" aria-label={t.language}>
-        {langs.map((l) => <li class="list-inline-item"><a class:list={['link-secondary', { 'fw-bold': l === lang }]} href={to(l)} lang={l} hreflang={l} aria-current={l === lang ? 'true' : undefined}>{langNames[l]}</a></li>)}
-      </ul>
+      <details class="lang-dd">
+        <summary aria-label={t.language}>
+          <svg class="flag" viewBox="0 0 24 16" width="22" height="15" aria-hidden="true" set:html={flags[lang]} />
+          <span>{langNames[lang]}</span>
+          <svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+        </summary>
+        <ul>
+          {langs.map((l) => (
+            <li><a href={to(l)} lang={l} hreflang={l} aria-current={l === lang ? 'true' : undefined}>
+              <svg class="flag" viewBox="0 0 24 16" width="22" height="15" aria-hidden="true" set:html={flags[l]} />
+              <span>{langNames[l]}</span>
+              {l === lang && <svg class="tick" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>}
+            </a></li>
+          ))}
+        </ul>
+      </details>
       </div>
     </div>
   </div>
@@ -85,4 +99,8 @@ const legal = [
   sys.addEventListener('change', () => { if (get() === 2) paint(2); });
   addEventListener('themesync', mark);
   mark();
+  // language dropdown: close on outside click or Escape
+  const dd = document.querySelector<HTMLDetailsElement>('.lang-dd');
+  document.addEventListener('click', (e) => { if (dd?.open && !dd.contains(e.target as Node)) dd.open = false; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && dd?.open) { dd.open = false; dd.querySelector('summary')?.focus(); } });
 </script>

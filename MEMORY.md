@@ -1,9 +1,9 @@
 # Project memory
-Last update: 2026-11-29 (zip 37)
+Last update: 2026-11-29 (zip 38)
 
 ## Owner
 - Talks in Hinglish, short requests, often with typos. Uses PC, phone and tablet matter.
-- Zip file names: `blasenspass (N).zip`, N goes up by 1 with each new zip (current: 37)
+- Zip file names: `blasenspass (N).zip`, N goes up by 1 with each new zip (current: 38)
 - Plan: micro niche "Bubble Shooter" web game; English first, then other languages on other domains/folders; beginner to advanced.
 - Free, no login, no download, hosted on GitHub Pages. Will supply own custom sounds later.
 
@@ -34,6 +34,7 @@ Last update: 2026-11-29 (zip 37)
 
 - Zip 18: owner does not want people to see it is Astro or read the game code. `astro.config.mjs`: assets folder is `/static/` (not `/_astro/`), all file names are neutral hashes (no "astro" anywhere in `dist`), and the small integration `protectGame` obfuscates the game script after build (found by its storage key `spielstand`; bootstrap chunk is left alone) with `javascript-obfuscator` (devDependency, light settings so the game stays fast). Tested in headless Chrome: game loads and shoots, no console errors. If the storage key in `game.ts` is ever renamed, update the check in `protectGame`. Not 100% hiding: browser JS can never be fully secret, and source in a public GitHub repo is readable.
 
+- Zip 38: footer language switch is now a dropdown with SVG flags (`.lang-dd`, `<details>`, opens upwards, closes on outside click/Esc). Flags in `src/lib/flags.ts` (add one per new language).
 - Zip 37: theme switch Dark / System / Light in the footer (`.theme-switch`, script in `Footer.astro`). Same setting as Customize: `custom.mode` 0 dark, 1 light, 2 system (new, `CZ_MAX.mode:3`; `isL()` in game.ts follows `prefers-color-scheme`). Footer writes localStorage and fires `themechange`; game fires `themesync` from `applyCfg()` so footer highlight follows Customize. Head script in `BaseLayout.astro` handles mode 2. Customize label renamed to Appearance.
 - Zip 36: 3-column footer (brand+social / Explore / Legal + bottom bar with © year and language switcher) in `Footer.astro`, styles at end of `site.css`. New pages about, privacy-policy, terms, cookie-policy (`InfoPage.astro`, text in `ft` + `info` keys of each language file, wrappers in pages/de/fr). `src/lib/site.ts` holds `CONTACT_EMAIL` and `SOCIAL` urls: empty = hidden in footer. Owner must fill them. Legal texts are short drafts (no tracking, local storage only, GitHub Pages hosting): owner should review.
 - Zip 35: navbar "Customize" tab is rendered only on the game/home page (`page === ''` in `Navbar.astro`); other pages no longer show it.

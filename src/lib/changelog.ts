@@ -3,6 +3,10 @@
 export type ChangeType = 'new' | 'improved' | 'fixed';
 export interface Change { date: string; type: ChangeType; en: string; de: string; fr: string }
 export const changes: Change[] = [
+  { date: "2026-11-29", type: "improved",
+    en: "New language dropdown with flags in the footer.",
+    de: "Neues Sprach-Dropdown mit Flaggen im Footer.",
+    fr: "Nouveau menu de langue avec drapeaux dans le pied de page." },
   { date: "2026-11-29", type: "new",
     en: "Dark, System and Light mode switch in the footer. It is the same setting as in Customize, which now also has System.",
     de: "Dunkel-, System- und Hell-Modus im Footer umschaltbar. Es ist dieselbe Einstellung wie unter Anpassen, wo es jetzt auch System gibt.",
