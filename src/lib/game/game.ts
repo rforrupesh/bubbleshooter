@@ -270,7 +270,8 @@ if(lost.length){pops.push({x:MID,y:HEIGHT-360,s:tr.dropBonus+lost.length*30,size
 pops.push({x:MID,y:HEIGHT-300,s:tr.powerNames[POWERS.indexOf(type)]+'  +'+(score-s0),size:34,t:0});turnEnd()}
 function step(){if(!ball)return;
 if(ball.fuse!=null){trail=[];ball.fuse-=fs;if(ball.fuse<=0)boom();return}
-acc+=SHOT_STEPS*fs;const n=Math.floor(acc);acc-=n;for(let i=0;i<n&&ball;i++){const dx=ball.dx;move(ball);if(dx!==ball.dx)play('bounce');
+// Rocket and Fire fly slower than a normal shot so the pops and melting can be seen
+acc+=(ball.power==='row'?7:ball.power==='color'?5:SHOT_STEPS)*fs;const n=Math.floor(acc);acc-=n;for(let i=0;i<n&&ball;i++){const dx=ball.dx;move(ball);if(dx!==ball.dx)play('bounce');
 if(ball.power==='row'||ball.power==='color'){burn();if(ball.y<-R*2)endPierce();continue}
 if(hit(ball.x,ball.y))land()}
 if(ball){trail.push([ball.x,ball.y]);if(trail.length>8)trail.shift()}else trail=[]}
