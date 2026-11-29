@@ -102,3 +102,5 @@ Last update: 2026-11-28 (zip 33)
 - Custom sounds in `sounds/` (under `public/sounds/`, path must include the base path on project sites)
 
 - Aiming tick sound removed: `aimSound()` now only aims/clears toasts. `play('aim')` is still used for the score count-up tick in `celebrate()`.
+
+- Falling (dropped) bubbles now pop with sound when they reach the red line (in the `f.fall` branch of the effects loop); before they fell off screen silently.

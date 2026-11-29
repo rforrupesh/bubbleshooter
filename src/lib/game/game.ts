@@ -227,7 +227,10 @@ const wr=Math.min(1,f.t/18);if(wr<1){x.globalAlpha=1-wr;x.lineWidth=9*(1-wr)+1;x
 else if(f.blast==='row'){const h=10*(1-k)+2;x.shadowColor='#35d0ff';x.fillStyle='#fff';x.fillRect(0,f.y-h,W,h*2)}
 else{x.shadowColor=x.strokeStyle='#e9b8ff';x.lineWidth=3;if(f.t<14)f.pts.forEach(([u,v])=>{x.beginPath();x.moveTo(f.x,f.y);x.lineTo((f.x+u)/2+(Math.random()-.5)*20,(f.y+v)/2+(Math.random()-.5)*20);x.lineTo(u,v);x.stroke()})}
 x.restore();return f.t<life}
-if(f.fall){f.vy+=.4*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;dot(f.x,f.y,f.col);return f.y<HEIGHT+40}
+if(f.fall){const ly=R+(LIMIT-1)*H-R+2,y0=f.y;f.vy+=.4*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;
+// falling bubble touches the red line: it pops there, with sound
+if(y0<ly&&f.y>=ly){fx.push({x:f.x,y:ly,col:f.col,glow:false,t:0});play('pop');return false}
+dot(f.x,f.y,f.col);return f.y<HEIGHT+40}
 if(f.t<0){dot(f.x,f.y,f.col);if(f.glow&&f.t>-10&&!LOW)halo(f);return true}
 const [px,py,c]=[f.x,f.y,COLORS[f.col]],ps=(LOW||fx.length>45)?3:popStyle();
 if(ps===3){const k=Math.min(1,f.t/12);x.save();x.globalAlpha=1-k;dot(px,py,f.col,(R-1)*(1-k*.5));x.restore();return f.t<12}
