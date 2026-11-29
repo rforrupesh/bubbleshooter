@@ -33,7 +33,7 @@ let volume=1,vib=true;
 try{volume=localStorage.getItem('laut')===null?1:+localStorage.getItem('laut');vib=localStorage.getItem('vibra')!=='0'}catch(e){}
 // Vibration patterns in ms (Android; iOS Safari has no vibration API)
 const BUZZ={shoot:12,bounce:8,pop:18,drop:35,over:[90,60,180],win:[60,40,60,40,160],boom:[60,30,120,30,220]};
-const CAN_VIB=!!navigator.vibrate&&navigator.maxTouchPoints>0&&(navigator.userAgentData?navigator.userAgentData.mobile:/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent));
+const CAN_VIB=!!navigator.vibrate&&navigator.maxTouchPoints>0&&matchMedia('(pointer:coarse)').matches&&(navigator.userAgentData?navigator.userAgentData.mobile:/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent));
 function buzz(n,wait){const p=BUZZ[n];if(!vib||!p||!CAN_VIB)return;setTimeout(()=>{try{navigator.vibrate(p)}catch(e){}},wait*1000)}
 // Background music: own generated loop. Custom file: set MUSIC, e.g. 'sounds/music.mp3'
 const MUSIC='';
