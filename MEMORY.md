@@ -111,3 +111,4 @@ Last update: 2026-11-28 (zip 33)
 - Customize tabs split like pickerwheel (specific names): Sound / Difficulty / Bubbles / Background / Effects / Aim Guide / Controls / Display (+ Actions = footer buttons). Names in `cz.secs` (9 entries incl. Actions); rows grouped in `Game.astro` (`bubbles, bgs, fx, aimT, ctrlT`). Reduced Motion now sits in Effects; Dark mode, fullscreen, UI scale in Display.
 
 - Vibration setting is shown only on real mobile/touch devices (`CAN_VIB`: navigator.vibrate + touch points + mobile UA). Desktop Chrome has vibrate() but no motor, so it is hidden there.
+- Left-Handed Mode row is hidden on mouse-only devices (no touch / no coarse pointer), same idea as vibration.

@@ -387,6 +387,8 @@ const vs=$('vol');vs.value=Math.round(volume*100);
 vs.oninput=()=>{volume=vs.value/100;if(bus)bus.gain.value=volume*2.5;store('laut',volume);musicUpdate()};
 vs.onchange=()=>{unlock();play('pop')};
 // Desktop Chrome has navigator.vibrate but cannot vibrate: show the setting only on real touch phones/tablets
+// Left-handed layout is for thumbs: hide it on mouse-only devices (PC)
+if(!(navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches)){const r=$('row-left');if(r){r.hidden=true;r.style.display='none'}}
 if(!CAN_VIB){$('vibrow').hidden=true;$('vibrow').style.display='none'}
 // Customize panel
 const SELK=['theme','colors','bg','cannon','size','glow','pop','particles','shake','speed','mode','ui'],TOGK=['aim','nextv','traj','left','cb','reduce'];
