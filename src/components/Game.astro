@@ -58,7 +58,6 @@ const ctrlT: [string, string][] = [['left', c.left], ['cb', c.cb]];
 <div class="g-row"><label for="vol">{t.volume}</label><input type="range" id="vol" min="0" max="100" step="5"></div>
 <div class="g-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>{t.music}</span><button class="sw" id="mus" aria-label={t.music}></button></div>
 <div class="g-row" id="vibrow"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="18" rx="2"/><path d="M4 9v6M20 9v6"/></svg>{t.vibration}</span><button class="sw" id="vib" aria-label={t.vibration}></button></div>
-<div class="g-row" id="vibrow"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="18" rx="2"/><path d="M4 9v6M20 9v6"/></svg>{t.vibration}</span><button class="sw" id="vib" aria-label={t.vibration}></button></div>
 </details>
 <details class="sec"><summary><span class="sl"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS['diff']} />{c.secs[1]}</span></summary>
 <div class="g-row"><label for="level"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS.diff} />{c.diff}</label><select id="level"><option value="easy">{t.easy}</option><option value="medium" selected>{t.medium}</option><option value="hard">{t.hard}</option></select></div>

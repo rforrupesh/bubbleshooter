@@ -3,6 +3,10 @@
 export type ChangeType = 'new' | 'improved' | 'fixed';
 export interface Change { date: string; type: ChangeType; en: string; de: string; fr: string }
 export const changes: Change[] = [
+  { date: "2026-11-29", type: "fixed",
+    en: "Score and high score on the top bar now always update on phones, even if the browser cannot play the little bounce animation.",
+    de: "Punkte und Rekord in der oberen Leiste werden auf Handys jetzt immer aktualisiert, auch wenn der Browser die kleine Hüpf-Animation nicht abspielen kann.",
+    fr: "Le score et le record de la barre du haut se mettent maintenant toujours à jour sur mobile, même si le navigateur ne peut pas jouer la petite animation." },
   { date: "2026-11-29", type: "new",
     en: "New power styles: the Rocket flies straight and pops everything on its way, the Fire melts bubbles with a fire sound, the Bomb sticks to the board and then explodes.",
     de: "Neue Power-Stile: Die Rakete fliegt geradeaus und lässt alles auf dem Weg platzen, das Feuer schmilzt Blasen mit Feuer-Sound, die Bombe bleibt am Spielfeld hängen und explodiert dann.",

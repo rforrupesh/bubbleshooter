@@ -84,7 +84,7 @@ const cols=[...Array(L().colors).keys()].sort(()=>Math.random()-.5),pad=(COLS-10
 PATTERNS[k].forEach(str=>{const a=[...str].map(ch=>ch==='.'?null:cols[ch.charCodeAt(0)-97]);grid.push([...Array(pad).fill(null),...a,...Array(pad).fill(null)])});return k}
 function start(){curPower=null;cd={...CD};mile=maxStreak=maxDrop=0;badges=[];clearToasts();record=best;beaten=false;hideParty();started=true;shift=0;newBoard(Math.random()<.5);cur=pick();next=pick();ball=null;fx=[];trail=[];pops=[];bumps={};slide=shake=recoil=0;load=0;snap=null;shots=score=streak=miss=0;grace=2;over=false;paused=false;hud();pauseLabel();save()}
 function hud(){if(score>best){best=score;try{localStorage.setItem('rekord',best)}catch(e){}}
-const e=document.getElementById('p'),up=score>shown,t=()=>{shown=score<shown?score:shown+Math.ceil((score-shown)/8);e.textContent=shown;if(shown!=score)requestAnimationFrame(t)};if(up)e.animate([{transform:'scale(1.35)'},{transform:'scale(1)'}],220);t();document.getElementById('r').textContent=best;
+const e=document.getElementById('p'),up=score>shown,t=()=>{shown=score<shown?score:shown+Math.ceil((score-shown)/8);e.textContent=shown;if(shown!=score)(window.requestAnimationFrame||setTimeout)(t)};document.getElementById('r').textContent=best;if(up){try{e.animate([{transform:'scale(1.35)'},{transform:'scale(1)'}],220)}catch(_){}}t();
 if(!beaten&&record>0&&score>record){beaten=true;queueParty()}
 checkMile();
 const n=record-score+1,gap=document.getElementById('gap'),hi=document.querySelector('.g-card.hi');
