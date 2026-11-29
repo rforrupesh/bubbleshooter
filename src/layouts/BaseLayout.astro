@@ -34,7 +34,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
 <html lang={lang} data-bs-theme="dark">
   <head>
     <meta charset="utf-8" />
-    <script is:inline>try{var c=JSON.parse(localStorage.getItem("custom")||"{}"),d=document.documentElement,L=c.mode===1;if(L)d.setAttribute("data-bs-theme","light");var B=L?["linear-gradient(#e6f1ff,#bcd5f3)","linear-gradient(#bdeefa,#8fd0e8)","linear-gradient(#d3f3de,#9fd9b5)","linear-gradient(#f6d9ee,#dcb8ea)","linear-gradient(#e9ecf2,#c5cbd8)","linear-gradient(#e2d8fb,#bfaeea)"]:["linear-gradient(#173253,#0d1a33)","linear-gradient(#0e7c9b,#04243a)","linear-gradient(#1f6b45,#0a2a1c)","linear-gradient(#8a2f6b,#2a1038)","linear-gradient(#0b0b12,#000)","linear-gradient(#3b1f7a,#150a33)"];if(B[c.bg|0])d.style.setProperty("--cv-bg",B[c.bg|0])}catch(e){}</script>
+    <script is:inline>try{var c=JSON.parse(localStorage.getItem("custom")||"{}"),d=document.documentElement,L=c.mode===1||(c.mode===2&&matchMedia("(prefers-color-scheme: light)").matches);if(L)d.setAttribute("data-bs-theme","light");var B=L?["linear-gradient(#e6f1ff,#bcd5f3)","linear-gradient(#bdeefa,#8fd0e8)","linear-gradient(#d3f3de,#9fd9b5)","linear-gradient(#f6d9ee,#dcb8ea)","linear-gradient(#e9ecf2,#c5cbd8)","linear-gradient(#e2d8fb,#bfaeea)"]:["linear-gradient(#173253,#0d1a33)","linear-gradient(#0e7c9b,#04243a)","linear-gradient(#1f6b45,#0a2a1c)","linear-gradient(#8a2f6b,#2a1038)","linear-gradient(#0b0b12,#000)","linear-gradient(#3b1f7a,#150a33)"];if(B[c.bg|0])d.style.setProperty("--cv-bg",B[c.bg|0])}catch(e){}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />

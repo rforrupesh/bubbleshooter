@@ -277,7 +277,7 @@ if(hit(ball.x,ball.y))land()}
 if(ball){trail.push([ball.x,ball.y]);if(trail.length>8)trail.shift()}else trail=[]}
 const SHADE=['#b81f35','#0f64c4','#1f9e3d','#c98a00','#7b2cbf','#c85f00'];
 // ---- Customize: settings are saved in localStorage 'custom' and applied live ----
-const CZ_MAX={theme:5,colors:5,bg:13,cannon:5,size:3,glow:3,pop:4,particles:4,shake:4,speed:3,mode:2,ui:3,aim:2,nextv:2,traj:2,left:2,cb:2,reduce:2};
+const CZ_MAX={theme:5,colors:5,bg:13,cannon:5,size:3,glow:3,pop:4,particles:4,shake:4,speed:3,mode:3,ui:3,aim:2,nextv:2,traj:2,left:2,cb:2,reduce:2};
 const CZ_DEF={theme:0,colors:0,bg:0,cannon:0,size:1,glow:0,pop:0,particles:2,shake:2,speed:1,mode:0,ui:1,aim:1,nextv:1,traj:1,left:0,cb:0,reduce:matchMedia('(prefers-reduced-motion:reduce)').matches?1:0};
 const cfg={...CZ_DEF};
 try{const d=JSON.parse(localStorage.getItem('custom')||'{}');for(const k in CZ_MAX)if(Number.isInteger(d[k])&&d[k]>=0&&d[k]<CZ_MAX[k])cfg[k]=d[k]}catch(e){}
@@ -290,7 +290,8 @@ const PALS=[null,
 const CBPAL={c:['#E69F00','#56B4E9','#009E73','#F0E442','#0072B2','#D55E00'],s:['#a06e00','#2a82b8','#006446','#b0a620','#004a80','#8f3d00']};
 const COLOR0={c:COLORS.slice(),s:SHADE.slice()};
 // canvas uses light ink only on the plain light backgrounds; wallpapers and own images are dark-ish
-const LC=()=>cfg.mode===1&&cfg.bg<6;
+const SYSL=matchMedia('(prefers-color-scheme:light)'),isL=()=>cfg.mode===1||(cfg.mode===2&&SYSL.matches);
+const LC=()=>isL()&&cfg.bg<6;
 const INK=()=>LC()?'#10223f':'#fff';
 const BGL=['linear-gradient(#e6f1ff,#bcd5f3)','linear-gradient(#bdeefa,#8fd0e8)','linear-gradient(#d3f3de,#9fd9b5)','linear-gradient(#f6d9ee,#dcb8ea)','linear-gradient(#e9ecf2,#c5cbd8)','linear-gradient(#e2d8fb,#bfaeea)'];
 const WALL=['radial-gradient(60% 45% at 20% 12%,#27e6a5aa,transparent),radial-gradient(55% 40% at 88% 30%,#7a5cffa0,transparent),linear-gradient(#071a2f,#0b1030)',
@@ -300,7 +301,7 @@ const WALL=['radial-gradient(60% 45% at 20% 12%,#27e6a5aa,transparent),radial-gr
 'radial-gradient(90% 50% at 50% 115%,#37d9b0cc,transparent),radial-gradient(60% 30% at 20% 100%,#1fa8c9aa,transparent),linear-gradient(#0c3b46,#08202c)',
 'radial-gradient(1.6px 1.6px at 12% 20%,#fff,transparent),radial-gradient(1.2px 1.2px at 33% 55%,#fff,transparent),radial-gradient(1.6px 1.6px at 62% 12%,#fff,transparent),radial-gradient(1.2px 1.2px at 80% 44%,#fff,transparent),radial-gradient(1.4px 1.4px at 48% 82%,#fff,transparent),radial-gradient(1.2px 1.2px at 90% 90%,#fff,transparent),linear-gradient(#0a0f24,#02030a)'];
 let bgImg=null;try{bgImg=localStorage.getItem('bgimg')}catch(e){}
-const bgCss=()=>{const i=cfg.bg;if(i===12)return bgImg?'linear-gradient(#050a1966,#050a1966),url('+bgImg+') center/cover no-repeat':BGS[0];return i>=6?WALL[i-6]:(cfg.mode===1?BGL:BGS)[i]};
+const bgCss=()=>{const i=cfg.bg;if(i===12)return bgImg?'linear-gradient(#050a1966,#050a1966),url('+bgImg+') center/cover no-repeat':BGS[0];return i>=6?WALL[i-6]:(isL()?BGL:BGS)[i]};
 const BGS=['linear-gradient(#173253,#0d1a33)','linear-gradient(#0e7c9b,#04243a)','linear-gradient(#1f6b45,#0a2a1c)','linear-gradient(#8a2f6b,#2a1038)','linear-gradient(#0b0b12,#000)','linear-gradient(#3b1f7a,#150a33)'];
 const CANNONS=[['#46598f','#ffd23f','#2e3f70'],['#d4a017','#fff3b0','#8a6508'],['#0b1226','#3ee6ff','#0b1226'],['#ff6bd6','#ffffff','#b8399a'],['#9aa7b8','#e8eef7','#5b6778']];
 const SZ=[.85,1,1.08],GLOW=[0,6,14],PKS=[0,.5,1,2],SKS=[0,.5,1,1.6],ASP=[.7,1,1.4];
@@ -436,9 +437,11 @@ if(!CAN_VIB){$('vibrow').hidden=true;$('vibrow').style.display='none'}
 // Customize panel
 const SELK=['theme','colors','bg','cannon','size','glow','pop','particles','shake','speed','mode','ui'],TOGK=['aim','nextv','traj','left','cb','reduce'];
 function applyCfg(){applyPalette();cv.style.background=bgCss();const br=$('bgimgrow');if(br)br.style.display=cfg.bg===12?'flex':'none';
-root.classList.toggle('light',cfg.mode===1);document.documentElement.setAttribute('data-bs-theme',cfg.mode===1?'light':'dark');root.classList.toggle('lefty',!!cfg.left);root.classList.toggle('reduce',!!cfg.reduce);
+root.classList.toggle('light',isL());document.documentElement.setAttribute('data-bs-theme',isL()?'light':'dark');dispatchEvent(new Event('themesync'));root.classList.toggle('lefty',!!cfg.left);root.classList.toggle('reduce',!!cfg.reduce);
 root.style.setProperty('--ui',[.85,1,1.2][cfg.ui]);
 SELK.forEach(k=>$('z-'+k).value=cfg[k]);TOGK.forEach(k=>sw('z-'+k,!!cfg[k]));fit()}
+addEventListener('themechange',()=>{try{const m=JSON.parse(localStorage.getItem('custom')||'{}').mode;if(Number.isInteger(m)&&m>=0&&m<3)cfg.mode=m}catch(e){}applyCfg()});
+SYSL.addEventListener('change',()=>{if(cfg.mode===2)applyCfg()});
 SELK.forEach(k=>$('z-'+k).onchange=e=>{cfg[k]=+e.target.value;saveCfg();applyCfg();if(k==='bg'&&cfg.bg===12&&!bgImg)$('bgfile').click()});
 // own background image: shrunk to max 1000 px and kept in this browser only
 $('bgpick').onclick=()=>$('bgfile').click();

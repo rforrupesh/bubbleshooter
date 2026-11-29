@@ -35,3 +35,8 @@ body { background: var(--site-bg); color: var(--bs-body-color); }
 .site-footer .foot-social { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--nav-line); color: var(--bs-body-color); transition: background-color .15s, color .15s; }
 .site-footer .foot-social:hover, .site-footer .foot-social:focus-visible { background: #52ecff24; color: #52ecff; }
 .site-footer .foot-bottom { border-color: var(--nav-line) !important; }
+.site-footer .theme-switch { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--nav-line); }
+.site-footer .theme-switch button { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; color: var(--bs-body-color); opacity: .75; padding: 5px 12px; border-radius: 999px; font-size: .82rem; transition: background-color .15s, opacity .15s; }
+.site-footer .theme-switch button:hover { opacity: 1; }
+.site-footer .theme-switch button.on { background: #52ecff2e; color: #52ecff; opacity: 1; }
+[data-bs-theme=light] .site-footer .theme-switch button.on { background: #0a6a8c1f; color: #0a6a8c; }

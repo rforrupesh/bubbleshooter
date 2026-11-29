@@ -291,7 +291,8 @@ const fr: Strings = {
       ],
       "mode": [
         "Sombre",
-        "Clair"
+        "Clair",
+        "Système"
       ]
     },
     "theme": "Thème des bulles",
@@ -311,7 +312,7 @@ const fr: Strings = {
     "cb": "Mode daltonien",
     "diff": "Difficulté",
     "reduce": "Mouvement réduit",
-    "mode": "Mode sombre",
+    "mode": "Apparence",
     "ui": "Taille de l'interface",
     "bgPick": "Choisir une image",
     "bgClear": "Supprimer l'image",

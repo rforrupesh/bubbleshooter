@@ -291,7 +291,8 @@ const de: Strings = {
       ],
       "mode": [
         "Dunkel",
-        "Hell"
+        "Hell",
+        "System"
       ]
     },
     "theme": "Blasen-Design",
@@ -311,7 +312,7 @@ const de: Strings = {
     "cb": "Farbenblind-Modus",
     "diff": "Schwierigkeit",
     "reduce": "Weniger Bewegung",
-    "mode": "Dunkelmodus",
+    "mode": "Darstellung",
     "ui": "Oberflächengröße",
     "bgPick": "Bild wählen",
     "bgClear": "Bild entfernen",

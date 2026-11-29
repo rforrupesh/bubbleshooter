@@ -291,7 +291,8 @@ const en = {
       ],
       "mode": [
         "Dark",
-        "Light"
+        "Light",
+        "System"
       ]
     },
     "theme": "Bubble Theme",
@@ -311,7 +312,7 @@ const en = {
     "cb": "Color-Blind Mode",
     "diff": "Difficulty",
     "reduce": "Reduced Motion",
-    "mode": "Dark Mode",
+    "mode": "Appearance",
     "ui": "UI Scale",
     "bgPick": "Choose image",
     "bgClear": "Remove image",

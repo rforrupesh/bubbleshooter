@@ -7,6 +7,11 @@ const { lang, t, page, alt } = Astro.props;
 const to = (l: Lang) => href(l, alt ? (alt[l] ?? 'blog') : page);
 const year = new Date().getFullYear();
 const f = t.ft;
+const modes: [number, string, string][] = [
+  [0, t.cz.o.mode[0], '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>'],
+  [2, t.cz.o.mode[2], '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>'],
+  [1, t.cz.o.mode[1], '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'],
+];
 const social = SOCIAL.filter((s) => s.url);
 const explore = [
   { label: f.about, url: href(lang, PAGES.about) },
@@ -47,9 +52,37 @@ const legal = [
     </div>
     <div class="foot-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 mt-4 pt-3 border-top">
       <p class="text-body-secondary small mb-0">© {year} {t.name}. {f.rights}</p>
+      <div class="d-flex flex-column flex-sm-row align-items-center gap-3">
+      <div class="theme-switch" role="group" aria-label={t.cz.mode}>
+        {modes.map(([v, label, icon]) => (
+          <button type="button" data-mode={v} aria-pressed="false" title={label}>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icon} /><span>{label}</span>
+          </button>
+        ))}
+      </div>
       <ul class="list-inline small mb-0" aria-label={t.language}>
         {langs.map((l) => <li class="list-inline-item"><a class:list={['link-secondary', { 'fw-bold': l === lang }]} href={to(l)} lang={l} hreflang={l} aria-current={l === lang ? 'true' : undefined}>{langNames[l]}</a></li>)}
       </ul>
+      </div>
     </div>
   </div>
 </footer>
+
+<script>
+  // Dark / System / Light: same setting as Customize (localStorage "custom".mode: 0 dark, 1 light, 2 system)
+  const KEY = 'custom';
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('.theme-switch button')];
+  const read = (): Record<string, unknown> => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; } };
+  const get = () => { const m = read().mode; return m === 1 || m === 2 ? (m as number) : 0; };
+  const sys = matchMedia('(prefers-color-scheme: light)');
+  const paint = (m: number) => document.documentElement.setAttribute('data-bs-theme', m === 1 || (m === 2 && sys.matches) ? 'light' : 'dark');
+  const mark = () => { const m = get(); btns.forEach((b) => { const on = +b.dataset.mode! === m; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }); };
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const d = read(); d.mode = +b.dataset.mode!;
+    try { localStorage.setItem(KEY, JSON.stringify(d)); } catch {}
+    paint(d.mode as number); mark(); dispatchEvent(new Event('themechange'));
+  }));
+  sys.addEventListener('change', () => { if (get() === 2) paint(2); });
+  addEventListener('themesync', mark);
+  mark();
+</script>

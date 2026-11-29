@@ -4,6 +4,10 @@ export type ChangeType = 'new' | 'improved' | 'fixed';
 export interface Change { date: string; type: ChangeType; en: string; de: string; fr: string }
 export const changes: Change[] = [
   { date: "2026-11-29", type: "new",
+    en: "Dark, System and Light mode switch in the footer. It is the same setting as in Customize, which now also has System.",
+    de: "Dunkel-, System- und Hell-Modus im Footer umschaltbar. Es ist dieselbe Einstellung wie unter Anpassen, wo es jetzt auch System gibt.",
+    fr: "Mode sombre, système et clair à changer dans le pied de page. C’est le même réglage que dans Personnaliser, qui a maintenant aussi Système." },
+  { date: "2026-11-29", type: "new",
     en: "New 3-column footer with About, Blog, Latest Updates, Privacy Policy, Terms and Conditions and Cookie Policy pages.",
     de: "Neuer Footer mit 3 Spalten sowie neuen Seiten: Über uns, Blog, Neueste Updates, Datenschutz, Nutzungsbedingungen und Cookie-Richtlinie.",
     fr: "Nouveau pied de page en 3 colonnes avec les pages À propos, Blog, Dernières nouveautés, Confidentialité, Conditions et Cookies." },
