@@ -108,11 +108,11 @@ const fr: Strings = {
   "cz": {
     "title": "Personnaliser",
     "secs": [
-      "Apparence",
+      "Look",
       "Effets",
-      "Jeu",
-      "Réglages du jeu",
-      "Écran",
+      "Visée & Contrôles",
+      "Son & Niveau",
+      "Affichage",
       "Actions"
     ],
     "prev": "Aperçu",

@@ -108,11 +108,11 @@ const de: Strings = {
   "cz": {
     "title": "Anpassen",
     "secs": [
-      "Aussehen",
+      "Look",
       "Effekte",
-      "Spielweise",
-      "Spieleinstellungen",
-      "Anzeige",
+      "Zielen & Steuerung",
+      "Sound & Level",
+      "Display",
       "Aktionen"
     ],
     "prev": "Vorschau",
