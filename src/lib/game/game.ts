@@ -206,6 +206,7 @@ x.restore();return f.t<40}
 function halo(f){x.save();x.shadowColor='#fff';x.shadowBlur=35;x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(f.x,f.y,R,0,7);x.stroke();x.restore()}
 function pop(r,c,col,wait,glow){const [a,b]=pos(r,c);fx.push({x:a,y:b,col,glow,t:-wait})}
 function drop(r,c,col){const [a,b]=pos(r,c);fx.push({x:a,y:b,col,fall:true,vx:Math.random()*2-1,vy:-2,t:0})}
+let spawn=[];
 function effects(){fx=fx.filter(f=>{f.t+=dt;
 if(f.link)return true;
 if(f.blast){const life=f.blast==='bomb'?62:26,k=f.t/life;x.save();x.globalAlpha=Math.max(0,1-k);x.shadowBlur=30;x.lineCap='round';
@@ -229,7 +230,7 @@ else{x.shadowColor=x.strokeStyle='#e9b8ff';x.lineWidth=3;if(f.t<14)f.pts.forEach
 x.restore();return f.t<life}
 if(f.fall){const ly=R+(LIMIT-1)*H-R+2,y0=f.y;f.vy+=.4*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;
 // falling bubble touches the red line: it pops there, with sound
-if(y0<ly&&f.y>=ly){fx.push({x:f.x,y:ly,col:f.col,glow:false,t:0});play('pop');return false}
+if(y0<ly&&f.y>=ly){spawn.push({x:f.x,y:ly,col:f.col,glow:false,t:0});play('pop');return false}
 dot(f.x,f.y,f.col);return f.y<HEIGHT+40}
 if(f.t<0){dot(f.x,f.y,f.col);if(f.glow&&f.t>-10&&!LOW)halo(f);return true}
 const [px,py,c]=[f.x,f.y,COLORS[f.col]],ps=(LOW||fx.length>45)?3:popStyle();
@@ -241,7 +242,7 @@ const k=(f.t-9)/22,e=1-(1-k)**3;x.save();x.globalAlpha=Math.max(0,1-k);x.strokeS
 x.lineWidth=5*(1-k)+.5;for(let i=0;i<(ps===2?0:6);i++){const g=i*Math.PI/3+f.x;x.beginPath();x.arc(px,py,R*(1+e*.9),g,g+.65*(1-k));x.stroke()}
 const nd=ps===1?0:Math.round((ps===2?14:10)*PK());for(let i=0;i<nd;i++){const g=i*Math.PI*2/nd+f.y,d=R*.5+e*(i%2?42:28)*(ps===2?1.4:1),u=px+Math.cos(g)*d,v=py+Math.sin(g)*d+k*k*22;
 x.fillStyle=x.strokeStyle=i%3?c:'#fff';if(ps===2){const z=(i%2?6:4)*(1-k)+1;x.lineWidth=1.8;x.beginPath();x.moveTo(u-z,v);x.lineTo(u+z,v);x.moveTo(u,v-z);x.lineTo(u,v+z);x.stroke()}else{x.beginPath();x.arc(u,v,(i%2?4:2.5)*(1-k)+.5,0,7);x.fill()}}
-x.restore();return f.t<31})}
+x.restore();return f.t<31});if(spawn.length)fx.push(...spawn.splice(0))}
 function step(){if(!ball)return;acc+=SHOT_STEPS*fs;const n=Math.floor(acc);acc-=n;for(let i=0;i<n&&ball;i++){const dx=ball.dx;move(ball);if(dx!==ball.dx)play('bounce');if(hit(ball.x,ball.y))land()}
 if(ball){trail.push([ball.x,ball.y]);if(trail.length>8)trail.shift()}else trail=[]}
 const SHADE=['#b81f35','#0f64c4','#1f9e3d','#c98a00','#7b2cbf','#c85f00'];
