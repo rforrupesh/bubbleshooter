@@ -1,4 +1,4 @@
-:root { --nav-h: 56px; }
+:root { --nav-h: 64px; }
 [data-bs-theme=dark] { --site-bg:#070d1c; --nav-bg:#0a1428; --nav-line:#ffffff22; }
 [data-bs-theme=light] { --site-bg:#eef4fc; --nav-bg:#ffffff; --nav-line:#10223f22; --bs-body-color:#10223f; --bs-body-bg:#eef4fc; }
 body { background: var(--site-bg); color: var(--bs-body-color); }
@@ -8,3 +8,20 @@ body { background: var(--site-bg); color: var(--bs-body-color); }
 }
 .post { line-height: 1.7; }
 .post h2 { font-size: 1.35rem; margin-top: 1.8rem; }
+
+/* navbar: brand left, links right with icons, hover/active fill (like Picker Wheel) */
+.site-nav .navbar-brand { font-size: 1.35rem; letter-spacing: -.01em; }
+.site-nav .nav-link { display: flex; align-items: center; gap: 8px; height: var(--nav-h); padding: 0 16px; font-weight: 500; transition: background-color .15s, color .15s; }
+.site-nav .nav-ic { flex: none; vertical-align: 0; }
+.site-nav .nav-link:hover, .site-nav .nav-link:focus-visible { background: #52ecff24; color: #7fe6ff; }
+.site-nav .nav-link.active { background: #52ecff1a; color: #7fe6ff; box-shadow: inset 0 -3px 0 #52ecff; }
+.site-nav .nav-accent { background: #3ddc8433; color: #7dffb0; }
+.site-nav .nav-accent:hover { background: #3ddc8455; color: #a6ffc9; }
+[data-bs-theme=light] .site-nav .nav-link:hover, [data-bs-theme=light] .site-nav .nav-link:focus-visible { background: #0a6a8c1a; color: #0a6a8c; }
+[data-bs-theme=light] .site-nav .nav-link.active { background: #0a6a8c14; color: #0a6a8c; box-shadow: inset 0 -3px 0 #0a6a8c; }
+[data-bs-theme=light] .site-nav .nav-accent { background: #d3f5c0; color: #1d6b2a; }
+[data-bs-theme=light] .site-nav .nav-accent:hover { background: #bfeea6; color: #14541f; }
+@media (max-width: 767.98px) {
+  .site-nav .navbar-collapse { padding: 0; }
+  .site-nav .nav-link { height: 52px; padding: 0 20px; border-top: 1px solid var(--nav-line); }
+}

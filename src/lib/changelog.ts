@@ -3,6 +3,10 @@
 export type ChangeType = 'new' | 'improved' | 'fixed';
 export interface Change { date: string; type: ChangeType; en: string; de: string; fr: string }
 export const changes: Change[] = [
+  { date: "2026-11-29", type: "improved",
+    en: "New navigation bar: menu on the right with icons, and a highlight when you hover over an item.",
+    de: "Neue Navigationsleiste: Menü rechts mit Symbolen und Hervorhebung beim Darüberfahren.",
+    fr: "Nouvelle barre de navigation : menu à droite avec icônes et mise en surbrillance au survol." },
   { date: "2026-11-29", type: "new",
     en: "Own background image: pick a picture from your device (stays on your device only).",
     de: "Eigenes Hintergrundbild: Wähle ein Bild von deinem Gerät (bleibt nur auf deinem Gerät).",
