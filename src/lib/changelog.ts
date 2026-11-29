@@ -3,6 +3,10 @@
 export type ChangeType = 'new' | 'improved' | 'fixed';
 export interface Change { date: string; type: ChangeType; en: string; de: string; fr: string }
 export const changes: Change[] = [
+  { date: "2026-11-29", type: "new",
+    en: "New signature sound: every pop is a soft musical bloop, and combos climb a scale like a xylophone. New start jingle, win and game over motifs.",
+    de: "Neuer Signature-Sound: Jedes Platzen ist ein weicher musikalischer Ton, Kombos steigen wie bei einem Xylophon die Tonleiter hinauf. Neue Start-, Sieg- und Game-Over-Melodien.",
+    fr: "Nouveau son signature : chaque éclatement est une note douce, et les combos montent la gamme comme un xylophone. Nouveaux jingles de départ, de victoire et de fin de partie." },
   { date: "2026-11-29", type: "improved",
     en: "New menu: Play, Customize, Daily, Blog, About, and a More menu with How to Play, Updates, Feedback and FAQ. New FAQ and Feedback pages.",
     de: "Neues Menü: Spielen, Anpassen, Täglich, Blog, Über uns und ein Mehr-Menü mit Spielanleitung, Updates, Feedback und FAQ. Neue FAQ- und Feedback-Seiten.",

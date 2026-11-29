@@ -23,7 +23,7 @@ cv.width=W;cv.height=HEIGHT;
 let fx=[],trail=[];
 let pops=[],bumps={},slide=0,shake=0,recoil=0,load=1;
 // Custom sounds: put files in public/sounds/ and enter the path, e.g. shoot:'sounds/shoot.mp3'. Empty = test tone.
-const SOUNDS={aim:'',shoot:'',bounce:'',pop:'',drop:'',stick:'',over:'',win:'',boom:'',fire:'',rocket:''};
+const SOUNDS={logo:'',aim:'',shoot:'',bounce:'',pop:'',drop:'',stick:'',over:'',win:'',boom:'',fire:'',rocket:''};
 // [start frequency, end frequency, duration in s, waveform]
 const TONES={aim:[900,750,.03,'square',.04],shoot:[300,700,.12,'triangle'],bounce:[500,400,.05,'sine'],pop:[600,1100,.09,'sine'],drop:[500,120,.35,'triangle'],stick:[220,160,.06,'sine'],over:[300,70,.7,'sawtooth'],win:[500,1200,.6,'triangle'],boom:[220,35,.9,'sawtooth',.3],fire:[2400,500,.45,'noise',.5],rocket:[600,3200,.7,'noise',.4]};
 let ac,bus,mute=false;
@@ -48,9 +48,21 @@ setInterval(()=>{if(MUSIC||!music||document.hidden||!ac||ac.state!=='running')re
 if(beatTime<ac.currentTime)beatTime=ac.currentTime+.05;
 while(beatTime<ac.currentTime+.3){const i=beat%16;if(TUNE[i])note(TUNE[i],beatTime,.4,'triangle',.025);if(i%4==0)note(BASS[i/4],beatTime,1,'sine',.05);beat++;beatTime+=.27}},100);
 const PL={};let act=0;
-function play(n,wait=0){if(!wait){const t=performance.now();if(t-(PL[n]||0)<40)return;PL[n]=t}buzz(n,wait);if(mute||volume<=0)return;
+// SIGNATURE SOUND: every pop is a soft pitched "bloop" with a marimba overtone, on a pentatonic scale (same notes as the music).
+// A chain or combo climbs the scale like a xylophone, so good play sounds like a melody. Win / start / game over are short motifs in the same voice.
+const PENTA=[523.25,587.33,659.25,783.99,880],stepHz=k=>PENTA[k%5]*2**(k/5|0);
+function bell(f,t,d,v,chirp){const o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),g2=ac.createGain();o.type=o2.type='sine';
+o.frequency.setValueAtTime(chirp?f*.78:f,t);if(chirp)o.frequency.exponentialRampToValueAtTime(f,t+.035);o2.frequency.value=f*4;
+g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.001,t+d);
+g2.gain.setValueAtTime(v*.25,t);g2.gain.exponentialRampToValueAtTime(.001,t+d*.25);
+act+=2;o.onended=o2.onended=()=>act--;o.connect(g).connect(bus);o2.connect(g2).connect(bus);o.start(t);o2.start(t);o.stop(t+d+.02);o2.stop(t+d*.25+.02)}
+const SIG={pop:(t,k)=>bell(stepHz(Math.min(9,k)),t,.24,.17,true),
+win:t=>[0,2,3,5,7].forEach((k,i)=>bell(stepHz(k),t+i*.085,.6,.13)),
+logo:t=>[0,3,5].forEach((k,i)=>bell(stepHz(k),t+i*.1,.5,.12)),
+over:t=>[659.25,523.25,440].forEach((f,i)=>bell(f,t+i*.16,.55,.11))};
+function play(n,wait=0,k=0){if(!wait){const t=performance.now();if(t-(PL[n]||0)<40)return;PL[n]=t}buzz(n,wait);if(mute||volume<=0)return;
 if(SOUNDS[n]){setTimeout(()=>{const a=new Audio(SOUNDS[n]);a.volume=Math.min(1,volume);a.play().catch(()=>{})},wait*1000);return}
-if(!ac||act>20)return;const [a,b,d,w,vol=.15]=TONES[n],t=ac.currentTime+wait;
+if(!ac||act>20)return;if(SIG[n]){SIG[n](ac.currentTime+wait,k);return}const [a,b,d,w,vol=.15]=TONES[n],t=ac.currentTime+wait;
 if(w==='noise'){// fire crackle / rocket whoosh: filtered noise whose pitch sweeps from a to b
 const len=Math.floor(ac.sampleRate*d),buf=ac.createBuffer(1,len,ac.sampleRate),dd=buf.getChannelData(0);for(let i=0;i<len;i++)dd[i]=(Math.random()*2-1)*(n==='fire'&&Math.random()<.6?.25:1);
 const src=ac.createBufferSource(),fl=ac.createBiquadFilter(),gn=ac.createGain();src.buffer=buf;fl.type='bandpass';fl.Q.value=n==='fire'?.8:1.4;fl.frequency.setValueAtTime(a,t);fl.frequency.exponentialRampToValueAtTime(b,t+d);
@@ -160,7 +172,7 @@ const same=flood([[r,c]],v=>v===col);const start0=score,at=pos(r,c);let m=1;
 if(same.length>=3){miss=0;m=Math.min(5,++streak)*(rnd()<.12?2:1);const glow=same.length>3,chain=spread(r,c,same);
 if(glow){const par={},kid=new Set,sd={},sl={},mid=(s,t)=>[(s[0]+t[0])/2,(s[1]+t[1])/2];chain.forEach(([a,d,f])=>{par[a+','+d]=f;if(f)kid.add(String(f))});
 chain.forEach(([a,d,f],i)=>{if(!f)return;const p=pos(...f),n=pos(a,d),g=par[String(f)],A=g?mid(pos(...g),p):p,k=a+','+d,B=kid.has(k)?mid(p,n):n,s0=g?sd[String(f)]+sl[String(f)]:0,len=Math.hypot(p[0]-A[0],p[1]-A[1])+Math.hypot(B[0]-p[0],B[1]-p[1]);sd[k]=s0;sl[k]=len;fx.push({link:true,A,C:p,B,s0,len,col,s:i*4,t:-i*4})})}
-chain.forEach(([a,d],i)=>{pop(a,d,col,glow?i*4+8:i*3,glow);play('pop',glow?i*.067+.13:i*.05);grid[a][d]=null});score+=same.length*(10+(same.length-3)*5)*m;
+chain.forEach(([a,d],i)=>{pop(a,d,col,glow?i*4+8:i*3,glow);play('pop',glow?i*.067+.13:i*.05,i+(streak-1)*2);grid[a][d]=null});score+=same.length*(10+(same.length-3)*5)*m;
 const top=grid[0].map((_,i)=>[0,i]);const held=new Set(flood(top,()=>true).map(String));const before=score;
 const lost=[];grid.forEach((l,a)=>l.forEach((v,d)=>{if(v!=null&&!held.has(a+','+d))lost.push([a,d,v])}));
 maxStreak=Math.max(maxStreak,streak);maxDrop=Math.max(maxDrop,lost.length);
@@ -192,7 +204,7 @@ const got=[];grid.forEach((l,a)=>l.forEach((v,d)=>{if(v==null)return;const [u,w]
 if(type==='bomb'?Math.hypot(u-ox,w-oy)<BOMBR:hc&&(type==='row'?a===hc[0]:v===grid[hc[0]][hc[1]]))got.push([a,d,v,Math.hypot(u-ox,w-oy)])}));
 got.sort((a,b)=>a[3]-b[3]);
 fx.push({blast:type,rays:Array.from({length:26},()=>({a:Math.random()*Math.PI*2,l:BOMBR*(.8+Math.random()*1.2),w:2.5+Math.random()*3.5,j:14+Math.random()*22})),parts:Array.from({length:NP},(_,i)=>({a:i/NP*Math.PI*2+Math.random()*.3,v:BOMBR*(.6+Math.random()*.9),c:i%6,s:3+Math.random()*4})),x:ox,y:type==='row'&&hc?pos(hc[0],0)[1]:oy,t:0,pts:got.map(([a,d])=>pos(a,d))});
-got.forEach(([a,d,v],i)=>{pop(a,d,v,Math.min(i,20)*2,true);play('pop',Math.min(i,20)*.03);grid[a][d]=null;score+=30});
+got.forEach(([a,d,v],i)=>{pop(a,d,v,Math.min(i,20)*2,true);play('pop',Math.min(i,20)*.03,i>>1);grid[a][d]=null;score+=30});
 const held=new Set(flood(grid[0].map((_,i)=>[0,i]),()=>true).map(String)),lost=[];
 grid.forEach((l,a)=>l.forEach((v,d)=>{if(v!=null&&!held.has(a+','+d))lost.push([a,d,v])}));
 maxDrop=Math.max(maxDrop,lost.length);if(got.length+lost.length>=10)award('big');
@@ -273,7 +285,7 @@ x.restore();return f.t<31});if(spawn.length)fx.push(...spawn.splice(0))}
 function burn(){const T=ball.power,rad=T==='color'?D*1.15:D*.85;if(ball.s0==null){ball.s0=score;ball.n=0}
 if(T==='color'&&(ball.snd=(ball.snd||0)+1)%9===1)play('fire');
 grid.forEach((l,a)=>l.forEach((v,d)=>{if(v==null)return;const [u,w]=pos(a,d);if(Math.hypot(u-ball.x,w-ball.y)>=rad)return;
-if(T==='color'){fx.push({melt:true,x:u,y:w,col:v,t:0});play('fire')}else{pop(a,d,v,0,true);play('pop')}
+if(T==='color'){fx.push({melt:true,x:u,y:w,col:v,t:0});play('fire')}else{pop(a,d,v,0,true);play('pop',0,(a+d)%5)}
 grid[a][d]=null;score+=30;ball.n++;shake=Math.max(shake,5)}))}
 function endPierce(){const p=ball,type=p.power,s0=p.s0??score;ball=null;miss=0;trail=[];
 const held=new Set(flood(grid[0]?grid[0].map((_,i)=>[0,i]):[],()=>true).map(String)),lost=[];
@@ -495,7 +507,7 @@ openBtn.onclick=()=>{unlock();showSheet(!sheetOn)};shade.onclick=()=>showSheet(f
 $('share').onclick=async()=>{const url=location.href.split('#')[0],text=tr.shareText.replace('{score}',String(Math.max(score,0)));
 try{if(navigator.share){await navigator.share({title:tr.name,text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
 try{await navigator.clipboard.writeText(url);toast(tr.linkCopied,'')}catch(e){prompt(tr.share,url)}};
-go.onclick=()=>{unlock();started=true;disarm();setPause(false)};
+go.onclick=()=>{unlock();if(!started)play('logo');started=true;disarm();setPause(false)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){setPause(true);saveNow()}musicUpdate()});addEventListener('pagehide',saveNow);
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='escape')showSheet(false);if(k==='m')showSheet(!sheetOn);if(sheetOn)return;if(k==='p')setPause(!paused);if(k==='s')swap()});
 // fit the board into the free space on phone, tablet and PC
