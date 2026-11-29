@@ -108,7 +108,7 @@ let k;do{k=rnd()*PATTERNS.length|0}while(k===lastPat);lastPat=k;
 const cols=[...Array(L().colors).keys()],pad=(COLS-10)/2;
 for(let i=cols.length-1;i>0;i--){const j=rnd()*(i+1)|0;[cols[i],cols[j]]=[cols[j],cols[i]]}
 PATTERNS[k].forEach(str=>{const a=[...str].map(ch=>ch==='.'?null:cols[ch.charCodeAt(0)-97]);grid.push([...Array(pad).fill(null),...a,...Array(pad).fill(null)])});return k}
-function start(){curPower=null;cd={...CD};mile=maxStreak=maxDrop=0;badges=[];clearToasts();record=daily?dBest():best;beaten=false;hideParty();started=true;shift=0;newBoard(rnd()<.5);cur=pick();next=pick();ball=null;fx=[];trail=[];pops=[];bumps={};slide=shake=recoil=0;load=0;snap=null;shots=score=streak=miss=0;grace=2;over=false;paused=false;hud();pauseLabel();save()}
+function start(){gamePops=0;curPower=null;cd={...CD};mile=maxStreak=maxDrop=0;badges=[];clearToasts();record=daily?dBest():best;beaten=false;hideParty();started=true;shift=0;newBoard(rnd()<.5);cur=pick();next=pick();ball=null;fx=[];trail=[];pops=[];bumps={};slide=shake=recoil=0;load=0;snap=null;shots=score=streak=miss=0;grace=2;over=false;paused=false;hud();pauseLabel();save()}
 function hud(){if(!daily&&score>best){best=score;try{localStorage.setItem('rekord',best)}catch(e){}}dailyUpdate();
 const e=document.getElementById('p'),up=score>shown,t=()=>{shown=score<shown?score:shown+Math.ceil((score-shown)/8);e.textContent=shown;if(shown!=score)(window.requestAnimationFrame||setTimeout)(t)};document.getElementById('r').textContent=daily?Math.max(dBest(),0):best;if(up){try{e.animate([{transform:'scale(1.35)'},{transform:'scale(1)'}],220)}catch(_){}}t();
 if(!beaten&&record>0&&score>record){beaten=true;queueParty()}
@@ -132,13 +132,21 @@ el.hidden=true;void el.offsetWidth;el.querySelector('b').textContent=t[0];el.que
 toastTimer=setTimeout(nextToast,2200)}
 function clearToasts(){clearTimeout(toastTimer);toastTimer=0;toasts=[];document.getElementById('toast').hidden=true}
 // game over summary drawn on the board
+// SMALL WINS FAST, BIG GOAL FAR: early badges fire in the first minute (first pop, 25 pops, 3-combo); a lifetime rank ladder (pops are counted forever in this browser) is the long goal.
+const RANKS=[0,200,1000,3000,8000,20000],rankIdx=v=>RANKS.filter(q=>v>=q).length-1;
+let life=0,gamePops=0;try{life=+localStorage.getItem('pops')||0}catch(e){}
+let lastRank=rankIdx(life);
+function rankText(){const i=rankIdx(life);return i>=RANKS.length-1?tr.rankMax.replace('{r}',tr.ranks[i]):tr.rankLine.replace('{r}',tr.ranks[i]).replace('{n}',RANKS[i+1]-life).replace('{x}',tr.ranks[i+1])}
+function rankBar(){const i=rankIdx(life),k=i>=RANKS.length-1?1:(life-RANKS[i])/(RANKS[i+1]-RANKS[i]);document.getElementById('rankline').textContent=rankText();document.getElementById('rankfill').style.width=Math.round(k*100)+'%'}
+function smallWins(){if(gamePops>0)award('first');if(gamePops>=25)award('pop25');if(streak>=3)award('roll');
+const ri=rankIdx(life);if(ri>lastRank){lastRank=ri;toast('🏆 '+tr.rankUp,tr.ranks[ri])}store('pops',life)}
 // UNFINISHED BUSINESS (Zeigarnik effect): always show the player what is almost done: a near record, the next star/milestone, a nearly cleared board.
 function hook(){if(daily&&starsOf(score)<3)return tr.daily.toStar.replace('{n}',STARS[starsOf(score)]-score).replace('{s}',starTxt(starsOf(score)+1));
 const nm=nextMile(passed(score));if(!beaten&&record>score&&record-score<=Math.max(250,record*.2))return tr.hookRecord.replace('{n}',record-score+1);return tr.hookGoal.replace('{g}',nm).replace('{n}',nm-score)}
 let leftShown=false;
 function nearClear(){const left=grid.reduce((n,r)=>n+r.filter(v=>v!=null).length,0);if(left>8){leftShown=false;return}if(left>0&&!leftShown){leftShown=true;pops.push({x:MID,y:HEIGHT-330,s:tr.hookLeft.replace('{n}',left),size:22,t:0})}}
 function summary(){x.fillStyle=INK();x.font='16px system-ui';let y=425;const line=v=>{x.fillText(v,MID,y);y+=24};
-if(score>0){x.fillStyle='#ffd23f';line(hook());x.fillStyle=INK()}
+if(score>0){x.fillStyle='#ffd23f';line(hook());x.fillStyle=INK();x.font='14px system-ui';line(rankText());x.font='16px system-ui'}
 if(beaten)line(tr.overRecord+(score-record));line(tr.bestCombo+Math.min(5,maxStreak)+'   ·   '+tr.biggestDrop+maxDrop);
 if(badges.length){line(tr.badgesLabel);x.fillStyle='#7dffb4';line(badges.map(k=>BADGES[k][0]).join(' · '))}}
 function hideParty(){partyPending=false;clearTimeout(partyTimer);cancelAnimationFrame(partyFrame);const p=document.getElementById('party');p.hidden=true;p.querySelectorAll('.bit').forEach(e=>e.remove())}
@@ -193,7 +201,7 @@ if(score>start0){const n=score-start0;pops.push({x:Math.max(50,Math.min(W-50,at[
 if(n>=60){shake=Math.min(14,n/10);pops.push({x:MID,y:HEIGHT-230,s:n>=120?tr.fantastic:tr.great,size:34,t:0})}}
 if(streak>1)pops.push({x:MID,y:HEIGHT-290,s:MSG[Math.min(streak-2,4)]+(streak>2?' x'+Math.min(streak,5):''),size:30,t:0});
 turnEnd()}
-function turnEnd(){goldCheck();trim();nearClear();
+function turnEnd(){goldCheck();smallWins();trim();nearClear();
 if(!grid.length){award('clear');score+=500;cd[POWERS[rnd()*3|0]]=0;shots=0;const pk=newBoard(true);slide=H*grid.length;bumps={};play('win');pops.push({x:MID,y:HEIGHT-270,s:tr.boardCleared,size:32,t:0},{x:MID,y:HEIGHT-232,s:tr.patternNames[pk],size:28,t:0})}
 else{while(grid.length<3){shift^=1;grid.unshift(row(0));slide=H;bumps={};snap=null}
 if(grid.length<LIMIT-4)grace=2;if(++shots%L().every==0){if(grid.length>=LIMIT-2&&grace>0){grace--;shots--;pops.push({x:MID,y:HEIGHT-330,s:tr.takeTime,size:24,t:0})}else{const g=grid[0],calm=grid.length>=LIMIT-3;shift^=1;grid.unshift(calm?Array.from({length:width(0)},(_,i)=>g[Math.min(i,g.length-1)]??(rnd()*L().colors|0)):row(0));slide=H;bumps={};snap=null}}
@@ -255,8 +263,8 @@ if(k<1){x.beginPath();x.arc(u,w,5+Math.sin(f.t*.8)*2,0,7);x.fill()}
 else for(let c=f.s0+(((f.t+f.s)*3-f.s0)%48+48)%48;c<f.s0+f.len;c+=48){const v=(c-f.s0)/f.len,q=1-v;x.beginPath();x.arc(q*q*A[0]+2*v*q*C[0]+v*v*B[0],q*q*A[1]+2*v*q*C[1]+v*v*B[1],3.5,0,7);x.fill()}
 x.restore();return f.t<40}
 function halo(f){x.save();x.shadowColor='#fff';x.shadowBlur=35;x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(f.x,f.y,R,0,7);x.stroke();x.restore()}
-function pop(r,c,col,wait,glow){const [a,b]=pos(r,c);fx.push({x:a,y:b,col,glow,t:-wait})}
-function drop(r,c,col){const [a,b]=pos(r,c);fx.push({x:a,y:b,col,fall:true,vx:Math.random()*2-1,vy:-2,t:0})}
+function pop(r,c,col,wait,glow){gamePops++;life++;const [a,b]=pos(r,c);fx.push({x:a,y:b,col,glow,t:-wait})}
+function drop(r,c,col){gamePops++;life++;const [a,b]=pos(r,c);fx.push({x:a,y:b,col,fall:true,vx:Math.random()*2-1,vy:-2,t:0})}
 let spawn=[];
 function effects(){fx=fx.filter(f=>{f.t+=dt;
 if(f.link)return true;
@@ -426,6 +434,7 @@ requestAnimationFrame(draw)}
 function sharp(){const w=cv.getBoundingClientRect().width||W,k=Math.min(2,Math.max(1,w/W*(window.devicePixelRatio||1)));
 cv.width=Math.round(W*k);cv.height=Math.round(HEIGHT*k);x.setTransform(cv.width/W,0,0,cv.height/HEIGHT,0,0)}
 sharp();
+function fire(){if(ball||over)return;ball={x:SX,y:SY,dx:Math.cos(angle),dy:Math.sin(angle),col:cur,power:curPower};if(curPower)cd[curPower]=CD[curPower];curPower=null;clearToasts();play('shoot');if(ball.power==='row')play('rocket');if(ball.power==='color')play('fire');recoil=12;load=0}
 function aim(e){const b=cv.getBoundingClientRect(),mx=(e.clientX-b.left)*W/b.width,my=(e.clientY-b.top)*HEIGHT/b.height;
 angle=Math.atan2(Math.min(my-SY,-1),mx-SX);angle=Math.max(-Math.PI+.15,Math.min(-.15,angle))}
 // Aiming is silent (tick sound removed on owner request)
@@ -439,7 +448,7 @@ if(over){if(performance.now()-overAt>800)start();return}
 const pi=pwHit(e);if(pi>=0){pickPower(pi);return}
 const q=cv.getBoundingClientRect();if(inSwap(e)){swap();return}
 if((e.clientY-q.top)*HEIGHT/q.height>SY-25)return;
-aim(e);if(!ball&&!over){ball={x:SX,y:SY,dx:Math.cos(angle),dy:Math.sin(angle),col:cur,power:curPower};if(curPower)cd[curPower]=CD[curPower];curPower=null;clearToasts();play('shoot');if(ball.power==='row')play('rocket');if(ball.power==='color')play('fire');recoil=12;load=0}};
+aim(e);fire()};
 const ICON={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',menu:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
 const $=id=>document.getElementById(id);
 const menu=$('menu'),go=$('go'),sel=$('level'),sheet=$('sheet'),shade=$('shade'),openBtn=$('open'),restartBtn=document.createElement("button");
@@ -452,7 +461,7 @@ const SWAPICON=new Path2D('M4 8h13M14 4l4 4-4 4M20 16H7M10 12l-4 4 4 4');
 function pwHit(e){const q=cv.getBoundingClientRect(),mx=(e.clientX-q.left)*W/q.width,my=(e.clientY-q.top)*HEIGHT/q.height,bx=cfg.left?100:W-100,i=Math.round((mx-bx)/PSP)+1;return my>HEIGHT-72&&i>=0&&i<3&&Math.abs(mx-(bx+(i-1)*PSP))<PSP/2?i:-1}
 function pickPower(i){const p=POWERS[i];if(ball||over||paused)return;if(curPower===p)curPower=null;else if(cd[p]<=0){curPower=p;load=0;clearToasts()}else return;play('stick');save()}
 function inSwap(e){if(!cfg.nextv)return false;const q=cv.getBoundingClientRect(),mx=(e.clientX-q.left)*W/q.width;return (mx<100||mx>W-100)&&(e.clientY-q.top)*HEIGHT/q.height>HEIGHT-70}
-function pauseLabel(){menu.hidden=!paused;menu.querySelector('p').textContent=score>0&&!over?hook():tr.tagline;go.innerHTML=ICON.play+(started?tr.resume:score>0?tr.cont:tr.play)}
+function pauseLabel(){menu.hidden=!paused;rankBar();menu.querySelector('p').textContent=score>0&&!over?hook():tr.tagline;go.innerHTML=ICON.play+(started?tr.resume:score>0?tr.cont:tr.play)}
 function setPause(v){paused=v&&!over;pauseLabel()}
 var saveT=0;function save(){clearTimeout(saveT);saveT=setTimeout(saveNow,250)}
 function saveNow(){clearTimeout(saveT);if(daily)return;try{localStorage.setItem(SAVEKEY,JSON.stringify({grid,shift,cur,next,shots,score,level,over,record,beaten,mile,badges,maxStreak,maxDrop,curPower,cd,gold:goldCells()}))}catch(e){}}
@@ -527,7 +536,21 @@ try{if(navigator.share){await navigator.share({title:tr.name,text,url});return}}
 try{await navigator.clipboard.writeText(url);toast(tr.linkCopied,'')}catch(e){prompt(tr.share,url)}};
 go.onclick=()=>{unlock();if(!started)play('logo');started=true;disarm();setPause(false)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){setPause(true);saveNow()}musicUpdate()});addEventListener('pagehide',saveNow);
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='escape')showSheet(false);if(k==='m')showSheet(!sheetOn);if(sheetOn)return;if(k==='p')setPause(!paused);if(k==='s')swap()});
+// Keyboard (PC): aim, shoot, swap, powers, pause and windows. The same list is shown on /shortcuts/ and in the "?" window (src/lib/shortcuts.ts).
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key,lk=k.toLowerCase(),tg=(e.target&&e.target.tagName)||'';
+if(lk==='escape'){showSheet(false);return}
+if(/INPUT|SELECT|TEXTAREA/.test(tg))return;
+if(sheetOn||document.querySelector('.modal.show')){if(lk==='m'&&sheetOn)showSheet(false);return}
+if(tg==='BUTTON'&&(k===' '||k==='Enter'))return;
+if(lk==='m'||lk==='c'){unlock();showSheet(true);return}
+if(lk==='p'){setPause(!paused);return}
+if(lk==='s'){swap();return}
+if(lk==='f'){if(!$('full').disabled)$('full').click();return}
+if(lk==='d'){dispatchEvent(new Event('daily'));return}
+if(k==='?'||lk==='k'){dispatchEvent(new Event('shortcuts'));return}
+if(k>='1'&&k<='3'){unlock();pickPower(+k-1);return}
+if(k==='ArrowLeft'||k==='ArrowRight'||k==='ArrowUp'){e.preventDefault();if(paused||over)return;if(k==='ArrowUp')angle=-Math.PI/2;else angle=Math.max(-Math.PI+.15,Math.min(-.15,angle+(k==='ArrowRight'?1:-1)*(e.shiftKey?5:1)*Math.PI/180));return}
+if(k===' '||k==='Enter'){e.preventDefault();unlock();if(paused)go.click();else if(over){if(performance.now()-overAt>800)start()}else fire()}});
 // fit the board into the free space on phone, tablet and PC
 function fit(){const m=document.querySelector('.play-area'),s=getComputedStyle(m),w=m.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight)-6,h=m.clientHeight-6,k=Math.max(.2,Math.min(w/W,h/HEIGHT));
 cv.style.width=W*k+'px';cv.style.height=HEIGHT*k+'px';sharp()}
@@ -547,5 +570,9 @@ $('dlPlay').onclick=()=>{dWas=false;startDaily();dm.hide()};
 $('dlBack').onclick=()=>{dWas=false;leaveDaily();setPause(true);dm.hide()};
 dEl.addEventListener('hidden.bs.modal',()=>{if(!dWas)setPause(false)});
 addEventListener('daily',openDaily);if(location.hash==='#daily')openDaily()}
+if(Modal){const sEl=$('scModal'),sm=Modal.getOrCreateInstance(sEl);let sWas=false;
+function openKeys(){unlock();if(sheetOn)showSheet(false);sWas=paused;setPause(true);sm.show()}
+sEl.addEventListener('hidden.bs.modal',()=>{if(!sWas)setPause(false)});
+addEventListener('shortcuts',openKeys);$('kbopen').onclick=openKeys}
 addEventListener('customize',()=>{unlock();showSheet(true)});if(location.hash==='#customize')showSheet(true);
 }

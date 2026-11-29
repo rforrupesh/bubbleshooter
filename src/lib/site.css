@@ -56,3 +56,14 @@ body { background: var(--site-bg); color: var(--bs-body-color); }
 .lang-dd .tick { margin-left: auto; color: #52ecff; }
 [data-bs-theme=light] .lang-dd ul { box-shadow: 0 10px 30px #10223f33; }
 [data-bs-theme=light] .lang-dd .tick { color: #0a6a8c; }
+
+/* Keyboard shortcuts list (page and game window) */
+.sc-list h3{font-size:1rem;margin:18px 0 6px;opacity:.85}
+.sc-list table{width:100%;border-collapse:collapse;table-layout:fixed}
+.sc-list td{padding:8px 6px;border-bottom:1px solid #ffffff1a;vertical-align:middle}
+.sc-list td.sc-keys{width:250px;padding-right:14px}
+@media (max-width:575px){.sc-list td.sc-keys{width:48%}}
+.sc-list kbd{display:inline-block;min-width:1.9em;padding:2px 8px;margin:1px 0;border-radius:7px;border:1px solid #ffffff40;border-bottom-width:3px;background:#ffffff14;color:inherit;font:600 .85rem system-ui;text-align:center}
+.sc-list .sc-or{margin:0 6px;opacity:.5}.sc-list .sc-plus{margin:0 3px;opacity:.5}
+.sc-list .sc-note{margin:14px 0 0;font-size:.88rem;opacity:.75}
+[data-bs-theme=light] .sc-list td{border-color:#10223f1a}[data-bs-theme=light] .sc-list kbd{border-color:#10223f40;background:#10223f0d}

@@ -38,6 +38,10 @@ const de: Strings = {
   "counting": "Punkte werden gezählt…",
   "newRecord": "Neuer Rekord!",
   "toBeat": "Noch {n}",
+  "ranks": ["Neuling", "Platzer", "Profi", "Experte", "Meister", "Legende"],
+  "rankLine": "Rang: {r} · noch {n} Blasen bis {x}",
+  "rankMax": "Rang: {r} · höchster Rang!",
+  "rankUp": "Neuer Rang!",
   "jackpot": "JACKPOT!",
   "hookRecord": "So nah! Nur noch {n} Punkte bis zu deinem Rekord.",
   "hookGoal": "Nächstes Ziel {g}: noch {n}",
@@ -53,6 +57,9 @@ const de: Strings = {
     "Legendär!"
   ],
   "badges": {
+    "first": ["Erster Treffer", "Die ersten Blasen sind geplatzt"],
+    "pop25": ["Aufwärmen", "25 Blasen in einem Spiel"],
+    "roll": ["Im Flow", "3er-Kombo in Folge"],
     "big": [
       "Volltreffer",
       "10+ Blasen mit einem Schuss"
@@ -95,6 +102,7 @@ const de: Strings = {
   "bestLabel": "Rekord: ",
   "tapAgain": "Tippen für neues Spiel",
   "navPlay": "Spielen",
+  "sc": {"title": "Tastenkürzel", "desc": "Alle Tastenkürzel für das Blasen-Spiel Blasenspaß: zielen, Ziel springen, schießen, tauschen, Powers, Pause und Menüs.", "intro": "Spiele Blasenspaß am Computer schneller mit der Tastatur. Zielen, schießen, Blasen tauschen und Menüs öffnen, ohne die Maus zu berühren. Alles hier funktioniert auch zusammen mit der Maus.", "groups": ["Zielen und schießen", "Blasen und Powers", "Spiel und Fenster", "Hilfe"], "rows": {"aim": "Ziel ein kleines Stück bewegen", "aimBig": "Ziel springen (größere Schritte)", "aimUp": "Gerade nach oben zielen", "shoot": "Schießen", "swap": "Aktuelle und nächste Blase tauschen", "power": "Bombe, Feuer oder Rakete laden (nochmal drücken zum Zurücklegen)", "pause": "Pause oder weiter", "full": "Vollbild ein oder aus", "cust": "Anpassen öffnen", "daily": "Tägliche Challenge öffnen", "help": "Diese Liste anzeigen", "esc": "Fenster schließen"}, "mouse": "Mit der Maus: bewegen zum Zielen, klicken zum Schießen, Power-Symbole oder die nächste Blase anklicken.", "tip": "Tipp: Tastenkürzel pausieren, solange ein Fenster offen ist oder du in ein Feld tippst.", "hint": "? drücken für Tastenkürzel", "space": "Leertaste", "enter": "Enter", "col1": "Taste", "col2": "Was sie macht"},
   "navMore": "Mehr",
   "navAbout": "Über uns",
   "navFaq": "FAQ",
@@ -127,6 +135,7 @@ const de: Strings = {
     "follow": "Folge uns",
     "about": "Über uns",
     "feedback": "Feedback",
+    "shortcuts": "Tastenkürzel",
     "privacy": "Datenschutz",
     "terms": "Nutzungsbedingungen",
     "cookies": "Cookie-Richtlinie",

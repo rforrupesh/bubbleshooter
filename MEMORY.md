@@ -1,5 +1,5 @@
 # Project memory
-Last update: 2026-11-29 (zip 44)
+Last update: 2026-11-29 (zip 46)
 
 ## Owner
 - Talks in Hinglish, short requests, often with typos. Uses PC, phone and tablet matter.
@@ -34,6 +34,8 @@ Last update: 2026-11-29 (zip 44)
 
 - Zip 18: owner does not want people to see it is Astro or read the game code. `astro.config.mjs`: assets folder is `/static/` (not `/_astro/`), all file names are neutral hashes (no "astro" anywhere in `dist`), and the small integration `protectGame` obfuscates the game script after build (found by its storage key `spielstand`; bootstrap chunk is left alone) with `javascript-obfuscator` (devDependency, light settings so the game stays fast). Tested in headless Chrome: game loads and shoots, no console errors. If the storage key in `game.ts` is ever renamed, update the check in `protectGame`. Not 100% hiding: browser JS can never be fully secret, and source in a public GitHub repo is readable.
 
+- Zip 46: PC keyboard shortcuts. Handler = end of `game.ts` ("Keyboard (PC)"), `fire()` extracted from the pointer handler. Keys: arrows aim (Shift = 5 deg jump, Up = straight), Space/Enter shoot (also resume / restart), S swap, 1-3 powers, P pause, F fullscreen, C/M Customize, D Daily, ?/K shortcuts window, Esc close. Ignored with Ctrl/Meta/Alt, in inputs, or while a window is open. List lives in `src/lib/shortcuts.ts` + i18n `sc` (rows texts); shown by `ShortcutsList.astro` on page `/shortcuts/` (+de, fr) and in modal `#scModal`. Footer link `ft.shortcuts`. Pause menu hint button `#kbopen` (PC only). If you change a key: handler + shortcuts.ts.
+- Zip 45: Quick wins + long goal in `game.ts` (`smallWins`, `RANKS` [0,200,1000,3000,8000,20000], `life` in localStorage `pops`, `gamePops` per game). New badges first/pop25/roll. Rank line + bar in pause menu (`#rankline`, `#rankfill`) and a small line on game over. Rank-up toast. Counts in `pop()` and `drop()`.
 - Zip 44: Variable reward = golden bubble in `game.ts` (`goldSpawn`, `goldCheck`, `goldReward`, `GOLDP`=.12 chance per turn, one at a time). Flag lives on the row array (`row.g` = Set of columns) so it moves with rows; saved as `gold` list in the save and restored. Reward when the cell becomes null by any means (checked at start of `turnEnd`): 50% +300, 35% free power (the ones on cooldown, else +300), 15% jackpot +1000. Draw: ring + star in `draw()`. Key `jackpot` in i18n.
 - Zip 43: Zeigarnik "unfinished" hints in `game.ts`: `hook()` (near record if within max(250, 20% of record), else next milestone, daily = next star) shown in the pause menu (replaces tagline while a game is running) and at game over (yellow first line of `summary()`); `nearClear()` shows "Only N bubbles left" once when <=8 bubbles remain.
 - Zip 42: Signature sound in `game.ts` (`SIG`, `bell`, `PENTA`): pop = pitched bloop on pentatonic scale (same notes as music), chains/combos climb the scale (`play('pop',wait,k)`), motifs for `win`, `over` and `logo` (start jingle, only on first Play). Custom files in `SOUNDS` still override. Owner can hear a demo: signature-sound-demo.wav.

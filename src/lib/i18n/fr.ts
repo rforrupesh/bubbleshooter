@@ -38,6 +38,10 @@ const fr: Strings = {
   "counting": "Calcul du score…",
   "newRecord": "Nouveau record !",
   "toBeat": "Encore {n}",
+  "ranks": ["Débutant", "Éclateur", "Pro", "Expert", "Maître", "Légende"],
+  "rankLine": "Rang : {r} · encore {n} bulles pour {x}",
+  "rankMax": "Rang : {r} · rang maximal !",
+  "rankUp": "Nouveau rang !",
   "jackpot": "JACKPOT !",
   "hookRecord": "Si près ! Encore {n} points pour battre votre record.",
   "hookGoal": "Prochain objectif {g} : encore {n}",
@@ -53,6 +57,9 @@ const fr: Strings = {
     "Légendaire !"
   ],
   "badges": {
+    "first": ["Premier éclat", "Vos premières bulles éclatées"],
+    "pop25": ["Échauffement", "25 bulles dans une partie"],
+    "roll": ["En forme", "3 combos d'affilée"],
     "big": [
       "Gros coup",
       "10 bulles ou plus en un tir"
@@ -95,6 +102,7 @@ const fr: Strings = {
   "bestLabel": "Record : ",
   "tapAgain": "Touchez pour rejouer",
   "navPlay": "Jouer",
+  "sc": {"title": "Raccourcis clavier", "desc": "Tous les raccourcis clavier du jeu Bulles Fun : viser, saut de visée, tirer, échanger, powers, pause et menus.", "intro": "Jouez plus vite à Bulles Fun avec le clavier sur ordinateur. Visez, tirez, échangez les bulles et ouvrez les menus sans toucher à la souris. Tout fonctionne aussi avec la souris.", "groups": ["Viser et tirer", "Bulles et powers", "Jeu et fenêtres", "Aide"], "rows": {"aim": "Déplacer légèrement la visée", "aimBig": "Sauter la visée (pas plus grands)", "aimUp": "Viser tout droit vers le haut", "shoot": "Tirer", "swap": "Échanger la bulle actuelle et la suivante", "power": "Charger Bombe, Feu ou Fusée (réappuyer pour la ranger)", "pause": "Pause ou reprise", "full": "Plein écran activé ou désactivé", "cust": "Ouvrir Personnaliser", "daily": "Ouvrir le défi du jour", "help": "Afficher cette liste", "esc": "Fermer une fenêtre"}, "mouse": "À la souris : déplacez pour viser, cliquez pour tirer, cliquez sur les icônes Power ou la bulle suivante.", "tip": "Astuce : les raccourcis sont en pause quand une fenêtre est ouverte ou quand vous tapez dans un champ.", "hint": "Appuyez sur ? pour les raccourcis", "space": "Espace", "enter": "Entrée", "col1": "Touche", "col2": "Action"},
   "navMore": "Plus",
   "navAbout": "À propos",
   "navFaq": "FAQ",
@@ -127,6 +135,7 @@ const fr: Strings = {
     "follow": "Suivez-nous",
     "about": "À propos",
     "feedback": "Avis",
+    "shortcuts": "Raccourcis clavier",
     "privacy": "Politique de confidentialité",
     "terms": "Conditions d’utilisation",
     "cookies": "Politique de cookies",

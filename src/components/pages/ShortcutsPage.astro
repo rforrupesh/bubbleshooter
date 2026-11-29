@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ShortcutsList from '../ShortcutsList.astro';
+import { type Lang, languages, href } from '../../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = languages[lang];
+---
+<BaseLayout lang={lang} title={`${t.sc.title} – ${t.name}`} description={t.sc.desc} page="shortcuts">
+  <div class="container py-5" style="max-width: 760px">
+    <h1 class="mb-2">{t.sc.title}</h1>
+    <p class="lead text-body-secondary">{t.sc.intro}</p>
+    <ShortcutsList t={t} />
+    <a class="btn btn-warning mt-4" href={href(lang)}>{t.play}</a>
+  </div>
+</BaseLayout>

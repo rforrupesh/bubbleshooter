@@ -38,6 +38,10 @@ const en = {
   "counting": "Counting score…",
   "newRecord": "New record!",
   "toBeat": "{n} to beat",
+  "ranks": ["Rookie", "Popper", "Pro", "Expert", "Master", "Legend"],
+  "rankLine": "Rank: {r} · {n} more pops to {x}",
+  "rankMax": "Rank: {r} · top rank!",
+  "rankUp": "New rank!",
   "jackpot": "JACKPOT!",
   "hookRecord": "So close! Only {n} points to your record.",
   "hookGoal": "Next goal {g}: {n} to go",
@@ -53,6 +57,9 @@ const en = {
     "Legendary!"
   ],
   "badges": {
+    "first": ["First Pop", "Your first bubbles popped"],
+    "pop25": ["Warm-up", "25 bubbles popped in one game"],
+    "roll": ["On a Roll", "3 combo in a row"],
     "big": [
       "Big Shot",
       "10+ bubbles in one shot"
@@ -95,6 +102,7 @@ const en = {
   "bestLabel": "Best: ",
   "tapAgain": "Tap to play again",
   "navPlay": "Play",
+  "sc": {"title": "Keyboard Shortcuts", "desc": "All keyboard shortcuts for the Bubble Pop Fun bubble shooter: aim, jump aim, shoot, swap, powers, pause and menus.", "intro": "Play Bubble Pop Fun faster with your keyboard on a computer. Aim, shoot, swap bubbles and open menus without touching the mouse. Everything here also works together with the mouse.", "groups": ["Aim and shoot", "Bubbles and powers", "Game and windows", "Help"], "rows": {"aim": "Move the aim a little", "aimBig": "Jump the aim (bigger steps)", "aimUp": "Aim straight up", "shoot": "Shoot", "swap": "Swap the current and next bubble", "power": "Load Bomb, Fire or Rocket (press again to put it back)", "pause": "Pause or resume", "full": "Full screen on or off", "cust": "Open Customize", "daily": "Open the Daily Challenge", "help": "Show this shortcut list", "esc": "Close a window"}, "mouse": "With a mouse: move to aim, click to shoot, click the power icons or the Next bubble.", "tip": "Tip: shortcuts are paused while a window is open or while you type in a field.", "hint": "Press ? for keyboard shortcuts", "space": "Space", "enter": "Enter", "col1": "Key", "col2": "What it does"},
   "navMore": "More",
   "navAbout": "About",
   "navFaq": "FAQ",
@@ -127,6 +135,7 @@ const en = {
     "follow": "Follow us",
     "about": "About",
     "feedback": "Feedback",
+    "shortcuts": "Keyboard shortcuts",
     "privacy": "Privacy Policy",
     "terms": "Terms and Conditions",
     "cookies": "Cookie Policy",

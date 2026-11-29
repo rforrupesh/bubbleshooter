@@ -4,6 +4,14 @@ export type ChangeType = 'new' | 'improved' | 'fixed';
 export interface Change { date: string; type: ChangeType; en: string; de: string; fr: string }
 export const changes: Change[] = [
   { date: "2026-11-29", type: "new",
+    en: "Keyboard shortcuts for computers: arrows to aim (Shift to jump), Space to shoot, S swap, 1-3 powers, P pause, C Customize, D Daily Challenge, ? for the list. Full list on the new Shortcuts page, linked in the footer.",
+    de: "Tastenkürzel für den Computer: Pfeile zum Zielen (Shift zum Springen), Leertaste zum Schießen, S tauschen, 1-3 Powers, P Pause, C Anpassen, D Tägliche Challenge, ? für die Liste. Alle Kürzel auf der neuen Seite im Footer.",
+    fr: "Raccourcis clavier pour ordinateur : flèches pour viser (Maj pour sauter), Espace pour tirer, S échanger, 1-3 powers, P pause, C Personnaliser, D défi du jour, ? pour la liste. Liste complète sur la nouvelle page, liée dans le pied de page." },
+  { date: "2026-11-29", type: "new",
+    en: "Quick wins and a long goal: new early badges (First Pop, Warm-up, On a Roll) and a rank ladder from Rookie to Legend that grows with every bubble you pop.",
+    de: "Schnelle Erfolge und ein langes Ziel: neue frühe Abzeichen (Erster Treffer, Aufwärmen, Im Flow) und eine Rangleiter von Neuling bis Legende, die mit jeder geplatzten Blase wächst.",
+    fr: "Petites victoires rapides et grand objectif : nouveaux badges précoces (Premier éclat, Échauffement, En forme) et une échelle de rangs de Débutant à Légende qui progresse à chaque bulle éclatée." },
+  { date: "2026-11-29", type: "new",
     en: "Golden bubble: now and then one bubble on the board turns golden. Pop it for a surprise: bonus points, a free power or a rare jackpot.",
     de: "Goldene Blase: Ab und zu wird eine Blase auf dem Brett golden. Lass sie platzen für eine Überraschung: Bonuspunkte, eine Gratis-Power oder ein seltener Jackpot.",
     fr: "Bulle dorée : de temps en temps, une bulle du plateau devient dorée. Éclatez-la pour une surprise : points bonus, un Power gratuit ou un jackpot rare." },

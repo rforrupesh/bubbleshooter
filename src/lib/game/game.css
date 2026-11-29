@@ -219,3 +219,17 @@
 @media (max-width:799px){.bubble-game #dlModal .modal-dialog{align-items:flex-end;min-height:100%;margin:0;--bs-modal-width:100%;max-width:none}.bubble-game #dlModal .modal-content{border-radius:20px 20px 0 0;border-bottom:0}}
 .bubble-game .dl-stars{display:block;font-size:1rem;letter-spacing:2px;margin-top:2px}
 .bubble-game .dl-hook{margin:4px 0 0;font-size:.88rem;opacity:.85}
+
+/* Rank ladder (long goal) in the pause menu */
+.bubble-game #menu .rank{margin:2px 0 6px;font-size:.9rem;opacity:.9}
+.bubble-game .rankbar{width:200px;max-width:80%;height:6px;margin:0 auto 14px;border-radius:6px;background:#ffffff26;overflow:hidden}
+.bubble-game .rankbar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#ffd23f,#ff9f43);transition:width .6s}
+[data-bs-theme=light] .bubble-game .rankbar{background:#10223f26}
+
+/* "Press ? for shortcuts" hint: only on computers (no touch) */
+.bubble-game .kbhint{display:none;margin:12px auto 0;background:none;border:0;color:inherit;opacity:.7;font-size:.85rem;text-decoration:underline;cursor:pointer}
+.bubble-game.no-touch .kbhint{display:block}
+.bubble-game #scModal .modal-dialog{--bs-modal-width:min(600px,94vw);max-width:var(--bs-modal-width);margin:auto;min-height:auto;height:auto;display:flex;align-items:center}
+.bubble-game #scModal .modal-content{width:100%;height:auto;max-height:88vh;border-radius:22px;border-bottom:1px solid #ffffff30}
+.bubble-game #scModal .modal-body{min-height:0;padding:4px 18px 16px;text-align:left}
+@media (max-width:799px){.bubble-game #scModal .modal-dialog{align-items:flex-end;min-height:100%;margin:0;--bs-modal-width:100%;max-width:none}.bubble-game #scModal .modal-content{border-radius:20px 20px 0 0;border-bottom:0;max-height:70dvh}}

@@ -1,0 +1,28 @@
+---
+import type { Strings } from '../lib/i18n/en';
+import { shortcutGroups } from '../lib/shortcuts';
+interface Props { t: Strings }
+const { t } = Astro.props;
+const sc = t.sc;
+const cap = (k: string) => k.split('+').map((x) => (x === 'SPACE' ? sc.space : x === 'ENTER' ? sc.enter : x));
+---
+<div class="sc-list">
+  {shortcutGroups.map((g, i) => (
+    <section>
+      <h3>{sc.groups[i]}</h3>
+      <table>
+        <thead class="visually-hidden"><tr><th>{sc.col1}</th><th>{sc.col2}</th></tr></thead>
+        <tbody>
+          {g.rows.map((r) => (
+            <tr>
+              <td class="sc-keys">{r.keys.map((k, n) => (<>{n > 0 && <span class="sc-or">/</span>}{cap(k).map((c, m) => (<>{m > 0 && <span class="sc-plus">+</span>}<kbd>{c}</kbd></>))}</>))}</td>
+              <td>{(sc.rows as Record<string, string>)[r.id]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  ))}
+  <p class="sc-note">{sc.mouse}</p>
+  <p class="sc-note">{sc.tip}</p>
+</div>
