@@ -3,6 +3,10 @@
 export type ChangeType = 'new' | 'improved' | 'fixed';
 export interface Change { date: string; type: ChangeType; en: string; de: string; fr: string }
 export const changes: Change[] = [
+  { date: "2026-11-29", type: "new",
+    en: "New 3-column footer with About, Blog, Latest Updates, Privacy Policy, Terms and Conditions and Cookie Policy pages.",
+    de: "Neuer Footer mit 3 Spalten sowie neuen Seiten: Über uns, Blog, Neueste Updates, Datenschutz, Nutzungsbedingungen und Cookie-Richtlinie.",
+    fr: "Nouveau pied de page en 3 colonnes avec les pages À propos, Blog, Dernières nouveautés, Confidentialité, Conditions et Cookies." },
   { date: "2026-11-29", type: "improved",
     en: "The Customize tab in the menu now shows only on the game page.",
     de: "Der Tab Anpassen im Menü erscheint jetzt nur auf der Spielseite.",

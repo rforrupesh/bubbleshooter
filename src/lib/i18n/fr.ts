@@ -100,6 +100,101 @@ const fr: Strings = {
   "navHelp": "Comment jouer",
   "language": "Langue",
   "footer": "Jeu gratuit dans le navigateur. Sans inscription ni téléchargement.",
+  "ft": {
+    "explore": "Explorer",
+    "legal": "Mentions légales",
+    "updates": "Dernières nouveautés",
+    "follow": "Suivez-nous",
+    "about": "À propos",
+    "feedback": "Avis",
+    "privacy": "Politique de confidentialité",
+    "terms": "Conditions d’utilisation",
+    "cookies": "Politique de cookies",
+    "rights": "Tous droits réservés.",
+    "updated": "Dernière mise à jour : 29 novembre 2026"
+  },
+  "info": {
+    "about": {
+      "title": "À propos de Bubble Pop Fun",
+      "intro": "Un bubble shooter gratuit, directement dans le navigateur.",
+      "s": [
+        {
+          "h": "Notre idée",
+          "p": "Bubble Pop Fun est un bubble shooter simple et rapide. Sans inscription, sans téléchargement, sans pression. Ouvrez la page, visez, tirez et faites éclater."
+        },
+        {
+          "h": "Fait pour jouer partout",
+          "p": "Le jeu fonctionne sur mobile, tablette et ordinateur. Dans Personnaliser, vous changez les couleurs, les bulles, les effets et les commandes."
+        },
+        {
+          "h": "Notre promesse",
+          "p": "Le code, les graphismes, les sons et les textes sont les nôtres. Le jeu reste gratuit et s’améliore grâce à vos retours."
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Politique de confidentialité",
+      "intro": "En bref : nous ne demandons pas qui vous êtes.",
+      "s": [
+        {
+          "h": "Ce que nous collectons",
+          "p": "Il n’y a ni compte ni inscription. Nous ne demandons ni nom, ni e-mail, ni position, et le jeu n’envoie ni score ni réglages à un serveur."
+        },
+        {
+          "h": "Ce qui reste sur votre appareil",
+          "p": "Votre record, la partie en cours, les réglages de son et d’apparence et une image de fond facultative sont enregistrés dans le navigateur (stockage local). Effacer les données du navigateur les supprime."
+        },
+        {
+          "h": "Hébergement",
+          "p": "Le site est hébergé sur GitHub Pages. Comme tout hébergeur, il peut traiter des données techniques comme votre adresse IP dans ses journaux. Voir la politique de confidentialité de GitHub."
+        },
+        {
+          "h": "Contact",
+          "p": "Une question ? Utilisez le lien Avis dans le pied de page."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Conditions d’utilisation",
+      "intro": "En jouant à Bubble Pop Fun, vous acceptez ces conditions simples.",
+      "s": [
+        {
+          "h": "Utilisation gratuite",
+          "p": "Le jeu est gratuit pour un usage personnel. Vous ne pouvez pas copier, revendre ou republier le jeu, son code, ses graphismes ou ses sons sans autorisation."
+        },
+        {
+          "h": "En l’état",
+          "p": "Nous faisons de notre mieux pour que le jeu fonctionne sans erreur, mais il est fourni en l’état, sans garantie de disponibilité permanente ni d’absence d’erreurs."
+        },
+        {
+          "h": "Vos données",
+          "p": "Scores et réglages sont dans votre navigateur. Si vous l’effacez ou changez d’appareil, ils disparaissent. Nous ne pouvons pas les restaurer."
+        },
+        {
+          "h": "Modifications",
+          "p": "Nous pouvons modifier le jeu ou ces conditions à tout moment. La date en haut indique la dernière mise à jour."
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Politique de cookies",
+      "intro": "Nous restons très légers.",
+      "s": [
+        {
+          "h": "Aucun cookie de suivi",
+          "p": "Bubble Pop Fun ne dépose aucun cookie publicitaire ni de suivi."
+        },
+        {
+          "h": "Stockage local",
+          "p": "À la place des cookies, le jeu utilise le stockage local du navigateur pour retenir le record, la partie en cours et les réglages. Ces données ne quittent pas votre appareil."
+        },
+        {
+          "h": "Votre choix",
+          "p": "Vous pouvez supprimer ces données à tout moment dans les réglages du navigateur. Le jeu repart alors de zéro."
+        }
+      ]
+    }
+  },
   "howIntro": "Tout ce qu’il faut savoir pour jouer.",
   "navBlog": "Blog",
   "navEditions": "Langues",

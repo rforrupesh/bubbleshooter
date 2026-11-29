@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { type Lang, languages, href } from '../../lib/i18n';
+import { PAGES } from '../../lib/site';
+interface Props { lang: Lang; page: keyof typeof PAGES }
+const { lang, page } = Astro.props;
+const t = languages[lang];
+const c = t.info[page];
+---
+<BaseLayout lang={lang} title={`${c.title} – ${t.name}`} description={c.intro} page={PAGES[page]}>
+  <div class="container py-5 post" style="max-width: 760px">
+    <h1 class="mb-2">{c.title}</h1>
+    <p class="lead text-body-secondary">{c.intro}</p>
+    {page !== 'about' && <p class="small text-body-secondary">{t.ft.updated}</p>}
+    {c.s.map((x) => <><h2>{x.h}</h2><p>{x.p}</p></>)}
+    <a class="btn btn-warning mt-3" href={href(lang)}>{t.play}</a>
+  </div>
+</BaseLayout>

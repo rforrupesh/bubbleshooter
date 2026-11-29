@@ -100,6 +100,101 @@ const de: Strings = {
   "navHelp": "Anleitung",
   "language": "Sprache",
   "footer": "Kostenloses Browserspiel. Ohne Anmeldung, ohne Download.",
+  "ft": {
+    "explore": "Entdecken",
+    "legal": "Rechtliches",
+    "updates": "Neueste Updates",
+    "follow": "Folge uns",
+    "about": "Über uns",
+    "feedback": "Feedback",
+    "privacy": "Datenschutz",
+    "terms": "Nutzungsbedingungen",
+    "cookies": "Cookie-Richtlinie",
+    "rights": "Alle Rechte vorbehalten.",
+    "updated": "Zuletzt aktualisiert: 29. November 2026"
+  },
+  "info": {
+    "about": {
+      "title": "Über Bubble Pop Fun",
+      "intro": "Ein kostenloser Bubble Shooter direkt im Browser.",
+      "s": [
+        {
+          "h": "Unsere Idee",
+          "p": "Bubble Pop Fun ist ein einfacher, schneller Bubble Shooter. Ohne Anmeldung, ohne Download, ohne Druck. Seite öffnen, zielen, schießen, platzen lassen."
+        },
+        {
+          "h": "Für überall gemacht",
+          "p": "Das Spiel läuft auf Handy, Tablet und Computer. Unter Anpassen änderst du Farben, Blasen, Effekte und Steuerung."
+        },
+        {
+          "h": "Unser Versprechen",
+          "p": "Code, Grafiken, Sounds und Texte sind selbst gemacht. Das Spiel bleibt kostenlos und wird mit deinem Feedback weiter verbessert."
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Datenschutz",
+      "intro": "Kurz gesagt: Wir fragen nicht, wer du bist.",
+      "s": [
+        {
+          "h": "Was wir erfassen",
+          "p": "Es gibt keine Konten und keine Registrierung. Wir fragen weder nach Name, E-Mail noch Standort, und das Spiel sendet weder Punkte noch Einstellungen an einen Server."
+        },
+        {
+          "h": "Was auf deinem Gerät bleibt",
+          "p": "Dein Rekord, das laufende Spiel, Sound- und Design-Einstellungen und ein optionales Hintergrundbild werden im Browser (Local Storage) gespeichert. Löschst du die Browserdaten, sind sie weg."
+        },
+        {
+          "h": "Hosting",
+          "p": "Die Seite wird über GitHub Pages bereitgestellt. Wie jeder Webhost kann GitHub technische Daten wie deine IP-Adresse in Server-Logs verarbeiten. Details stehen in der Datenschutzerklärung von GitHub."
+        },
+        {
+          "h": "Kontakt",
+          "p": "Fragen zum Datenschutz? Nutze den Feedback-Link im Footer."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Nutzungsbedingungen",
+      "intro": "Mit dem Spielen von Bubble Pop Fun stimmst du diesen einfachen Bedingungen zu.",
+      "s": [
+        {
+          "h": "Kostenlos nutzbar",
+          "p": "Das Spiel ist für den privaten Gebrauch kostenlos. Ohne Erlaubnis darfst du Spiel, Code, Grafiken oder Sounds nicht kopieren, verkaufen oder erneut veröffentlichen."
+        },
+        {
+          "h": "Wie besehen",
+          "p": "Wir halten das Spiel nach Kräften am Laufen und fehlerfrei, es wird aber ohne Garantie für ständige Verfügbarkeit oder Fehlerfreiheit bereitgestellt."
+        },
+        {
+          "h": "Deine Daten",
+          "p": "Punkte und Einstellungen liegen in deinem Browser. Wenn du ihn leerst oder das Gerät wechselst, sind sie weg. Wir können sie nicht wiederherstellen."
+        },
+        {
+          "h": "Änderungen",
+          "p": "Wir können das Spiel oder diese Bedingungen jederzeit ändern. Das Datum oben zeigt den letzten Stand."
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Cookie-Richtlinie",
+      "intro": "Wir halten es sehr schlank.",
+      "s": [
+        {
+          "h": "Keine Tracking-Cookies",
+          "p": "Bubble Pop Fun setzt keine Werbe- oder Tracking-Cookies."
+        },
+        {
+          "h": "Local Storage",
+          "p": "Statt Cookies nutzt das Spiel den Local Storage deines Browsers, um Rekord, laufendes Spiel und Einstellungen zu merken. Diese Daten verlassen dein Gerät nicht."
+        },
+        {
+          "h": "Deine Wahl",
+          "p": "Du kannst diese Daten jederzeit in den Browser-Einstellungen löschen. Das Spiel beginnt dann von vorn."
+        }
+      ]
+    }
+  },
   "howIntro": "Alles, was du zum Spielen wissen musst.",
   "navBlog": "Blog",
   "navEditions": "Sprachen",

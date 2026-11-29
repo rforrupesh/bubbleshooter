@@ -100,6 +100,101 @@ const en = {
   "navHelp": "How to Play",
   "language": "Language",
   "footer": "Free browser game. No login, no download.",
+  "ft": {
+    "explore": "Explore",
+    "legal": "Legal",
+    "updates": "Latest Updates",
+    "follow": "Follow us",
+    "about": "About",
+    "feedback": "Feedback",
+    "privacy": "Privacy Policy",
+    "terms": "Terms and Conditions",
+    "cookies": "Cookie Policy",
+    "rights": "All rights reserved.",
+    "updated": "Last updated: 29 November 2026"
+  },
+  "info": {
+    "about": {
+      "title": "About Bubble Pop Fun",
+      "intro": "A free bubble shooter that runs in your browser.",
+      "s": [
+        {
+          "h": "Our idea",
+          "p": "Bubble Pop Fun is a simple, fast bubble shooter. No login, no download, no pressure. Open the page, aim, shoot and pop."
+        },
+        {
+          "h": "Made to be played anywhere",
+          "p": "The game is built for phones, tablets and computers, and you can change colors, bubbles, effects and controls in Customize."
+        },
+        {
+          "h": "Our promise",
+          "p": "The code, graphics, sounds and texts are our own. The game stays free, and we keep improving it with your feedback."
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "intro": "Short version: we do not ask who you are.",
+      "s": [
+        {
+          "h": "What we collect",
+          "p": "We have no accounts and no sign-up. We do not ask for your name, email or location, and the game itself does not send your score or settings to any server."
+        },
+        {
+          "h": "What stays on your device",
+          "p": "Your best score, the game in progress, your sound and look settings and an optional background image are saved in your browser (local storage). Clearing your browser data deletes them."
+        },
+        {
+          "h": "Hosting",
+          "p": "The site is hosted on GitHub Pages. Like any web host, it may process technical data such as your IP address in server logs. See GitHub’s own privacy statement for details."
+        },
+        {
+          "h": "Contact",
+          "p": "Questions about privacy? Use the Feedback link in the footer."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms and Conditions",
+      "intro": "By playing Bubble Pop Fun you agree to these simple terms.",
+      "s": [
+        {
+          "h": "Free to use",
+          "p": "The game is free for personal use. You may not copy, resell or republish the game, its code, graphics or sounds without permission."
+        },
+        {
+          "h": "As is",
+          "p": "We try to keep the game working and bug free, but it is provided as is, without any promise that it is always available or error free."
+        },
+        {
+          "h": "Your data",
+          "p": "Scores and settings live in your browser. If you clear it or change device, they are gone. We cannot restore them."
+        },
+        {
+          "h": "Changes",
+          "p": "We may change the game or these terms at any time. The date at the top shows the latest update."
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Cookie Policy",
+      "intro": "We keep this very light.",
+      "s": [
+        {
+          "h": "No tracking cookies",
+          "p": "Bubble Pop Fun does not set advertising or tracking cookies."
+        },
+        {
+          "h": "Local storage",
+          "p": "Instead of cookies, the game uses your browser’s local storage to remember your best score, the game in progress and your settings. This data never leaves your device."
+        },
+        {
+          "h": "Your choice",
+          "p": "You can delete this data at any time in your browser settings. The game then starts fresh."
+        }
+      ]
+    }
+  },
   "howIntro": "Everything you need to know to play.",
   "navBlog": "Blog",
   "navEditions": "Languages",
