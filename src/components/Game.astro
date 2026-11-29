@@ -28,6 +28,7 @@ const ICONS: Record<string, string> = {
   reset: '<path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/>',
   ok: '<path d="M5 12l5 5 9-10"/>',
   palette: '<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2.1-.4-1.2.3-2.4 1.6-2.4H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/>',
+  secSound: '<path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',
   secLook: '<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2.1-.4-1.2.3-2.4 1.6-2.4H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/>',
   secFx: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
   secGame: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
@@ -36,9 +37,11 @@ const ICONS: Record<string, string> = {
 };
 const secIcons = ['secLook', 'secFx', 'secGame', 'secSet', 'secScreen', 'play'];
 type Sel = [string, string, string[]];
-const look: Sel[] = [['theme', c.theme, c.o.theme], ['colors', c.colors, c.o.colors], ['bg', c.bg, c.o.bg], ['cannon', c.cannon, c.o.cannon], ['size', c.size, c.o.size], ['glow', c.glow, c.o.glow]];
+const bubbles: Sel[] = [['theme', c.theme, c.o.theme], ['colors', c.colors, c.o.colors], ['size', c.size, c.o.size], ['glow', c.glow, c.o.glow], ['cannon', c.cannon, c.o.cannon]];
+const bgs: Sel[] = [['bg', c.bg, c.o.bg]];
 const fx: Sel[] = [['pop', c.pop, c.o.pop], ['particles', c.particles, c.o.level], ['shake', c.shake, c.o.level], ['speed', c.speed, c.o.speed]];
-const toggles: [string, string][] = [['aim', c.aim], ['nextv', c.nextv], ['traj', c.traj], ['left', c.left], ['cb', c.cb]];
+const aimT: [string, string][] = [['aim', c.aim], ['traj', c.traj], ['nextv', c.nextv]];
+const ctrlT: [string, string][] = [['left', c.left], ['cb', c.cb]];
 ---
 <section id="game" class="bubble-game" data-i18n={JSON.stringify(t)}>
 <header class="hud"><div class="g-card"><small>{t.score}</small><b id="p">0</b><em id="gap"></em></div><h1>{t.name}</h1><div class="g-card hi"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/></svg>{t.highScore}</small><b id="r">0</b><em id="prev"></em></div></header>
@@ -50,29 +53,38 @@ const toggles: [string, string][] = [['aim', c.aim], ['nextv', c.nextv], ['traj'
 <div class="modal fade" id="czModal" tabindex="-1" aria-labelledby="czTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h2 class="modal-title" id="czTitle"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS.palette} />{c.title}</h2><button type="button" class="g-x" data-bs-dismiss="modal" aria-label={t.close}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="modal-body" id="czBody"></div><div class="modal-footer" id="czFoot"><button type="button" id="czCancel">{c.cancel}</button><button type="button" id="czOk" data-bs-dismiss="modal"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS.ok} />{c.ok}</button></div></div></div></div>
 <div id="shade" hidden></div>
 <div id="sheet" role="dialog" aria-label={c.title} hidden><h2><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS.palette} />{c.title}</h2>
-<details class="sec" open><summary><span class="sl"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[secIcons[0]]} />{c.secs[0]}</span></summary>
-{look.map(([k,l,o])=><div class="g-row"><label for={'z-'+k}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[k]} />{l}</label><select id={'z-'+k}>{o.map((n,i)=><option value={i}>{n}</option>)}</select></div>)}
-</details>
-<details class="sec"><summary><span class="sl"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[secIcons[1]]} />{c.secs[1]}</span></summary>
-{fx.map(([k,l,o])=><div class="g-row"><label for={'z-'+k}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[k]} />{l}</label><select id={'z-'+k}>{o.map((n,i)=><option value={i}>{n}</option>)}</select></div>)}
-</details>
-<details class="sec"><summary><span class="sl"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[secIcons[2]]} />{c.secs[2]}</span></summary>
-{toggles.map(([k,l])=><div class="g-row" id={'row-'+k}><span><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[k]} />{l}</span><button class="sw" id={'z-'+k} aria-label={l}></button></div>)}
-</details>
-<details class="sec"><summary><span class="sl"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[secIcons[3]]} />{c.secs[3]}</span></summary>
+<details class="sec" open><summary><span class="sl"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS['secSound']} />{c.secs[0]}</span></summary>
 <div class="g-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>{t.sound}</span><button class="sw" id="snd" aria-label={t.sound}></button></div>
 <div class="g-row"><label for="vol">{t.volume}</label><input type="range" id="vol" min="0" max="100" step="5"></div>
 <div class="g-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>{t.music}</span><button class="sw" id="mus" aria-label={t.music}></button></div>
 <div class="g-row" id="vibrow"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="18" rx="2"/><path d="M4 9v6M20 9v6"/></svg>{t.vibration}</span><button class="sw" id="vib" aria-label={t.vibration}></button></div>
+<div class="g-row" id="vibrow"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="18" rx="2"/><path d="M4 9v6M20 9v6"/></svg>{t.vibration}</span><button class="sw" id="vib" aria-label={t.vibration}></button></div>
+</details>
+<details class="sec"><summary><span class="sl"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS['diff']} />{c.secs[1]}</span></summary>
 <div class="g-row"><label for="level"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS.diff} />{c.diff}</label><select id="level"><option value="easy">{t.easy}</option><option value="medium" selected>{t.medium}</option><option value="hard">{t.hard}</option></select></div>
+</details>
+<details class="sec"><summary><span class="sl"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS['theme']} />{c.secs[2]}</span></summary>
+{bubbles.map(([k,l,o])=><div class="g-row"><label for={'z-'+k}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[k]} />{l}</label><select id={'z-'+k}>{o.map((n,i)=><option value={i}>{n}</option>)}</select></div>)}
+</details>
+<details class="sec"><summary><span class="sl"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS['bg']} />{c.secs[3]}</span></summary>
+{bgs.map(([k,l,o])=><div class="g-row"><label for={'z-'+k}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[k]} />{l}</label><select id={'z-'+k}>{o.map((n,i)=><option value={i}>{n}</option>)}</select></div>)}
+</details>
+<details class="sec"><summary><span class="sl"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS['secFx']} />{c.secs[4]}</span></summary>
+{fx.map(([k,l,o])=><div class="g-row"><label for={'z-'+k}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[k]} />{l}</label><select id={'z-'+k}>{o.map((n,i)=><option value={i}>{n}</option>)}</select></div>)}
 <div class="g-row"><span><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS.reduce} />{c.reduce}</span><button class="sw" id="z-reduce" aria-label={c.reduce}></button></div>
 </details>
-<details class="sec"><summary><span class="sl"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[secIcons[4]]} />{c.secs[4]}</span></summary>
+<details class="sec"><summary><span class="sl"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS['secGame']} />{c.secs[5]}</span></summary>
+{aimT.map(([k,l])=><div class="g-row" id={'row-'+k}><span><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[k]} />{l}</span><button class="sw" id={'z-'+k} aria-label={l}></button></div>)}
+</details>
+<details class="sec"><summary><span class="sl"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS['secSet']} />{c.secs[6]}</span></summary>
+{ctrlT.map(([k,l])=><div class="g-row" id={'row-'+k}><span><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[k]} />{l}</span><button class="sw" id={'z-'+k} aria-label={l}></button></div>)}
+</details>
+<details class="sec"><summary><span class="sl"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS['secScreen']} />{c.secs[7]}</span></summary>
 <div class="g-row"><label for="z-mode"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS.mode} />{c.mode}</label><select id="z-mode">{c.o.mode.map((n,i)=><option value={i}>{n}</option>)}</select></div>
 <div class="g-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>{t.fullscreen}</span><button class="sw" id="full" aria-label={t.fullscreen}></button></div>
 <div class="g-row"><label for="z-ui"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS.ui} />{c.ui}</label><select id="z-ui">{c.o.ui.map((n,i)=><option value={i}>{n}</option>)}</select></div>
 </details>
-<details class="sec" open><summary><span class="sl">{c.secs[5]}</span></summary>
+<details class="sec" open><summary><span class="sl">{c.secs[8]}</span></summary>
 <div class="g-act"><button id="zreset"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS.reset} />{c.reset}</button></div>
 </details>
 </div>

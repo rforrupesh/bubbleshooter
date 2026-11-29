@@ -108,10 +108,13 @@ const en = {
   "cz": {
     "title": "Customize",
     "secs": [
-      "Looks",
+      "Sound",
+      "Difficulty",
+      "Bubbles",
+      "Background",
       "Effects",
-      "Aim & Controls",
-      "Sound & Level",
+      "Aim Guide",
+      "Controls",
       "Display",
       "Actions"
     ],

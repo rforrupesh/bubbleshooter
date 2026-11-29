@@ -107,3 +107,5 @@ Last update: 2026-11-28 (zip 33)
 - Fix: the red-line pop effect is created via `spawn` (pushed after the `fx.filter` in `effects()`), because pushing into `fx` during the filter lost the effect.
 
 - Customize tab names renamed to simple user-need names (en: Looks / Effects / Aim & Controls / Sound & Level / Display; de, fr same idea) in `cz.secs`.
+
+- Customize tabs split like pickerwheel (specific names): Sound / Difficulty / Bubbles / Background / Effects / Aim Guide / Controls / Display (+ Actions = footer buttons). Names in `cz.secs` (9 entries incl. Actions); rows grouped in `Game.astro` (`bubbles, bgs, fx, aimT, ctrlT`). Reduced Motion now sits in Effects; Dark mode, fullscreen, UI scale in Display.

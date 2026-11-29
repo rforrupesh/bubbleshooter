@@ -143,8 +143,8 @@
 /* wide settings dialog with tabs (PC) */
 .bubble-game .modal-dialog{--bs-modal-width:min(1000px,94vw);max-width:var(--bs-modal-width)}
 .bubble-game .modal-body{min-height:min(430px,58vh)}
-.bubble-game .cz-tabs{display:flex;justify-content:center;gap:6px;margin:6px 0 14px;border-bottom:1px solid #ffffff1f;flex-wrap:wrap}
-.bubble-game .cz-tabs button{background:none;border-radius:0;padding:12px 18px;font-size:1rem;opacity:.7;border-bottom:3px solid transparent}
+.bubble-game .cz-tabs{display:flex;justify-content:center;gap:2px;margin:6px 0 14px;border-bottom:1px solid #ffffff1f;flex-wrap:wrap}
+.bubble-game .cz-tabs button{background:none;border-radius:0;padding:12px 11px;font-size:.95rem;white-space:nowrap;opacity:.7;border-bottom:3px solid transparent}
 .bubble-game .cz-tabs button[aria-selected=true]{opacity:1;border-bottom-color:#52ecff;color:#7fe6ff}
 .bubble-game .cz-pane{display:none}
 .bubble-game .cz-pane.on{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;align-content:start}

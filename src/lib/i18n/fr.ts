@@ -108,10 +108,13 @@ const fr: Strings = {
   "cz": {
     "title": "Personnaliser",
     "secs": [
-      "Look",
+      "Son",
+      "Difficulté",
+      "Bulles",
+      "Arrière-plan",
       "Effets",
-      "Visée & Contrôles",
-      "Son & Niveau",
+      "Aide à la visée",
+      "Contrôles",
       "Affichage",
       "Actions"
     ],
