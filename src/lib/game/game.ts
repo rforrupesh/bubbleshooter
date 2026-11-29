@@ -355,7 +355,9 @@ function aim(e){const b=cv.getBoundingClientRect(),mx=(e.clientX-b.left)*W/b.wid
 angle=Math.atan2(Math.min(my-SY,-1),mx-SX);angle=Math.max(-Math.PI+.15,Math.min(-.15,angle))}
 // Aiming is silent (tick sound removed on owner request)
 function aimSound(e){aim(e);if(!paused&&!over&&(toastTimer||toasts.length))clearToasts()}
-cv.onpointermove=e=>{if(e.timeStamp-mvT<12)return;mvT=e.timeStamp;aimSound(e);const ph=pwHit(e);pwHot=ph;swapHot=inSwap(e)&&ph<0;cv.style.cursor=(swapHot&&!over)||(!over&&ph>=0)?'pointer':''};cv.onpointerleave=()=>{swapHot=false;pwHot=-1;cv.style.cursor=''};cv.onpointerdown=e=>{unlock();aimSound(e);const ph=pwHit(e);pwHot=ph;swapHot=inSwap(e)&&ph<0};cv.onpointercancel=()=>{swapHot=false;pwHot=-1};
+cv.onpointermove=e=>{aimSound(e);if(e.timeStamp-mvT<12)return;mvT=e.timeStamp;const ph=pwHit(e);pwHot=ph;swapHot=inSwap(e)&&ph<0;cv.style.cursor=(swapHot&&!over)||(!over&&ph>=0)?'pointer':''};cv.onpointerleave=()=>{swapHot=false;pwHot=-1;cv.style.cursor=''};cv.onpointerdown=e=>{unlock();aimSound(e);const ph=pwHit(e);pwHot=ph;swapHot=inSwap(e)&&ph<0};cv.onpointercancel=()=>{swapHot=false;pwHot=-1};
+// Mouse outside the canvas (above its top, beside it) still steers the aim; touch keeps its own capture on the canvas
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&e.target!==cv&&!sheetOn&&!paused&&!over)aim(e)},{passive:true});
 cv.onpointerup=e=>{unlock();if(e.pointerType!=='mouse'){swapHot=false;pwHot=-1}
 if(paused){setPause(false);return}
 if(over){if(performance.now()-overAt>800)start();return}

@@ -118,3 +118,5 @@ Last update: 2026-11-28 (zip 33)
 - Removed the `/languages/` page (component + 3 wrappers) and its nav/footer links. Language switch (EN/DE/FR buttons) removed from the navbar; it now lives only in the footer (current language bold). `navEditions` key is unused now.
 
 - Customize tabs also open on mouse hover (`pointerenter`, mouse only); click/tap still works.
+
+- Aim: mouse outside the canvas (above top / sides) still steers the cannon (window `pointermove`, mouse only; clicks outside do not shoot). Canvas pointermove now aims on every event; before, the 12 ms throttle could drop the last move and leave a stale angle.
