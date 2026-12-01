@@ -3,10 +3,6 @@
 export type ChangeType = 'new' | 'improved' | 'fixed';
 export interface Change { date: string; type: ChangeType; en: string; de: string; fr: string }
 export const changes: Change[] = [
-  { date: "2026-12-01", type: "improved",
-    en: "New iOS-style look: frosted-glass panels, iOS toggle switches and sliders, segmented tabs, bottom sheets that spring in, iOS system colors for the bubbles.",
-    de: "Neuer iOS-Look: Milchglas-Panels, iOS-Schalter und -Regler, segmentierte Tabs, Bottom-Sheets mit Feder-Animation, iOS-Systemfarben für die Blasen.",
-    fr: "Nouveau style iOS : panneaux en verre dépoli, interrupteurs et curseurs iOS, onglets segmentés, feuilles qui glissent avec effet ressort, couleurs système iOS pour les bulles." },
   { date: "2026-11-29", type: "new",
     en: "Keyboard shortcuts for computers: arrows to aim (Shift to jump), Space to shoot, S swap, 1-3 powers, P pause, C Customize, D Daily Challenge, ? for the list. Full list on the new Shortcuts page, linked in the footer.",
     de: "Tastenkürzel für den Computer: Pfeile zum Zielen (Shift zum Springen), Leertaste zum Schießen, S tauschen, 1-3 Powers, P Pause, C Anpassen, D Tägliche Challenge, ? für die Liste. Alle Kürzel auf der neuen Seite im Footer.",
