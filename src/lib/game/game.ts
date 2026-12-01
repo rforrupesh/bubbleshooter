@@ -12,7 +12,7 @@ let LOW=false,slowC=0,mvT=0,pwHot=-1; // LOW = auto light-effects mode when the 
 {const d=Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype,'shadowBlur');if(d)Object.defineProperty(x,'shadowBlur',{get(){return d.get.call(x)},set(v){d.set.call(x,LOW?0:v)},configurable:true})}
 // PC: wider and taller board with more room above the red line
 const BIG=matchMedia('(min-width:800px) and (orientation:landscape)').matches;
-const R=20,D=40,H=35,COLS=BIG?12:10,LIMIT=BIG?17:13,W=COLS*D,HEIGHT=BIG?700:560,MID=W/2,COLORS=['#ff5964','#35a7ff','#6bf178','#ffd23f','#c77dff','#ff9f43'];
+const R=20,D=40,H=35,COLS=BIG?12:10,LIMIT=BIG?17:13,W=COLS*D,HEIGHT=BIG?700:560,MID=W/2,COLORS=['#ff453a','#0a84ff','#30d158','#ffd60a','#bf5af2','#ff9f0a'];
 const LEVELS={easy:{colors:4,rows:5,every:8,aim:800},medium:{colors:5,rows:6,every:6,aim:800},hard:{colors:6,rows:7,every:5,aim:130}};
 let level='medium',paused=false,overAt=0;
 const L=()=>LEVELS[level];
@@ -326,7 +326,7 @@ acc+=(ball.power==='row'?7:ball.power==='color'?5:SHOT_STEPS)*fs;const n=Math.fl
 if(ball.power==='row'||ball.power==='color'){burn();if(ball.y<-R*2)endPierce();continue}
 if(hit(ball.x,ball.y))land()}
 if(ball){trail.push([ball.x,ball.y]);if(trail.length>8)trail.shift()}else trail=[]}
-const SHADE=['#b81f35','#0f64c4','#1f9e3d','#c98a00','#7b2cbf','#c85f00'];
+const SHADE=['#b3231b','#0652b3','#1a8a38','#b89500','#8a35b8','#b36f00'];
 // ---- Customize: settings are saved in localStorage 'custom' and applied live ----
 const CZ_MAX={theme:5,colors:5,bg:13,cannon:5,size:3,glow:3,pop:4,particles:4,shake:4,speed:3,mode:3,ui:3,aim:2,nextv:2,traj:2,left:2,cb:2,reduce:2};
 const CZ_DEF={theme:0,colors:0,bg:0,cannon:0,size:1,glow:0,pop:0,particles:2,shake:2,speed:1,mode:0,ui:1,aim:1,nextv:1,traj:1,left:0,cb:0,reduce:matchMedia('(prefers-reduced-motion:reduce)').matches?1:0};
