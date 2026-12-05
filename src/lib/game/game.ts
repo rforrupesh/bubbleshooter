@@ -336,7 +336,7 @@ if(ball){trail.push([ball.x,ball.y]);if(trail.length>8)trail.shift()}else trail=
 const SHADE=['#b81f35','#0f64c4','#1f9e3d','#c98a00','#7b2cbf','#c85f00'];
 // ---- Customize: settings are saved in localStorage 'custom' and applied live ----
 const CZ_MAX={theme:5,colors:5,bg:13,cannon:5,size:3,glow:3,pop:4,particles:4,shake:4,speed:3,mode:3,ui:3,aim:2,nextv:2,traj:2,left:2,cb:2,reduce:2};
-const CZ_DEF={theme:0,colors:0,bg:0,cannon:0,size:1,glow:0,pop:0,particles:2,shake:2,speed:1,mode:0,ui:1,aim:1,nextv:1,traj:1,left:0,cb:0,reduce:matchMedia('(prefers-reduced-motion:reduce)').matches?1:0};
+const CZ_DEF={theme:3,colors:0,bg:0,cannon:0,size:1,glow:0,pop:0,particles:2,shake:2,speed:1,mode:0,ui:1,aim:1,nextv:1,traj:1,left:0,cb:0,reduce:matchMedia('(prefers-reduced-motion:reduce)').matches?1:0};
 const cfg={...CZ_DEF};
 try{const d=JSON.parse(localStorage.getItem('custom')||'{}');for(const k in CZ_MAX)if(Number.isInteger(d[k])&&d[k]>=0&&d[k]<CZ_MAX[k])cfg[k]=d[k]}catch(e){}
 const saveCfg=()=>{try{localStorage.setItem('custom',JSON.stringify(cfg))}catch(e){}};
@@ -383,9 +383,23 @@ let sp=SPR.get(key);
 if(!sp){if(SPR.size>400)SPR.clear();const sc=k/W,pad=Math.ceil(sr/2+GLOW[2]*2+10),c2=document.createElement('canvas');c2.width=c2.height=Math.ceil(pad*2*sc);
 const g2=c2.getContext('2d');g2.setTransform(sc,0,0,sc,0,0);if(LOW)Object.defineProperty(g2,'shadowBlur',{get(){return 0},set(){}});const keep=x;x=g2;try{dotSlow(pad,pad,col,sr/2/SZ[cfg.size])}finally{x=keep}sp={c:c2,pad};SPR.set(key,sp)}
 x.drawImage(sp.c,a-sp.pad,b-sp.pad,sp.pad*2,sp.pad*2)}
+// CANDY theme (own drawings): every colour is its own sweet, so colours are also easy to tell apart.
+// 0 peppermint pinwheel, 1 swirl lollipop, 2 sugar gumdrop, 3 toffee rings, 4 polka-dot, 5 striped
+function candy(a,b,col,s,C,S){const g=x.createRadialGradient(a-s*.25,b-s*.3,0,a,b,s);g.addColorStop(0,C);g.addColorStop(.75,C);g.addColorStop(1,S);
+x.fillStyle=g;x.beginPath();x.arc(a,b,s-.5,0,7);x.fill();x.shadowBlur=0;
+x.save();x.beginPath();x.arc(a,b,s-1.5,0,7);x.clip();x.fillStyle='#fffffff0';x.strokeStyle='#ffffffee';x.lineCap='round';
+if(col===0){for(let i=0;i<8;i+=2){x.beginPath();x.moveTo(a,b);x.arc(a,b,s,i*Math.PI/4+.3,(i+1)*Math.PI/4+.3);x.closePath();x.fill()}}
+else if(col===1){x.lineWidth=s*.2;x.beginPath();for(let i=0;i<=70;i++){const t=i/70,q=t*Math.PI*5,r=s*.95*t;x[i?'lineTo':'moveTo'](a+Math.cos(q)*r,b+Math.sin(q)*r)}x.stroke()}
+else if(col===2){x.fillStyle='#ffffffcc';for(let i=0;i<16;i++){const q=i*2.4,r=s*(.25+.6*((i*37%10)/10));x.beginPath();x.arc(a+Math.cos(q)*r,b+Math.sin(q)*r,s*.07,0,7);x.fill()}}
+else if(col===3){x.lineWidth=s*.13;x.globalAlpha*=.8;for(const r of [.34,.68]){x.beginPath();x.arc(a,b,s*r,0,7);x.stroke()}x.fillStyle=S;x.beginPath();x.arc(a,b,s*.14,0,7);x.fill()}
+else if(col===4){for(let i=-1;i<6;i++){const q=i*Math.PI/3,r=i<0?0:s*.62;x.beginPath();x.arc(a+Math.cos(q)*r,b+Math.sin(q)*r,s*.17,0,7);x.fill()}}
+else{x.translate(a,b);x.rotate(-.6);for(let k=-3;k<=3;k++)x.fillRect(-s,k*s*.5-s*.11,s*2,s*.22)}
+x.restore();x.strokeStyle=S;x.lineWidth=1.5;x.beginPath();x.arc(a,b,s-.8,0,7);x.stroke();
+x.fillStyle='#ffffffd9';x.beginPath();x.ellipse(a-s*.34,b-s*.44,s*.3,s*.16,-.6,0,7);x.fill();x.beginPath();x.arc(a-s*.58,b-s*.12,s*.07,0,7);x.fill()}
 function dotSlow(a,b,col,s){s*=SZ[cfg.size];const C=COLORS[col],S=SHADE[col],th=cfg.theme,ga=x.globalAlpha;
 x.save();if(cfg.glow){x.shadowColor=C;x.shadowBlur=GLOW[cfg.glow]}
 if(th===4){x.fillStyle='#0b1226';x.beginPath();x.arc(a,b,s-.5,0,7);x.fill();x.strokeStyle=C;x.lineWidth=3;x.shadowColor=C;x.shadowBlur=Math.max(8,GLOW[cfg.glow]);x.stroke();x.shadowBlur=0;x.globalAlpha=ga*.9;x.fillStyle=C;x.beginPath();x.arc(a,b,s*.38,0,7);x.fill()}
+else if(th===3)candy(a,b,col,s,C,S);
 else if(th===2){x.fillStyle=C;x.beginPath();x.arc(a,b,s-.5,0,7);x.fill();x.shadowBlur=0;x.strokeStyle=S;x.lineWidth=2;x.stroke()}
 else{const g=x.createRadialGradient(a-s*.25,b-s*.3,0,a,b,s);g.addColorStop(0,th===1?'#fff':C);g.addColorStop(th===1?.18:.65,C);g.addColorStop(1,S);
 x.fillStyle=g;x.beginPath();x.arc(a,b,s-.5,0,7);x.fill();x.shadowBlur=0;
