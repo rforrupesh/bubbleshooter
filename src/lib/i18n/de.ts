@@ -338,6 +338,7 @@ const de: Strings = {
     "nextv": "Vorschau nächste Blase",
     "traj": "Flugbahnlinie",
     "blink": "Zielhilfe blinkt",
+    "voice": "Sprach-Jubel",
     "left": "Linkshänder-Modus",
     "cb": "Farbenblind-Modus",
     "diff": "Schwierigkeit",

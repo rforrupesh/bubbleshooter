@@ -338,6 +338,7 @@ const fr: Strings = {
     "nextv": "Aperçu de la prochaine bulle",
     "traj": "Ligne de trajectoire",
     "blink": "Clignotement de la visée",
+    "voice": "Voix d'encouragement",
     "left": "Mode gaucher",
     "cb": "Mode daltonien",
     "diff": "Difficulté",

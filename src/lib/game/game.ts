@@ -60,6 +60,12 @@ const SIG={pop:(t,k)=>bell(stepHz(Math.min(9,k)),t,.24,.17,true),
 win:t=>[0,2,3,5,7].forEach((k,i)=>bell(stepHz(k),t+i*.085,.6,.13)),
 logo:t=>[0,3,5].forEach((k,i)=>bell(stepHz(k),t+i*.1,.5,.12)),
 over:t=>[659.25,523.25,440].forEach((f,i)=>bell(f,t+i*.16,.55,.11))};
+// VOICE CHEERS: "Awesome!", "Well played!", "Legend!", "Oh God!", "Killer!" after combos and big drops.
+// Uses your own recordings if they exist (public/sounds/voice/<file>.mp3), otherwise the browser's speech voice (no download, works offline).
+const CHEERS=[null,['Awesome!','awesome'],['Well played!','wellplayed'],['Legend!','legend'],['Oh God!','ohgod'],['Killer!','killer']],cheerMissing={};let cheerAt=-1e9;
+function cheer(lv){if(!cfg.voice||mute||volume<=0||!lv||paused)return;const now=performance.now();if(now-cheerAt<1800)return;cheerAt=now;const [text,file]=CHEERS[Math.min(5,lv)];
+const say=()=>{try{const ss=window.speechSynthesis;if(!ss)return;ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.pitch=1.25;u.rate=1.08;u.volume=Math.min(1,volume);const v=ss.getVoices().find(v=>/^en[-_]/i.test(v.lang));if(v)u.voice=v;ss.speak(u)}catch(e){}};
+setTimeout(()=>{if(cheerMissing[file]){say();return}const a=new Audio(import.meta.env.BASE_URL.replace(/\/$/,'')+'/sounds/voice/'+file+'.mp3');a.volume=Math.min(1,volume);a.onerror=()=>{cheerMissing[file]=1;say()};a.play().catch(()=>{if(!a.error)return})},380)}
 function play(n,wait=0,k=0){if(!wait){const t=performance.now();if(t-(PL[n]||0)<40)return;PL[n]=t}buzz(n,wait);if(mute||volume<=0)return;
 if(SOUNDS[n]){setTimeout(()=>{const a=new Audio(SOUNDS[n]);a.volume=Math.min(1,volume);a.play().catch(()=>{})},wait*1000);return}
 if(!ac||act>20)return;if(SIG[n]){SIG[n](ac.currentTime+wait,k);return}const [a,b,d,w,vol=.15]=TONES[n],t=ac.currentTime+wait;
@@ -195,7 +201,8 @@ if(same.length+lost.length>=10)award('big');if(streak>=5)award('combo');
 const each=(lost.length>=5?30:20)*m;
 lost.forEach(([a,d,v])=>{const [u,w]=pos(a,d);pops.push({x:u,y:w,s:'+'+each,size:15,t:0});drop(a,d,v);grid[a][d]=null;score+=each});
 if(lost.length)pops.push({x:MID,y:HEIGHT-360,s:tr.dropBonus+lost.length*each,size:28,t:0});
-if(score>before)play('drop',same.length*.05)}
+if(score>before)play('drop',same.length*.05);
+cheer(Math.max(streak>=2?Math.min(streak-1,5):0,lost.length>=12?5:lost.length>=8?4:lost.length>=5?3:0,same.length>=6?2:same.length>=5?1:0))}
 else{streak=0;miss++;play('stick')}
 if(score>start0){const n=score-start0;pops.push({x:Math.max(50,Math.min(W-50,at[0])),y:at[1]+20,s:'+'+n+(m>1?' x'+m:''),size:24,t:0});
 if(n>=60){shake=Math.min(14,n/10);pops.push({x:MID,y:HEIGHT-230,s:n>=120?tr.fantastic:tr.great,size:34,t:0})}}
@@ -335,8 +342,8 @@ if(hit(ball.x,ball.y))land()}
 if(ball){trail.push([ball.x,ball.y]);if(trail.length>8)trail.shift()}else trail=[]}
 const SHADE=['#b81f35','#0f64c4','#1f9e3d','#c98a00','#7b2cbf','#c85f00'];
 // ---- Customize: settings are saved in localStorage 'custom' and applied live ----
-const CZ_MAX={theme:5,colors:5,bg:13,cannon:5,size:3,glow:3,pop:4,particles:4,shake:4,speed:3,mode:3,ui:3,aim:2,nextv:2,traj:2,blink:2,left:2,cb:2,reduce:2};
-const CZ_DEF={theme:3,colors:0,bg:0,cannon:0,size:1,glow:0,pop:0,particles:2,shake:2,speed:1,mode:0,ui:1,aim:1,nextv:1,traj:1,blink:1,left:0,cb:0,reduce:matchMedia('(prefers-reduced-motion:reduce)').matches?1:0};
+const CZ_MAX={theme:5,colors:5,bg:13,cannon:5,size:3,glow:3,pop:4,particles:4,shake:4,speed:3,mode:3,ui:3,aim:2,nextv:2,traj:2,blink:2,voice:2,left:2,cb:2,reduce:2};
+const CZ_DEF={theme:3,colors:0,bg:0,cannon:0,size:1,glow:0,pop:0,particles:2,shake:2,speed:1,mode:0,ui:1,aim:1,nextv:1,traj:1,blink:1,voice:1,left:0,cb:0,reduce:matchMedia('(prefers-reduced-motion:reduce)').matches?1:0};
 const cfg={...CZ_DEF};
 try{const d=JSON.parse(localStorage.getItem('custom')||'{}');for(const k in CZ_MAX)if(Number.isInteger(d[k])&&d[k]>=0&&d[k]<CZ_MAX[k])cfg[k]=d[k]}catch(e){}
 const saveCfg=()=>{try{localStorage.setItem('custom',JSON.stringify(cfg))}catch(e){}};
@@ -518,7 +525,7 @@ vs.onchange=()=>{unlock();play('pop')};
 if(!(navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches)){const r=$('row-left');if(r){r.hidden=true;r.style.display='none'}}
 if(!CAN_VIB){$('vibrow').hidden=true;$('vibrow').style.display='none'}
 // Customize panel
-const SELK=['theme','colors','bg','cannon','size','glow','pop','particles','shake','speed','mode','ui'],TOGK=['aim','nextv','traj','blink','left','cb','reduce'];
+const SELK=['theme','colors','bg','cannon','size','glow','pop','particles','shake','speed','mode','ui'],TOGK=['aim','nextv','traj','blink','voice','left','cb','reduce'];
 function applyCfg(){applyPalette();cv.style.background=bgCss();const br=$('bgimgrow');if(br)br.style.display=cfg.bg===12?'flex':'none';
 root.classList.toggle('light',isL());document.documentElement.setAttribute('data-bs-theme',isL()?'light':'dark');dispatchEvent(new Event('themesync'));root.classList.toggle('lefty',!!cfg.left);root.classList.toggle('reduce',!!cfg.reduce);
 root.style.setProperty('--ui',[.85,1,1.2][cfg.ui]);

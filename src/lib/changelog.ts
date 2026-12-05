@@ -3,6 +3,7 @@
 export type ChangeType = 'new' | 'improved' | 'fixed';
 export interface Change { date: string; type: ChangeType; en: string; de: string; fr: string }
 export const changes: Change[] = [
+  { date: '2026-12-05', type: 'new', en: 'Voice cheers: Awesome, Well played, Legend, Oh God, Killer after big combos and drops. Switch in Customize.', de: 'Sprach-Jubel: Awesome, Well played, Legend, Oh God, Killer nach großen Combos und Drops. Schalter in Anpassen.', fr: 'Voix d’encouragement : Awesome, Well played, Legend, Oh God, Killer après les gros combos et chutes. Réglage dans Personnaliser.' },
   { date: '2026-12-05', type: 'new', en: 'New option in Customize: Aim Line Blink. Turn it off for a steady aim line.', de: 'Neue Option in Anpassen: Zielhilfe blinkt. Ausschalten für eine ruhige Zielhilfe.', fr: 'Nouvelle option dans Personnaliser : clignotement de la visée. Désactivez-la pour un guide fixe.' },
   { date: '2026-12-05', type: 'new', en: 'New Candy bubble look: pinwheel, swirl, gumdrop, toffee, polka-dot and striped sweets. Now the default.', de: 'Neuer Bonbon-Look: Windrad, Spirale, Gummibonbon, Toffee, Punkte und Streifen. Jetzt Standard.', fr: 'Nouveau style Bonbon : moulinet, spirale, gomme, caramel, pois et rayures. Maintenant par défaut.' },
   { date: '2026-12-05', type: 'new', en: 'Matched bubbles now hop up for a moment before they pop.', de: 'Passende Blasen hüpfen jetzt kurz hoch, bevor sie platzen.', fr: 'Les bulles assorties sautent maintenant un instant avant d’éclater.' },

@@ -338,6 +338,7 @@ const en = {
     "nextv": "Next Bubble Preview",
     "traj": "Trajectory Line",
     "blink": "Aim Line Blink",
+    "voice": "Voice Cheers",
     "left": "Left-Handed Mode",
     "cb": "Color-Blind Mode",
     "diff": "Difficulty",
