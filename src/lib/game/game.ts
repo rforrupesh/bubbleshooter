@@ -243,8 +243,7 @@ const HIT2=(D-5)*(D-5);
 function hit(px,py){if(py>SY+4||py<R)return true;const r0=Math.floor((py-R)/H);
 for(let r=Math.max(0,r0-1),e=Math.min(grid.length-1,r0+2);r<=e;r++){const l=grid[r],o=odd(r)?R:0,dy=R+r*H-py;if(dy*dy>=HIT2)continue;
 for(let c=0,n=l.length;c<n;c++){if(l[c]==null)continue;const dx=R+c*D+o-px;if(dx*dx+dy*dy<HIT2)return true}}return false}
-function topOK(o){const q={x:o.x,y:R,dx:o.dx,dy:Math.abs(o.dy),power:o.power};for(let i=0;i<3000;i++){move(q);if(hit(q.x,q.y))return q.y>=R&&q.y<=SY+4&&q.y<SY-60}return false}
-function move(o){o.x+=o.dx*2;o.y+=o.dy*2;if(o.y<R&&o.dy<0&&o.power!=='row'&&o.power!=='color'){if(topOK(o)){o.y=R;o.dy=Math.abs(o.dy)}else{o.y=R-1;o.dx=o.dy=0}}// top wall: bounce only if the ball then really hits a bubble; else it sticks to the top (never flies back down to the cannon)
+function move(o){o.x+=o.dx*2;o.y+=o.dy*2;if(o.y<R&&o.dy<0&&o.power!=='row'&&o.power!=='color'){o.y=R-1;o.dx=o.dy=0}// top wall: the shot sticks to the top row (only side walls bounce)
 if(o.x<R){o.x=R;o.dx=Math.abs(o.dx)}if(o.x>W-R){o.x=W-R;o.dx=-Math.abs(o.dx)}}
 function path(){const o={x:SX,y:SY,dx:Math.cos(angle),dy:Math.sin(angle),power:curPower},t=performance.now(),flow=Math.floor(t/45)%8;
 const pc=curPower?'#ffd23f':COLORS[cur];x.save();x.fillStyle=pc;x.shadowColor=pc;x.shadowBlur=12;
