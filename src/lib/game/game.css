@@ -25,6 +25,7 @@
 .bubble-game .fab{width:calc(56px*var(--ui,1));height:calc(56px*var(--ui,1));border:1px solid #ffffff33;background:#12284acc}
 .bubble-game .fab svg{width:calc(28px*var(--ui,1));height:calc(28px*var(--ui,1))}
 .bubble-game .right{display:flex;gap:10px}
+.bubble-game #qmute .off{display:none}.bubble-game #qmute[aria-pressed=true] .on{display:none}.bubble-game #qmute[aria-pressed=true] .off{display:inline}
 .bubble-game #share{background:linear-gradient(#ffe680,#ffbe0b);color:#2a1c00;box-shadow:0 4px 0 #a87400}
 .bubble-game #open{background:linear-gradient(#52ecff,#149cd8);color:#04202e;box-shadow:0 4px 0 #0a5f86}
 .bubble-game #shade{position:absolute;inset:0;background:#0009;z-index:3}

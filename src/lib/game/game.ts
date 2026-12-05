@@ -474,12 +474,13 @@ function sw(id,on){const b=$(id);b.setAttribute('aria-pressed',on);b.textContent
 const root=$('game');if(!CAN_VIB)root.classList.add('no-vib');if(!(navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches))root.classList.add('no-touch');
 const enter=root.requestFullscreen||root.webkitRequestFullscreen;
 const isFull=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
-function labels(){sw('snd',!mute);sw('mus',music);sw('vib',vib);
+function labels(){$('qmute').setAttribute('aria-pressed',mute);sw('snd',!mute);sw('mus',music);sw('vib',vib);
 if(enter)sw('full',isFull());else{$('full').disabled=true;$('full').textContent=tr.na}}
 $('snd').onclick=()=>{mute=!mute;store('stumm',mute?'1':'0');unlock();labels();play('pop')};
 $('mus').onclick=()=>{music=!music;store('musik',music?'1':'0');unlock();musicUpdate();labels()};
 $('vib').onclick=()=>{vib=!vib;store('vibra',vib?'1':'0');labels();if(vib&&CAN_VIB)navigator.vibrate(40)};
 $('full').onclick=()=>{const p=isFull()?(document.exitFullscreen||document.webkitExitFullscreen).call(document):enter.call(root);if(p&&p.catch)p.catch(()=>{})};
+$('qmute').onclick=()=>$('snd').click();if(enter)$('qfull').onclick=()=>$('full').click();else $('qfull').hidden=true;
 for(const ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,()=>{labels();fit()});
 const vs=$('vol');vs.value=Math.round(volume*100);
 vs.oninput=()=>{volume=vs.value/100;if(bus)bus.gain.value=volume*2.5;store('laut',volume);musicUpdate()};
