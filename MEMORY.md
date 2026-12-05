@@ -1,5 +1,5 @@
 # Project memory
-Last update: 2026-11-29 (zip 46)
+Last update: 2026-12-05 (top-wall bounce for aim path and shot)
 
 ## Owner
 - Talks in Hinglish, short requests, often with typos. Uses PC, phone and tablet matter.

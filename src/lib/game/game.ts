@@ -238,9 +238,10 @@ pops.push({x:Math.max(70,Math.min(W-70,u)),y:w,s,size:26,t:0});play('win');confe
 function goldSpawn(){if(over||goldCells().length||rnd()>GOLDP)return;const cells=[];grid.forEach((l,a)=>l.forEach((v,c)=>{if(v!=null)cells.push([a,c])}));if(!cells.length)return;const [a,c]=cells[rnd()*cells.length|0];(grid[a].g||(grid[a].g=new Set())).add(c)}
 const GOLDP=.12; // chance per turn that a golden bubble appears (only one at a time)
 function trim(){while(grid.length&&grid[grid.length-1].every(v=>v==null))grid.pop()}
-function hit(px,py){return py<=R||grid.some((l,r)=>l.some((v,c)=>{if(v==null)return false;const [a,b]=pos(r,c);return Math.hypot(a-px,b-py)<D-5}))}
-function move(o){o.x+=o.dx*2;o.y+=o.dy*2;if(o.x<R){o.x=R;o.dx=Math.abs(o.dx)}if(o.x>W-R){o.x=W-R;o.dx=-Math.abs(o.dx)}}
-function path(){const o={x:SX,y:SY,dx:Math.cos(angle),dy:Math.sin(angle)},t=performance.now(),flow=Math.floor(t/45)%8;
+function hit(px,py){return py>SY+4||grid.some((l,r)=>l.some((v,c)=>{if(v==null)return false;const [a,b]=pos(r,c);return Math.hypot(a-px,b-py)<D-5}))}
+function move(o){o.x+=o.dx*2;o.y+=o.dy*2;if(o.y<R&&o.dy<0&&o.power!=='row'&&o.power!=='color'){o.y=R;o.dy=Math.abs(o.dy)}// top wall bounces normal shots, like the side walls
+if(o.x<R){o.x=R;o.dx=Math.abs(o.dx)}if(o.x>W-R){o.x=W-R;o.dx=-Math.abs(o.dx)}}
+function path(){const o={x:SX,y:SY,dx:Math.cos(angle),dy:Math.sin(angle),power:curPower},t=performance.now(),flow=Math.floor(t/45)%8;
 const pc=curPower?'#ffd23f':COLORS[cur];x.save();x.fillStyle=pc;x.shadowColor=pc;x.shadowBlur=12;
 // Easy/medium: follow the whole path (all bounces) so the ring always shows the real landing cell. Hard: short guide, ring only if it lands within it.
 const full=L().aim>=800;let i=1,n=0,done=false;

@@ -3,6 +3,7 @@
 export type ChangeType = 'new' | 'improved' | 'fixed';
 export interface Change { date: string; type: ChangeType; en: string; de: string; fr: string }
 export const changes: Change[] = [
+  { date: '2026-12-05', type: 'improved', en: 'The aim guide and the shot now bounce off the top wall too.', de: 'Zielhilfe und Schuss prallen jetzt auch von der oberen Wand ab.', fr: 'Le guide de visée et le tir rebondissent maintenant aussi sur le mur du haut.' },
   { date: "2026-11-29", type: "new",
     en: "Keyboard shortcuts for computers: arrows to aim (Shift to jump), Space to shoot, S swap, 1-3 powers, P pause, C Customize, D Daily Challenge, ? for the list. Full list on the new Shortcuts page, linked in the footer.",
     de: "Tastenkürzel für den Computer: Pfeile zum Zielen (Shift zum Springen), Leertaste zum Schießen, S tauschen, 1-3 Powers, P Pause, C Anpassen, D Tägliche Challenge, ? für die Liste. Alle Kürzel auf der neuen Seite im Footer.",
