@@ -240,18 +240,19 @@ const GOLDP=.12; // chance per turn that a golden bubble appears (only one at a 
 function trim(){while(grid.length&&grid[grid.length-1].every(v=>v==null))grid.pop()}
 // Speed: only the 4 rows near the ball are checked (was: every bubble), squared distance, no array allocations.
 const HIT2=(D-5)*(D-5);
-function hit(px,py){if(py>SY+4)return true;const r0=Math.floor((py-R)/H);
+function hit(px,py){if(py>SY+4||py<R)return true;const r0=Math.floor((py-R)/H);
 for(let r=Math.max(0,r0-1),e=Math.min(grid.length-1,r0+2);r<=e;r++){const l=grid[r],o=odd(r)?R:0,dy=R+r*H-py;if(dy*dy>=HIT2)continue;
 for(let c=0,n=l.length;c<n;c++){if(l[c]==null)continue;const dx=R+c*D+o-px;if(dx*dx+dy*dy<HIT2)return true}}return false}
-function move(o){o.x+=o.dx*2;o.y+=o.dy*2;if(o.y<R&&o.dy<0&&o.power!=='row'&&o.power!=='color'){o.y=R;o.dy=Math.abs(o.dy)}// top wall bounces normal shots, like the side walls
+function topOK(o){const q={x:o.x,y:R,dx:o.dx,dy:Math.abs(o.dy),power:o.power};for(let i=0;i<3000;i++){move(q);if(hit(q.x,q.y))return q.y>=R&&q.y<=SY+4&&q.y<SY-60}return false}
+function move(o){o.x+=o.dx*2;o.y+=o.dy*2;if(o.y<R&&o.dy<0&&o.power!=='row'&&o.power!=='color'){if(topOK(o)){o.y=R;o.dy=Math.abs(o.dy)}else{o.y=R-1;o.dx=o.dy=0}}// top wall: bounce only if the ball then really hits a bubble; else it sticks to the top (never flies back down to the cannon)
 if(o.x<R){o.x=R;o.dx=Math.abs(o.dx)}if(o.x>W-R){o.x=W-R;o.dx=-Math.abs(o.dx)}}
 function path(){const o={x:SX,y:SY,dx:Math.cos(angle),dy:Math.sin(angle),power:curPower},t=performance.now(),flow=Math.floor(t/45)%8;
 const pc=curPower?'#ffd23f':COLORS[cur];x.save();x.fillStyle=pc;x.shadowColor=pc;x.shadowBlur=12;
 // Easy/medium: follow the whole path (all bounces) so the ring always shows the real landing cell. Hard: short guide, ring only if it lands within it.
-const full=L().aim>=800;let i=1,n=0,done=false;
+const full=L().aim>=800;let i=1,n=0,done=false,bn=0;
 const pierce=curPower==='row'||curPower==='color';
-for(;i<3500;i++){if(pierce?o.y<-R:hit(o.x,o.y)){done=!pierce;break}move(o);if(cfg.traj&&(full||i<L().aim)&&i%8==flow){const wave=Math.max(0,Math.sin(n++*.7-t/110));x.beginPath();x.arc(o.x,o.y,2.5+wave*2,0,7);x.fill()}}
-if(cfg.aim&&done&&(full||i<L().aim)){const p=Math.sin(t/150),[a,b]=pos(...cellFor(o.x,o.y));x.strokeStyle=pc;x.lineWidth=2.5;x.beginPath();x.arc(a,b,R-3+p*2,0,7);x.stroke();
+for(;i<3500;i++){if(pierce?o.y<-R:hit(o.x,o.y)){done=!pierce;break}const pdx=o.dx,pdy=o.dy;move(o);if(pdx!==o.dx||pdy!==o.dy)bn++;if(cfg.traj&&(full||i<L().aim)&&i%8==flow){x.globalAlpha=bn?Math.max(.35,.8-bn*.15):1;const wave=Math.max(0,Math.sin(n++*.7-t/110));x.beginPath();x.arc(o.x,o.y,2.5+wave*2,0,7);x.fill()}}
+x.globalAlpha=1;if(cfg.aim&&done&&(full||i<L().aim)){const p=Math.sin(t/150),[a,b]=pos(...cellFor(o.x,o.y));x.strokeStyle=pc;x.lineWidth=2.5;x.beginPath();x.arc(a,b,R-3+p*2,0,7);x.stroke();
 x.setLineDash([9,7]);x.lineDashOffset=-t/40;x.lineWidth=1.5;x.beginPath();x.arc(a,b,R+5+p*2,0,7);x.stroke()}x.restore()}
 // red line: moving light, blinks faster when bubbles come close
 function dangerLine(y){const t=performance.now(),near=grid.length>=LIMIT-2;x.save();x.strokeStyle='#ff4d5e';x.shadowColor='#ff4d5e';

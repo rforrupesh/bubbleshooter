@@ -3,6 +3,7 @@
 export type ChangeType = 'new' | 'improved' | 'fixed';
 export interface Change { date: string; type: ChangeType; en: string; de: string; fr: string }
 export const changes: Change[] = [
+  { date: '2026-12-05', type: 'fixed', en: 'Aim guide: top-wall bounce only when the shot then hits a bubble; otherwise it sticks at the top. Dots fade after each bounce.', de: 'Zielhilfe: Abprall an der oberen Wand nur, wenn der Schuss danach eine Blase trifft, sonst bleibt er oben haften. Punkte werden nach jedem Abprall blasser.', fr: 'Guide de visée : rebond sur le mur du haut seulement si le tir touche ensuite une bulle, sinon il colle en haut. Les points s’estompent après chaque rebond.' },
   { date: '2026-12-05', type: 'improved', en: 'Smoother game: faster bubble drawing and a lighter aim line, fewer slowdowns.', de: 'Flüssigeres Spiel: schnelleres Zeichnen der Blasen und leichtere Zielhilfe, weniger Ruckler.', fr: 'Jeu plus fluide : dessin des bulles plus rapide et guide de visée plus léger, moins de ralentissements.' },
   { date: '2026-12-05', type: 'new', en: 'Quick Mute and Full screen buttons next to the Share button.', de: 'Schnelle Tasten für Stumm und Vollbild neben der Teilen-Taste.', fr: 'Boutons rapides Muet et Plein écran à côté du bouton Partager.' },
   { date: '2026-12-05', type: 'improved', en: 'The aim guide and the shot now bounce off the top wall too.', de: 'Zielhilfe und Schuss prallen jetzt auch von der oberen Wand ab.', fr: 'Le guide de visée et le tir rebondissent maintenant aussi sur le mur du haut.' },

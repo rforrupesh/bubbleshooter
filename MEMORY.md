@@ -1,5 +1,5 @@
 # Project memory
-Last update: 2026-12-05 (performance: bubble sprite cache `dot()`/`dotSlow()`, fast `hit()`, path cap 3500)
+Last update: 2026-12-05 (aim fix: `topOK()` top bounce only if it then hits a bubble; performance: bubble sprite cache `dot()`/`dotSlow()`, fast `hit()`, path cap 3500)
 
 ## Owner
 - Talks in Hinglish, short requests, often with typos. Uses PC, phone and tablet matter.
