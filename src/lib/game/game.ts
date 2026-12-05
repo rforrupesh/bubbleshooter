@@ -6,7 +6,7 @@ export function initGame(tr: Strings, Modal?: any) {
 // New version: change VERSION to clear old saved game and menu setting (best score and sound stay)
 const VERSION='2';
 try{if(localStorage.getItem('version')!==VERSION){['spielstand','spielstand-pc','fokus'].forEach(k=>localStorage.removeItem(k));localStorage.setItem('version',VERSION)}}catch(e){}
-const cv=document.getElementById('c'),x=cv.getContext('2d');
+const cv=document.getElementById('c');let x=cv.getContext('2d');const X0=x;
 const NR=17,PR=17,PSP=46; // Next bubble radius, power icon radius, power icon spacing
 let LOW=false,slowC=0,mvT=0,pwHot=-1; // LOW = auto light-effects mode when the frame rate drops
 {const d=Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype,'shadowBlur');if(d)Object.defineProperty(x,'shadowBlur',{get(){return d.get.call(x)},set(v){d.set.call(x,LOW?0:v)},configurable:true})}
@@ -238,7 +238,11 @@ pops.push({x:Math.max(70,Math.min(W-70,u)),y:w,s,size:26,t:0});play('win');confe
 function goldSpawn(){if(over||goldCells().length||rnd()>GOLDP)return;const cells=[];grid.forEach((l,a)=>l.forEach((v,c)=>{if(v!=null)cells.push([a,c])}));if(!cells.length)return;const [a,c]=cells[rnd()*cells.length|0];(grid[a].g||(grid[a].g=new Set())).add(c)}
 const GOLDP=.12; // chance per turn that a golden bubble appears (only one at a time)
 function trim(){while(grid.length&&grid[grid.length-1].every(v=>v==null))grid.pop()}
-function hit(px,py){return py>SY+4||grid.some((l,r)=>l.some((v,c)=>{if(v==null)return false;const [a,b]=pos(r,c);return Math.hypot(a-px,b-py)<D-5}))}
+// Speed: only the 4 rows near the ball are checked (was: every bubble), squared distance, no array allocations.
+const HIT2=(D-5)*(D-5);
+function hit(px,py){if(py>SY+4)return true;const r0=Math.floor((py-R)/H);
+for(let r=Math.max(0,r0-1),e=Math.min(grid.length-1,r0+2);r<=e;r++){const l=grid[r],o=odd(r)?R:0,dy=R+r*H-py;if(dy*dy>=HIT2)continue;
+for(let c=0,n=l.length;c<n;c++){if(l[c]==null)continue;const dx=R+c*D+o-px;if(dx*dx+dy*dy<HIT2)return true}}return false}
 function move(o){o.x+=o.dx*2;o.y+=o.dy*2;if(o.y<R&&o.dy<0&&o.power!=='row'&&o.power!=='color'){o.y=R;o.dy=Math.abs(o.dy)}// top wall bounces normal shots, like the side walls
 if(o.x<R){o.x=R;o.dx=Math.abs(o.dx)}if(o.x>W-R){o.x=W-R;o.dx=-Math.abs(o.dx)}}
 function path(){const o={x:SX,y:SY,dx:Math.cos(angle),dy:Math.sin(angle),power:curPower},t=performance.now(),flow=Math.floor(t/45)%8;
@@ -246,7 +250,7 @@ const pc=curPower?'#ffd23f':COLORS[cur];x.save();x.fillStyle=pc;x.shadowColor=pc
 // Easy/medium: follow the whole path (all bounces) so the ring always shows the real landing cell. Hard: short guide, ring only if it lands within it.
 const full=L().aim>=800;let i=1,n=0,done=false;
 const pierce=curPower==='row'||curPower==='color';
-for(;i<6000;i++){if(pierce?o.y<-R:hit(o.x,o.y)){done=!pierce;break}move(o);if(cfg.traj&&(full||i<L().aim)&&i%8==flow){const wave=Math.max(0,Math.sin(n++*.7-t/110));x.beginPath();x.arc(o.x,o.y,2.5+wave*2,0,7);x.fill()}}
+for(;i<3500;i++){if(pierce?o.y<-R:hit(o.x,o.y)){done=!pierce;break}move(o);if(cfg.traj&&(full||i<L().aim)&&i%8==flow){const wave=Math.max(0,Math.sin(n++*.7-t/110));x.beginPath();x.arc(o.x,o.y,2.5+wave*2,0,7);x.fill()}}
 if(cfg.aim&&done&&(full||i<L().aim)){const p=Math.sin(t/150),[a,b]=pos(...cellFor(o.x,o.y));x.strokeStyle=pc;x.lineWidth=2.5;x.beginPath();x.arc(a,b,R-3+p*2,0,7);x.stroke();
 x.setLineDash([9,7]);x.lineDashOffset=-t/40;x.lineWidth=1.5;x.beginPath();x.arc(a,b,R+5+p*2,0,7);x.stroke()}x.restore()}
 // red line: moving light, blinks faster when bubbles come close
@@ -369,7 +373,15 @@ else if(col===3){for(let i=0;i<10;i++){const q=-Math.PI/2+i*Math.PI/5,d=i%2?r*.4
 else if(col===4){x.moveTo(a,b-r*1.1);x.lineTo(a+r*.9,b);x.lineTo(a,b+r*1.1);x.lineTo(a-r*.9,b);x.closePath()}
 else{const w=r*.38;x.moveTo(a-w,b-r);x.lineTo(a+w,b-r);x.lineTo(a+w,b-w);x.lineTo(a+r,b-w);x.lineTo(a+r,b+w);x.lineTo(a+w,b+w);x.lineTo(a+w,b+r);x.lineTo(a-w,b+r);x.lineTo(a-w,b+w);x.lineTo(a-r,b+w);x.lineTo(a-r,b-w);x.lineTo(a-w,b-w);x.closePath()}
 x.fill();x.stroke();x.restore()}
-function dot(a,b,col,s=R-1){if(s<=0)return;s*=SZ[cfg.size];const C=COLORS[col],S=SHADE[col],th=cfg.theme,ga=x.globalAlpha;
+// Speed: each bubble look (colour, size, theme, glow) is drawn once into a small hidden canvas, then stamped with drawImage every frame.
+const SPR=new Map();let sprKey='';
+function dot(a,b,col,s=R-1){if(s<=0)return;s*=SZ[cfg.size];
+const k=cv.width,sr=Math.round(s*2),key=k+'|'+cfg.theme+'|'+cfg.glow+'|'+(cfg.cb?1:0)+'|'+(LOW?1:0)+'|'+COLORS[col]+SHADE[col]+'|'+col+'|'+sr;
+let sp=SPR.get(key);
+if(!sp){if(SPR.size>400)SPR.clear();const sc=k/W,pad=Math.ceil(sr/2+GLOW[2]*2+10),c2=document.createElement('canvas');c2.width=c2.height=Math.ceil(pad*2*sc);
+const g2=c2.getContext('2d');g2.setTransform(sc,0,0,sc,0,0);if(LOW)Object.defineProperty(g2,'shadowBlur',{get(){return 0},set(){}});const keep=x;x=g2;try{dotSlow(pad,pad,col,sr/2/SZ[cfg.size])}finally{x=keep}sp={c:c2,pad};SPR.set(key,sp)}
+x.drawImage(sp.c,a-sp.pad,b-sp.pad,sp.pad*2,sp.pad*2)}
+function dotSlow(a,b,col,s){s*=SZ[cfg.size];const C=COLORS[col],S=SHADE[col],th=cfg.theme,ga=x.globalAlpha;
 x.save();if(cfg.glow){x.shadowColor=C;x.shadowBlur=GLOW[cfg.glow]}
 if(th===4){x.fillStyle='#0b1226';x.beginPath();x.arc(a,b,s-.5,0,7);x.fill();x.strokeStyle=C;x.lineWidth=3;x.shadowColor=C;x.shadowBlur=Math.max(8,GLOW[cfg.glow]);x.stroke();x.shadowBlur=0;x.globalAlpha=ga*.9;x.fillStyle=C;x.beginPath();x.arc(a,b,s*.38,0,7);x.fill()}
 else if(th===2){x.fillStyle=C;x.beginPath();x.arc(a,b,s-.5,0,7);x.fill();x.shadowBlur=0;x.strokeStyle=S;x.lineWidth=2;x.stroke()}
