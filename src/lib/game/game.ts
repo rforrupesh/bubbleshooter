@@ -202,7 +202,7 @@ const each=(lost.length>=5?30:20)*m;
 lost.forEach(([a,d,v])=>{const [u,w]=pos(a,d);pops.push({x:u,y:w,s:'+'+each,size:15,t:0});drop(a,d,v);grid[a][d]=null;score+=each});
 if(lost.length)pops.push({x:MID,y:HEIGHT-360,s:tr.dropBonus+lost.length*each,size:28,t:0});
 if(score>before)play('drop',same.length*.05);
-cheer(Math.max(streak>=2?Math.min(streak-1,5):0,lost.length>=12?5:lost.length>=8?4:lost.length>=5?3:0,same.length>=6?2:same.length>=5?1:0))}
+{const tot=same.length+lost.length;cheer(Math.max(streak>=2?Math.min(streak-1,5):0,tot>=18?5:tot>=14?4:tot>=10?3:tot>=7?2:tot>=5?1:0))}}
 else{streak=0;miss++;play('stick')}
 if(score>start0){const n=score-start0;pops.push({x:Math.max(50,Math.min(W-50,at[0])),y:at[1]+20,s:'+'+n+(m>1?' x'+m:''),size:24,t:0});
 if(n>=60){shake=Math.min(14,n/10);pops.push({x:MID,y:HEIGHT-230,s:n>=120?tr.fantastic:tr.great,size:34,t:0})}}
