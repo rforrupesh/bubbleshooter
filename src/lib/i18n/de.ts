@@ -337,6 +337,7 @@ const de: Strings = {
     "aim": "Zielhilfe",
     "nextv": "Vorschau nächste Blase",
     "traj": "Flugbahnlinie",
+    "blink": "Zielhilfe blinkt",
     "left": "Linkshänder-Modus",
     "cb": "Farbenblind-Modus",
     "diff": "Schwierigkeit",

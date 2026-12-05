@@ -337,6 +337,7 @@ const fr: Strings = {
     "aim": "Guide de visée",
     "nextv": "Aperçu de la prochaine bulle",
     "traj": "Ligne de trajectoire",
+    "blink": "Clignotement de la visée",
     "left": "Mode gaucher",
     "cb": "Mode daltonien",
     "diff": "Difficulté",

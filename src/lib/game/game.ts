@@ -245,12 +245,12 @@ for(let r=Math.max(0,r0-1),e=Math.min(grid.length-1,r0+2);r<=e;r++){const l=grid
 for(let c=0,n=l.length;c<n;c++){if(l[c]==null)continue;const dx=R+c*D+o-px;if(dx*dx+dy*dy<HIT2)return true}}return false}
 function move(o){o.x+=o.dx*2;o.y+=o.dy*2;if(o.y<R&&o.dy<0&&o.power!=='row'&&o.power!=='color'){o.y=R-1;o.dx=o.dy=0}// top wall: the shot sticks to the top row (only side walls bounce)
 if(o.x<R){o.x=R;o.dx=Math.abs(o.dx)}if(o.x>W-R){o.x=W-R;o.dx=-Math.abs(o.dx)}}
-function path(){const o={x:SX,y:SY,dx:Math.cos(angle),dy:Math.sin(angle),power:curPower},t=performance.now(),flow=Math.floor(t/45)%8;
+function path(){const o={x:SX,y:SY,dx:Math.cos(angle),dy:Math.sin(angle),power:curPower},t=cfg.blink?performance.now():0,flow=Math.floor(t/45)%8;
 const pc=curPower?'#ffd23f':COLORS[cur];x.save();x.fillStyle=pc;x.shadowColor=pc;x.shadowBlur=12;
 // Easy/medium: follow the whole path (all bounces) so the ring always shows the real landing cell. Hard: short guide, ring only if it lands within it.
 const full=L().aim>=800;let i=1,n=0,done=false,bn=0;
 const pierce=curPower==='row'||curPower==='color';
-for(;i<3500;i++){if(pierce?o.y<-R:hit(o.x,o.y)){done=!pierce;break}const pdx=o.dx,pdy=o.dy;move(o);if(pdx!==o.dx||pdy!==o.dy)bn++;if(cfg.traj&&(full||i<L().aim)&&i%8==flow){x.globalAlpha=bn?Math.max(.35,.8-bn*.15):1;const wave=Math.max(0,Math.sin(n++*.7-t/110));x.beginPath();x.arc(o.x,o.y,2.5+wave*2,0,7);x.fill()}}
+for(;i<3500;i++){if(pierce?o.y<-R:hit(o.x,o.y)){done=!pierce;break}const pdx=o.dx,pdy=o.dy;move(o);if(pdx!==o.dx||pdy!==o.dy)bn++;if(cfg.traj&&(full||i<L().aim)&&i%8==flow){x.globalAlpha=bn?Math.max(.35,.8-bn*.15):1;const wave=cfg.blink?Math.max(0,Math.sin(n++*.7-t/110)):.35;x.beginPath();x.arc(o.x,o.y,2.5+wave*2,0,7);x.fill()}}
 x.globalAlpha=1;if(cfg.aim&&done&&(full||i<L().aim)){const p=Math.sin(t/150),[a,b]=pos(...cellFor(o.x,o.y));x.strokeStyle=pc;x.lineWidth=2.5;x.beginPath();x.arc(a,b,R-3+p*2,0,7);x.stroke();
 x.setLineDash([9,7]);x.lineDashOffset=-t/40;x.lineWidth=1.5;x.beginPath();x.arc(a,b,R+5+p*2,0,7);x.stroke()}x.restore()}
 // red line: moving light, blinks faster when bubbles come close
@@ -335,8 +335,8 @@ if(hit(ball.x,ball.y))land()}
 if(ball){trail.push([ball.x,ball.y]);if(trail.length>8)trail.shift()}else trail=[]}
 const SHADE=['#b81f35','#0f64c4','#1f9e3d','#c98a00','#7b2cbf','#c85f00'];
 // ---- Customize: settings are saved in localStorage 'custom' and applied live ----
-const CZ_MAX={theme:5,colors:5,bg:13,cannon:5,size:3,glow:3,pop:4,particles:4,shake:4,speed:3,mode:3,ui:3,aim:2,nextv:2,traj:2,left:2,cb:2,reduce:2};
-const CZ_DEF={theme:3,colors:0,bg:0,cannon:0,size:1,glow:0,pop:0,particles:2,shake:2,speed:1,mode:0,ui:1,aim:1,nextv:1,traj:1,left:0,cb:0,reduce:matchMedia('(prefers-reduced-motion:reduce)').matches?1:0};
+const CZ_MAX={theme:5,colors:5,bg:13,cannon:5,size:3,glow:3,pop:4,particles:4,shake:4,speed:3,mode:3,ui:3,aim:2,nextv:2,traj:2,blink:2,left:2,cb:2,reduce:2};
+const CZ_DEF={theme:3,colors:0,bg:0,cannon:0,size:1,glow:0,pop:0,particles:2,shake:2,speed:1,mode:0,ui:1,aim:1,nextv:1,traj:1,blink:1,left:0,cb:0,reduce:matchMedia('(prefers-reduced-motion:reduce)').matches?1:0};
 const cfg={...CZ_DEF};
 try{const d=JSON.parse(localStorage.getItem('custom')||'{}');for(const k in CZ_MAX)if(Number.isInteger(d[k])&&d[k]>=0&&d[k]<CZ_MAX[k])cfg[k]=d[k]}catch(e){}
 const saveCfg=()=>{try{localStorage.setItem('custom',JSON.stringify(cfg))}catch(e){}};
@@ -518,7 +518,7 @@ vs.onchange=()=>{unlock();play('pop')};
 if(!(navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches)){const r=$('row-left');if(r){r.hidden=true;r.style.display='none'}}
 if(!CAN_VIB){$('vibrow').hidden=true;$('vibrow').style.display='none'}
 // Customize panel
-const SELK=['theme','colors','bg','cannon','size','glow','pop','particles','shake','speed','mode','ui'],TOGK=['aim','nextv','traj','left','cb','reduce'];
+const SELK=['theme','colors','bg','cannon','size','glow','pop','particles','shake','speed','mode','ui'],TOGK=['aim','nextv','traj','blink','left','cb','reduce'];
 function applyCfg(){applyPalette();cv.style.background=bgCss();const br=$('bgimgrow');if(br)br.style.display=cfg.bg===12?'flex':'none';
 root.classList.toggle('light',isL());document.documentElement.setAttribute('data-bs-theme',isL()?'light':'dark');dispatchEvent(new Event('themesync'));root.classList.toggle('lefty',!!cfg.left);root.classList.toggle('reduce',!!cfg.reduce);
 root.style.setProperty('--ui',[.85,1,1.2][cfg.ui]);

@@ -337,6 +337,7 @@ const en = {
     "aim": "Aim Guide",
     "nextv": "Next Bubble Preview",
     "traj": "Trajectory Line",
+    "blink": "Aim Line Blink",
     "left": "Left-Handed Mode",
     "cb": "Color-Blind Mode",
     "diff": "Difficulty",
