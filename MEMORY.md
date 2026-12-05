@@ -1,5 +1,5 @@
 # Project memory
-Last update: 2026-12-05 (owner chose: NO top-wall bounce, shot sticks at top row (removed topOK); performance: bubble sprite cache `dot()`/`dotSlow()`, fast `hit()`, path cap 3500)
+Last update: 2026-12-05 (hop before pop `HOP=9` in pop(); owner chose: NO top-wall bounce, shot sticks at top row (removed topOK); performance: bubble sprite cache `dot()`/`dotSlow()`, fast `hit()`, path cap 3500)
 
 ## Owner
 - Talks in Hinglish, short requests, often with typos. Uses PC, phone and tablet matter.

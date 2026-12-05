@@ -185,8 +185,8 @@ bump(r,c);
 const same=flood([[r,c]],v=>v===col);const start0=score,at=pos(r,c);let m=1;
 if(same.length>=3){miss=0;m=Math.min(5,++streak)*(rnd()<.12?2:1);const glow=same.length>3,chain=spread(r,c,same);
 if(glow){const par={},kid=new Set,sd={},sl={},mid=(s,t)=>[(s[0]+t[0])/2,(s[1]+t[1])/2];chain.forEach(([a,d,f])=>{par[a+','+d]=f;if(f)kid.add(String(f))});
-chain.forEach(([a,d,f],i)=>{if(!f)return;const p=pos(...f),n=pos(a,d),g=par[String(f)],A=g?mid(pos(...g),p):p,k=a+','+d,B=kid.has(k)?mid(p,n):n,s0=g?sd[String(f)]+sl[String(f)]:0,len=Math.hypot(p[0]-A[0],p[1]-A[1])+Math.hypot(B[0]-p[0],B[1]-p[1]);sd[k]=s0;sl[k]=len;fx.push({link:true,A,C:p,B,s0,len,col,s:i*4,t:-i*4})})}
-chain.forEach(([a,d],i)=>{pop(a,d,col,glow?i*4+8:i*3,glow);play('pop',glow?i*.067+.13:i*.05,i+(streak-1)*2);grid[a][d]=null});score+=same.length*(10+(same.length-3)*5)*m;
+chain.forEach(([a,d,f],i)=>{if(!f)return;const p=pos(...f),n=pos(a,d),g=par[String(f)],A=g?mid(pos(...g),p):p,k=a+','+d,B=kid.has(k)?mid(p,n):n,s0=g?sd[String(f)]+sl[String(f)]:0,len=Math.hypot(p[0]-A[0],p[1]-A[1])+Math.hypot(B[0]-p[0],B[1]-p[1]);sd[k]=s0;sl[k]=len;fx.push({link:true,A,C:p,B,s0,len,col,s:i*4,t:-i*4-(cfg.reduce?0:HOP)})})}
+chain.forEach(([a,d],i)=>{pop(a,d,col,glow?i*4+8:i*3,glow);play('pop',(glow?i*.067+.13:i*.05)+(cfg.reduce?0:HOP/60),i+(streak-1)*2);grid[a][d]=null});score+=same.length*(10+(same.length-3)*5)*m;
 const top=grid[0].map((_,i)=>[0,i]);const held=new Set(flood(top,()=>true).map(String));const before=score;
 const lost=[];grid.forEach((l,a)=>l.forEach((v,d)=>{if(v!=null&&!held.has(a+','+d))lost.push([a,d,v])}));
 maxStreak=Math.max(maxStreak,streak);maxDrop=Math.max(maxDrop,lost.length);
@@ -268,7 +268,9 @@ if(k<1){x.beginPath();x.arc(u,w,5+Math.sin(f.t*.8)*2,0,7);x.fill()}
 else for(let c=f.s0+(((f.t+f.s)*3-f.s0)%48+48)%48;c<f.s0+f.len;c+=48){const v=(c-f.s0)/f.len,q=1-v;x.beginPath();x.arc(q*q*A[0]+2*v*q*C[0]+v*v*B[0],q*q*A[1]+2*v*q*C[1]+v*v*B[1],3.5,0,7);x.fill()}
 x.restore();return f.t<40}
 function halo(f){x.save();x.shadowColor='#fff';x.shadowBlur=35;x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(f.x,f.y,R,0,7);x.stroke();x.restore()}
-function pop(r,c,col,wait,glow){gamePops++;life++;const [a,b]=pos(r,c);fx.push({x:a,y:b,col,glow,t:-wait})}
+// HOP: matched bubbles jump up a little first, then pop (reduced-motion: no hop)
+const HOP=9;
+function pop(r,c,col,wait,glow){gamePops++;life++;const [a,b]=pos(r,c),h=cfg.reduce?0:HOP;fx.push({x:a,y:b,col,glow,t:-wait-h,hop:h})}
 function drop(r,c,col){gamePops++;life++;const [a,b]=pos(r,c);fx.push({x:a,y:b,col,fall:true,vx:Math.random()*2-1,vy:-2,t:0})}
 let spawn=[];
 function effects(){fx=fx.filter(f=>{f.t+=dt;
@@ -300,7 +302,7 @@ if(f.fall){const ly=R+(LIMIT-1)*H-R+2,y0=f.y;f.vy+=.4*dt;f.x+=f.vx*dt;f.y+=f.vy*
 // falling bubble touches the red line: it pops there, with sound
 if(y0<ly&&f.y>=ly){spawn.push({x:f.x,y:ly,col:f.col,glow:false,t:0});play('pop');return false}
 dot(f.x,f.y,f.col);return f.y<HEIGHT+40}
-if(f.t<0){dot(f.x,f.y,f.col);if(f.glow&&f.t>-10&&!LOW)halo(f);return true}
+if(f.t<0){const hp=f.hop&&f.t>-f.hop?Math.sin(Math.PI*(f.t+f.hop)/f.hop):0;if(hp>0){const z=1+hp*.12;x.save();x.translate(f.x,f.y-hp*14);x.scale(z,z);dot(0,0,f.col);x.restore()}else dot(f.x,f.y,f.col);if(f.glow&&f.t>-10&&!LOW)halo(f);return true}
 const [px,py,c]=[f.x,f.y,COLORS[f.col]],ps=(LOW||fx.length>45)?3:popStyle();
 if(ps===3){const k=Math.min(1,f.t/12);x.save();x.globalAlpha=1-k;dot(px,py,f.col,(R-1)*(1-k*.5));x.restore();return f.t<12}
 if(f.t<=9){const k=f.t/9,w=Math.sin(k*Math.PI*3)*.14*(1-k),r=(R-1)*(1+k*.3);
