@@ -143,3 +143,4 @@ Last update: 2026-12-05 (voice cheers by total popped 5/7/10/14/18 or combo 2-6 
 
 - Start rows: all levels start with 7 rows (`LEVELS.*.rows`), and `turnEnd()` refills from the top so the board always has at least 7 rows (was 3).
 - Lightning bubble: every turn 20% chance (`BOLTP`) that one bubble gets a ⚡ flag (row.z = Set of columns, like gold row.g; one at a time, saved as `bolt`). The moment a shot lands next to it, `zap()` pops every bubble of its color in its row and its column (column = same x band), loose bubbles fall, `blast:'bolt'` cross-lightning fx.
+- Every popped bubble now shows its own '+value' text (match, bomb/fire/rocket, lightning; dropped bubbles already did). `pops` cap raised 14 -> 40.

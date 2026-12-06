@@ -193,7 +193,7 @@ const same=flood([[r,c]],v=>v===col);const start0=score,at=pos(r,c);let m=1;
 if(same.length>=3){miss=0;m=Math.min(5,++streak)*(rnd()<.12?2:1);const glow=same.length>3,chain=spread(r,c,same);
 if(glow){const par={},kid=new Set,sd={},sl={},mid=(s,t)=>[(s[0]+t[0])/2,(s[1]+t[1])/2];chain.forEach(([a,d,f])=>{par[a+','+d]=f;if(f)kid.add(String(f))});
 chain.forEach(([a,d,f],i)=>{if(!f)return;const p=pos(...f),n=pos(a,d),g=par[String(f)],A=g?mid(pos(...g),p):p,k=a+','+d,B=kid.has(k)?mid(p,n):n,s0=g?sd[String(f)]+sl[String(f)]:0,len=Math.hypot(p[0]-A[0],p[1]-A[1])+Math.hypot(B[0]-p[0],B[1]-p[1]);sd[k]=s0;sl[k]=len;fx.push({link:true,A,C:p,B,s0,len,col,s:i*4,t:-i*4-(cfg.reduce?0:HOP)})})}
-chain.forEach(([a,d],i)=>{pop(a,d,col,glow?i*4+8:i*3,glow);play('pop',(glow?i*.067+.13:i*.05)+(cfg.reduce?0:HOP/60),i+(streak-1)*2);grid[a][d]=null});score+=same.length*(10+(same.length-3)*5)*m;
+const pv=(10+(same.length-3)*5)*m;chain.forEach(([a,d],i)=>{{const [pu,pw]=pos(a,d);pops.push({x:pu,y:pw,s:'+'+pv,size:15,t:0})}pop(a,d,col,glow?i*4+8:i*3,glow);play('pop',(glow?i*.067+.13:i*.05)+(cfg.reduce?0:HOP/60),i+(streak-1)*2);grid[a][d]=null});score+=same.length*(10+(same.length-3)*5)*m;
 const top=grid[0].map((_,i)=>[0,i]);const held=new Set(flood(top,()=>true).map(String));const before=score;
 const lost=[];grid.forEach((l,a)=>l.forEach((v,d)=>{if(v!=null&&!held.has(a+','+d))lost.push([a,d,v])}));
 maxStreak=Math.max(maxStreak,streak);maxDrop=Math.max(maxDrop,lost.length);
@@ -226,7 +226,7 @@ const got=[];grid.forEach((l,a)=>l.forEach((v,d)=>{if(v==null)return;const [u,w]
 if(type==='bomb'?Math.hypot(u-ox,w-oy)<BOMBR:hc&&(type==='row'?a===hc[0]:v===grid[hc[0]][hc[1]]))got.push([a,d,v,Math.hypot(u-ox,w-oy)])}));
 got.sort((a,b)=>a[3]-b[3]);
 fx.push({blast:type,rays:Array.from({length:26},()=>({a:Math.random()*Math.PI*2,l:BOMBR*(.8+Math.random()*1.2),w:2.5+Math.random()*3.5,j:14+Math.random()*22})),parts:Array.from({length:NP},(_,i)=>({a:i/NP*Math.PI*2+Math.random()*.3,v:BOMBR*(.6+Math.random()*.9),c:i%6,s:3+Math.random()*4})),x:ox,y:type==='row'&&hc?pos(hc[0],0)[1]:oy,t:0,pts:got.map(([a,d])=>pos(a,d))});
-got.forEach(([a,d,v],i)=>{pop(a,d,v,Math.min(i,20)*2,true);play('pop',Math.min(i,20)*.03,i>>1);grid[a][d]=null;score+=30});
+got.forEach(([a,d,v],i)=>{{const [pu,pw]=pos(a,d);pops.push({x:pu,y:pw,s:'+30',size:15,t:0})}pop(a,d,v,Math.min(i,20)*2,true);play('pop',Math.min(i,20)*.03,i>>1);grid[a][d]=null;score+=30});
 const held=new Set(flood(grid[0].map((_,i)=>[0,i]),()=>true).map(String)),lost=[];
 grid.forEach((l,a)=>l.forEach((v,d)=>{if(v!=null&&!held.has(a+','+d))lost.push([a,d,v])}));
 maxDrop=Math.max(maxDrop,lost.length);if(got.length+lost.length>=10)award('big');
@@ -243,7 +243,7 @@ function zap(a,d){const col=grid[a][d],[ox,oy]=pos(a,d),start0=score,got=[];stre
 grid.forEach((l,r)=>l.forEach((v,c)=>{if(v!==col)return;const [u,w]=pos(r,c);if(r===a||Math.abs(u-ox)<=R+1)got.push([r,c,Math.hypot(u-ox,w-oy)])}));
 got.sort((p,q)=>p[2]-q[2]);
 fx.push({blast:'bolt',x:ox,y:oy,t:0});
-got.forEach(([r,c],i)=>{pop(r,c,col,Math.min(i,20)*2,true);play('pop',Math.min(i,20)*.03,i>>1);grid[r][c]=null;score+=30});
+got.forEach(([r,c],i)=>{{const [pu,pw]=pos(r,c);pops.push({x:pu,y:pw,s:'+30',size:15,t:0})}pop(r,c,col,Math.min(i,20)*2,true);play('pop',Math.min(i,20)*.03,i>>1);grid[r][c]=null;score+=30});
 const held=new Set(flood(grid[0].map((_,i)=>[0,i]),()=>true).map(String)),lost=[];
 grid.forEach((l,r)=>l.forEach((v,c)=>{if(v!=null&&!held.has(r+','+c))lost.push([r,c,v])}));
 maxDrop=Math.max(maxDrop,lost.length);if(got.length+lost.length>=10)award('big');
@@ -449,7 +449,7 @@ for(let i=0;i<6;i++){const q=t/500+i*Math.PI/3;x.fillStyle=type==='color'?COLORS
 x.font=Math.round(s*1.05)+'px system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';x.fillText(ic,a,b+1);x.restore()}
 function cannon(){const [c1,c2,c3]=CANNONS[cfg.cannon],neon=cfg.cannon===2;x.save();x.translate(SX,SY);x.rotate(angle);if(neon){x.shadowColor=c2;x.shadowBlur=12;x.strokeStyle=c2;x.lineWidth=2}x.fillStyle=c1;x.fillRect(14-recoil,-9,34,18);if(neon)x.strokeRect(14-recoil,-9,34,18);x.fillStyle=c2;x.fillRect(42-recoil,-11,7,22);x.restore();
 x.save();if(neon){x.shadowColor=c2;x.shadowBlur=12;x.strokeStyle=c2;x.lineWidth=2}x.fillStyle=c3;x.beginPath();x.arc(SX,SY,26,0,7);x.fill();if(neon)x.stroke();x.restore()}
-function texts(){if(pops.length>14)pops=pops.slice(-14);pops=pops.filter(p=>{p.t+=dt;x.globalAlpha=Math.max(0,1-p.t/55);x.fillStyle=INK();x.textAlign='center';
+function texts(){if(pops.length>40)pops=pops.slice(-40);pops=pops.filter(p=>{p.t+=dt;x.globalAlpha=Math.max(0,1-p.t/55);x.fillStyle=INK();x.textAlign='center';
 x.font='bold '+(p.size*Math.min(1,.4+p.t/10))+'px system-ui';x.fillText(p.s,p.x,p.y-p.t*.8);x.globalAlpha=1;return p.t<55})}
 // Impact: neighbouring bubbles move briefly
 function bump(r,c){const [px,py]=pos(r,c);grid.forEach((l,a)=>l.forEach((v,d)=>{if(v==null)return;const [u,w]=pos(a,d),dist=Math.hypot(u-px,w-py);
