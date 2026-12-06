@@ -140,3 +140,6 @@ Last update: 2026-12-05 (voice cheers by total popped 5/7/10/14/18 or combo 2-6 
 
 - Powers redone: Rocket ('row') and Fire ('color') fly straight through the board (`burn()` each step, leave at the top, then `endPierce()` drops loose bubbles). Rocket pops (narrow path, whoosh sound), Fire melts (`melt` fx, wider path, crackle sound). Bomb sticks in its cell, 26-frame fuse (`ball.fuse`), then `boom()`. New noise sounds `fire`, `rocket` in `play()`. Aim preview for Rocket/Fire shows the line to the top without a landing ring. Internal names: bomb / color=fire / row=rocket.
 - Rocket flies at 7 substeps/frame, Fire at 5 (normal shot and Bomb: `SHOT_STEPS` = 12), so the effects are readable.
+
+- Start rows: all levels start with 7 rows (`LEVELS.*.rows`), and `turnEnd()` refills from the top so the board always has at least 7 rows (was 3).
+- Lightning bubble: every turn 20% chance (`BOLTP`) that one bubble gets a ⚡ flag (row.z = Set of columns, like gold row.g; one at a time, saved as `bolt`). The moment a shot lands next to it, `zap()` pops every bubble of its color in its row and its column (column = same x band), loose bubbles fall, `blast:'bolt'` cross-lightning fx.

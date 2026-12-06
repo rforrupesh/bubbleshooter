@@ -188,6 +188,7 @@ while(grid.length<=b[0])grid.push(Array(width(grid.length)).fill(null));
 {const [u,w]=pos(...b);snap={r:b[0],c:b[1],x:ball.x-u,y:ball.y-w}}
 const [r,c]=b,col=ball.col;grid[r][c]=col;ball=null;
 bump(r,c);
+const zb=neigh(r,c).find(([a,d])=>grid[a][d]!=null&&grid[a].z&&grid[a].z.has(d));if(zb){zap(zb[0],zb[1]);return}
 const same=flood([[r,c]],v=>v===col);const start0=score,at=pos(r,c);let m=1;
 if(same.length>=3){miss=0;m=Math.min(5,++streak)*(rnd()<.12?2:1);const glow=same.length>3,chain=spread(r,c,same);
 if(glow){const par={},kid=new Set,sd={},sl={},mid=(s,t)=>[(s[0]+t[0])/2,(s[1]+t[1])/2];chain.forEach(([a,d,f])=>{par[a+','+d]=f;if(f)kid.add(String(f))});
@@ -208,14 +209,14 @@ if(score>start0){const n=score-start0;pops.push({x:Math.max(50,Math.min(W-50,at[
 if(n>=60){shake=Math.min(14,n/10);pops.push({x:MID,y:HEIGHT-230,s:n>=120?tr.fantastic:tr.great,size:34,t:0})}}
 if(streak>1)pops.push({x:MID,y:HEIGHT-290,s:MSG[Math.min(streak-2,4)]+(streak>2?' x'+Math.min(streak,5):''),size:30,t:0});
 turnEnd()}
-function turnEnd(){goldCheck();smallWins();trim();nearClear();
+function turnEnd(){goldCheck();boltClean();smallWins();trim();nearClear();
 if(!grid.length){award('clear');score+=500;cd[POWERS[rnd()*3|0]]=0;shots=0;const pk=newBoard(true);slide=H*grid.length;bumps={};play('win');pops.push({x:MID,y:HEIGHT-270,s:tr.boardCleared,size:32,t:0},{x:MID,y:HEIGHT-232,s:tr.patternNames[pk],size:28,t:0})}
 else{while(grid.length<7){shift^=1;grid.unshift(row(0));slide=H;bumps={};snap=null}
 if(grid.length<LIMIT-4)grace=2;if(++shots%L().every==0){if(grid.length>=LIMIT-2&&grace>0){grace--;shots--;pops.push({x:MID,y:HEIGHT-330,s:tr.takeTime,size:24,t:0})}else{const g=grid[0],calm=grid.length>=LIMIT-3;shift^=1;grid.unshift(calm?Array.from({length:width(0)},(_,i)=>g[Math.min(i,g.length-1)]??(rnd()*L().colors|0)):row(0));slide=H;bumps={};snap=null}}
 if(grid.length>=LIMIT){over=true;overAt=performance.now()}}
 const left=new Set(grid.flat());if(!over&&!left.has(next))next=pick();
 if(over)play('over',.4);
-cur=next;next=pick();goldSpawn();
+cur=next;next=pick();goldSpawn();boltSpawn();
 hud();save()}
 // Power bubble lands: clears bubbles by type, then loose bubbles fall like after a normal pop
 function shock(){const st=document.querySelector('.bubble-game .stage');if(!st||cfg.reduce||!SK())return;st.classList.remove('shock');void st.offsetWidth;st.classList.add('shock')}
@@ -233,6 +234,23 @@ lost.forEach(([a,d,v])=>{const [u,w]=pos(a,d);pops.push({x:u,y:w,s:'+30',size:15
 if(lost.length)pops.push({x:MID,y:HEIGHT-360,s:tr.dropBonus+lost.length*30,size:28,t:0});
 pops.push({x:MID,y:HEIGHT-300,s:tr.powerNames[POWERS.indexOf(type)]+'  +'+(score-start0),size:34,t:0});
 shake=type==='bomb'?30:16;punch=type==='bomb'?1:.5;if(type==='bomb'&&!cfg.reduce){hitUntil=performance.now()+110;slowUntil=performance.now()+900}pcx=ox;pcy=oy;shock();play('boom');play('drop',.2);turnEnd()}
+// LIGHTNING BUBBLE: now and then one bubble gets a bolt (flag on its row: row.z = Set of columns). The moment a shot touches it, every bubble of its color in its row and its column pops.
+const boltCells=()=>{const o=[];grid.forEach((l,a)=>l.z&&l.z.forEach(c=>o.push([a,c])));return o};
+function boltClean(){grid.forEach(l=>{if(l.z)[...l.z].forEach(c=>{if(l[c]==null)l.z.delete(c)})})}
+const BOLTP=.2; // chance per turn that a lightning bubble appears (only one at a time)
+function boltSpawn(){if(over||boltCells().length||rnd()>BOLTP)return;const cells=[];grid.forEach((l,a)=>l.forEach((v,c)=>{if(v!=null&&!(l.g&&l.g.has(c)))cells.push([a,c])}));if(!cells.length)return;const [a,c]=cells[rnd()*cells.length|0];(grid[a].z||(grid[a].z=new Set())).add(c)}
+function zap(a,d){const col=grid[a][d],[ox,oy]=pos(a,d),start0=score,got=[];streak=0;miss=0;
+grid.forEach((l,r)=>l.forEach((v,c)=>{if(v!==col)return;const [u,w]=pos(r,c);if(r===a||Math.abs(u-ox)<=R+1)got.push([r,c,Math.hypot(u-ox,w-oy)])}));
+got.sort((p,q)=>p[2]-q[2]);
+fx.push({blast:'bolt',x:ox,y:oy,t:0});
+got.forEach(([r,c],i)=>{pop(r,c,col,Math.min(i,20)*2,true);play('pop',Math.min(i,20)*.03,i>>1);grid[r][c]=null;score+=30});
+const held=new Set(flood(grid[0].map((_,i)=>[0,i]),()=>true).map(String)),lost=[];
+grid.forEach((l,r)=>l.forEach((v,c)=>{if(v!=null&&!held.has(r+','+c))lost.push([r,c,v])}));
+maxDrop=Math.max(maxDrop,lost.length);if(got.length+lost.length>=10)award('big');
+lost.forEach(([r,c,v])=>{const [u,w]=pos(r,c);pops.push({x:u,y:w,s:'+30',size:15,t:0});drop(r,c,v);grid[r][c]=null;score+=30});
+if(lost.length)pops.push({x:MID,y:HEIGHT-360,s:tr.dropBonus+lost.length*30,size:28,t:0});
+pops.push({x:MID,y:HEIGHT-300,s:'⚡ +'+(score-start0),size:34,t:0});
+shake=18;punch=.6;pcx=ox;pcy=oy;shock();play('boom');play('drop',.2);turnEnd()}
 // VARIABLE REWARD: now and then one bubble turns golden (a flag on its row: row.g = Set of columns, so it moves with the row).
 // Pop it in any way (match, drop, bomb, fire, rocket) and get a surprise: bonus points, a free power, or a rare jackpot. Nobody knows which one.
 const goldCells=()=>{const o=[];grid.forEach((l,a)=>l.g&&l.g.forEach(c=>o.push([a,c])));return o};
@@ -298,6 +316,7 @@ const fade=Math.max(0,1-Math.max(0,f.t-6)/36),pr=Math.min(1,f.t/8);
 if(fade>0)f.rays.forEach(q=>{x.globalAlpha=fade;x.lineWidth=q.w*fade+.8;const L2=q.l*(1-(1-pr)**3);x.beginPath();x.moveTo(f.x,f.y);
 for(let j=1;j<=6;j++){const d=L2*j/6,jt=j<6?Math.sin(j*7.1+q.a*13+Math.floor(f.t*1.2)*5.3)*q.j*.5:0;x.lineTo(f.x+Math.cos(q.a)*d-Math.sin(q.a)*jt,f.y+Math.sin(q.a)*d+Math.cos(q.a)*jt)}x.stroke()});
 const wr=Math.min(1,f.t/18);if(wr<1){x.globalAlpha=1-wr;x.lineWidth=9*(1-wr)+1;x.beginPath();x.arc(f.x,f.y,BOMBR*1.4*(1-(1-wr)**3),0,7);x.stroke()}}
+else if(f.blast==='bolt'){x.shadowColor=x.strokeStyle='#ffe14a';x.lineWidth=5*(1-k)+1.5;x.shadowBlur=24;const zig=(x0,y0,x1,y1)=>{x.beginPath();x.moveTo(x0,y0);for(let j=1;j<14;j++){const t=j/14,o=(Math.random()-.5)*18;x.lineTo(x0+(x1-x0)*t+(y1===y0?0:o),y0+(y1-y0)*t+(x1===x0?0:o))}x.lineTo(x1,y1);x.stroke()};zig(0,f.y,W,f.y);zig(f.x,0,f.x,HEIGHT);x.strokeStyle='#fff';x.lineWidth=1.5;zig(0,f.y,W,f.y);zig(f.x,0,f.x,HEIGHT)}
 else if(f.blast==='row'){const h=10*(1-k)+2;x.shadowColor='#35d0ff';x.fillStyle='#fff';x.fillRect(0,f.y-h,W,h*2)}
 else{x.shadowColor=x.strokeStyle='#e9b8ff';x.lineWidth=3;if(f.t<14)f.pts.forEach(([u,v])=>{x.beginPath();x.moveTo(f.x,f.y);x.lineTo((f.x+u)/2+(Math.random()-.5)*20,(f.y+v)/2+(Math.random()-.5)*20);x.lineTo(u,v);x.stroke()})}
 x.restore();return f.t<life}
@@ -446,7 +465,8 @@ if(cfg.reduce)slide=0;slide*=.85**fs;shake*=.88**fs;recoil*=.85**fs;punch*=.94**
 x.save();x.translate((Math.random()-.5)*shake*SK(),(Math.random()-.5)*shake*SK());
 if(punch>.01&&SK()>0){const sc=1+punch*.07*SK();x.translate(pcx,pcy);x.scale(sc,sc);x.translate(-pcx,-pcy)}
 grid.forEach((l,r)=>l.forEach((v,c)=>{if(v==null)return;const [a,b]=pos(r,c),[u,w]=offset(r,c);const q=snap&&snap.r==r&&snap.c==c?snap:null;dot(a+u+(q?q.x:0),b+w-slide+(q?q.y:0),v);
-if(l.g&&l.g.has(c)){const t=performance.now()/260,px=a+u+(q?q.x:0),py=b+w-slide+(q?q.y:0);x.save();x.strokeStyle='#ffd23f';x.shadowColor='#ffd23f';x.shadowBlur=14;x.lineWidth=3;x.globalAlpha=.7+.3*Math.sin(t);x.beginPath();x.arc(px,py,R+2+Math.sin(t)*1.5,0,7);x.stroke();x.globalAlpha=1;x.fillStyle='#fff';x.font='bold 15px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText('★',px,py+1);x.restore()}}));
+if(l.g&&l.g.has(c)){const t=performance.now()/260,px=a+u+(q?q.x:0),py=b+w-slide+(q?q.y:0);x.save();x.strokeStyle='#ffd23f';x.shadowColor='#ffd23f';x.shadowBlur=14;x.lineWidth=3;x.globalAlpha=.7+.3*Math.sin(t);x.beginPath();x.arc(px,py,R+2+Math.sin(t)*1.5,0,7);x.stroke();x.globalAlpha=1;x.fillStyle='#fff';x.font='bold 15px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText('★',px,py+1);x.restore()}
+if(l.z&&l.z.has(c)){const t=performance.now()/120,px=a+u+(q?q.x:0),py=b+w-slide+(q?q.y:0);x.save();x.strokeStyle='#fff36b';x.shadowColor='#fff36b';x.shadowBlur=16;x.lineWidth=3;x.globalAlpha=.65+.35*Math.sin(t);x.beginPath();x.arc(px,py,R+2,0,7);x.stroke();x.globalAlpha=1;x.fillStyle='#fff';x.font='bold 17px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText('⚡',px,py+1);x.restore()}}));
 if(snap){snap.x*=.6;snap.y*=.6;if(Math.hypot(snap.x,snap.y)<.5)snap=null}
 const ly=R+(LIMIT-1)*H-R+2;dangerLine(ly);
 if(!ball&&!over&&(cfg.aim||cfg.traj))path();
@@ -500,9 +520,9 @@ function inSwap(e){if(!cfg.nextv)return false;const q=cv.getBoundingClientRect()
 function pauseLabel(){menu.hidden=!paused;rankBar();menu.querySelector('p').textContent=score>0&&!over?hook():tr.tagline;go.innerHTML=ICON.play+(started?tr.resume:score>0?tr.cont:tr.play)}
 function setPause(v){paused=v&&!over;pauseLabel()}
 var saveT=0;function save(){clearTimeout(saveT);saveT=setTimeout(saveNow,250)}
-function saveNow(){clearTimeout(saveT);if(daily)return;try{localStorage.setItem(SAVEKEY,JSON.stringify({grid,shift,cur,next,shots,score,level,over,record,beaten,mile,badges,maxStreak,maxDrop,curPower,cd,gold:goldCells()}))}catch(e){}}
+function saveNow(){clearTimeout(saveT);if(daily)return;try{localStorage.setItem(SAVEKEY,JSON.stringify({grid,shift,cur,next,shots,score,level,over,record,beaten,mile,badges,maxStreak,maxDrop,curPower,cd,gold:goldCells(),bolt:boltCells()}))}catch(e){}}
 function restore(){try{const d=JSON.parse(localStorage.getItem(SAVEKEY));if(!d||!LEVELS[d.level]||!d.grid.length)return false;
-({grid,shift,cur,next,shots,score,level}=d);(d.gold||[]).forEach(([a,c])=>{if(grid[a]&&grid[a][c]!=null)(grid[a].g||(grid[a].g=new Set())).add(c)});over=!!d.over;record=score?d.record??best:best;beaten=!!d.beaten;mile=d.mile??passed(score);badges=d.badges||[];maxStreak=d.maxStreak||0;maxDrop=d.maxDrop||0;curPower=POWERS.includes(d.curPower)?d.curPower:null;cd={...CD};POWERS.forEach(q=>{const v=d.cd&&d.cd[q];if(Number.isFinite(v))cd[q]=Math.max(0,Math.min(CD[q],v))});sel.value=level;hud();return true}catch(e){return false}}
+({grid,shift,cur,next,shots,score,level}=d);(d.gold||[]).forEach(([a,c])=>{if(grid[a]&&grid[a][c]!=null)(grid[a].g||(grid[a].g=new Set())).add(c)});(d.bolt||[]).forEach(([a,c])=>{if(grid[a]&&grid[a][c]!=null)(grid[a].z||(grid[a].z=new Set())).add(c)});over=!!d.over;record=score?d.record??best:best;beaten=!!d.beaten;mile=d.mile??passed(score);badges=d.badges||[];maxStreak=d.maxStreak||0;maxDrop=d.maxDrop||0;curPower=POWERS.includes(d.curPower)?d.curPower:null;cd={...CD};POWERS.forEach(q=>{const v=d.cd&&d.cd[q];if(Number.isFinite(v))cd[q]=Math.max(0,Math.min(CD[q],v))});sel.value=level;hud();return true}catch(e){return false}}
 const store=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 // switches in the menu
 function sw(id,on){const b=$(id);b.setAttribute('aria-pressed',on);b.textContent=on?tr.on:tr.off}
