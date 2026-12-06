@@ -13,7 +13,7 @@ let LOW=false,slowC=0,mvT=0,pwHot=-1; // LOW = auto light-effects mode when the 
 // PC: wider and taller board with more room above the red line
 const BIG=matchMedia('(min-width:800px) and (orientation:landscape)').matches;
 const R=20,D=40,H=35,COLS=BIG?12:10,LIMIT=BIG?17:13,W=COLS*D,HEIGHT=BIG?700:560,MID=W/2,COLORS=['#ff5964','#35a7ff','#6bf178','#ffd23f','#c77dff','#ff9f43'];
-const LEVELS={easy:{colors:4,rows:5,every:8,aim:800},medium:{colors:5,rows:6,every:6,aim:800},hard:{colors:6,rows:7,every:5,aim:130}};
+const LEVELS={easy:{colors:4,rows:7,every:8,aim:800},medium:{colors:5,rows:7,every:6,aim:800},hard:{colors:6,rows:7,every:5,aim:130}};
 let level='medium',paused=false,overAt=0;
 const L=()=>LEVELS[level];
 const SHOT_STEPS=12; // shot speed: substeps per frame, 2px each (6 = old speed, 12 = 2x faster)
