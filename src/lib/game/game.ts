@@ -210,7 +210,7 @@ if(streak>1)pops.push({x:MID,y:HEIGHT-290,s:MSG[Math.min(streak-2,4)]+(streak>2?
 turnEnd()}
 function turnEnd(){goldCheck();smallWins();trim();nearClear();
 if(!grid.length){award('clear');score+=500;cd[POWERS[rnd()*3|0]]=0;shots=0;const pk=newBoard(true);slide=H*grid.length;bumps={};play('win');pops.push({x:MID,y:HEIGHT-270,s:tr.boardCleared,size:32,t:0},{x:MID,y:HEIGHT-232,s:tr.patternNames[pk],size:28,t:0})}
-else{while(grid.length<3){shift^=1;grid.unshift(row(0));slide=H;bumps={};snap=null}
+else{while(grid.length<7){shift^=1;grid.unshift(row(0));slide=H;bumps={};snap=null}
 if(grid.length<LIMIT-4)grace=2;if(++shots%L().every==0){if(grid.length>=LIMIT-2&&grace>0){grace--;shots--;pops.push({x:MID,y:HEIGHT-330,s:tr.takeTime,size:24,t:0})}else{const g=grid[0],calm=grid.length>=LIMIT-3;shift^=1;grid.unshift(calm?Array.from({length:width(0)},(_,i)=>g[Math.min(i,g.length-1)]??(rnd()*L().colors|0)):row(0));slide=H;bumps={};snap=null}}
 if(grid.length>=LIMIT){over=true;overAt=performance.now()}}
 const left=new Set(grid.flat());if(!over&&!left.has(next))next=pick();
